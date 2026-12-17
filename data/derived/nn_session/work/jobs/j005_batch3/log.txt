@@ -1,0 +1,25 @@
+s10_K3
+CV over folds 0,1,2,3,4 (n=3522): skill +16.35 | Demo  +46.6 Medi   -0.7 Vita  +30.3 Ment   +1.6 Slee   +3.9
+gpu hours 0.259
+s11_K6_small
+CV over folds 0,1,2,3,4 (n=3522): skill +15.37 | Demo  +45.1 Medi   -0.6 Vita  +28.1 Ment   +1.4 Slee   +2.8
+gpu hours 0.269
+s12_K6_drop
+CV over folds 0,1,2,3,4 (n=3522): skill +15.68 | Demo  +45.2 Medi   +0.3 Vita  +28.6 Ment   +1.3 Slee   +2.9
+gpu hours 0.287
+s13_K6_lr1e3
+CV over folds 0,1,2,3,4 (n=3522): skill +15.69 | Demo  +45.3 Medi   -0.6 Vita  +29.2 Ment   +0.8 Slee   +3.8
+gpu hours 0.279
+s14_K6_wd
+CV over folds 0,1,2,3,4 (n=3522): skill +15.97 | Demo  +45.2 Medi   -0.4 Vita  +29.9 Ment   +1.9 Slee   +3.3
+gpu hours 0.296
+participants: 2111 in folds 2,3,4; 1515 with >= 2 days (anchors), 596 with 1 day (negatives only)
+step 1000 loss 0.6083 top1 0.873 156s
+step 4000 loss 0.1786 top1 0.975 624s
+step 8000 loss 0.0845 top1 0.994 1249s
+gpu hours 0.347
+s15_K6_con_ft
+CV over folds 0,1 (n=1411): skill +18.33 | Demo  +57.0 Medi   +0.7 Vita  +34.0 Ment   -6.5 Slee   +6.5
+gpu hours 0.122
+s09_K6                                                       folds [0, 1]: skill +15.88 | Demo  +49.0 Medi   -0.1 Vita  +30.2 Ment   -4.5 Slee   +4.8
+s01_base,s05_base_seed1                                      folds [0, 1]: skill +16.01 | Demo  +49.6 Medi   -0.2 Vita  +28.9 Ment   -4.3 Slee   +6.1

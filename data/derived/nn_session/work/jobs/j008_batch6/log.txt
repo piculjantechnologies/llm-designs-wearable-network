@@ -1,0 +1,3 @@
+s30_p01_ep8_seed1
+CV over folds 0,1 (n=1411): skill +21.96 | Demo  +62.1 Medi   +0.7 Vita  +36.7 Ment   -1.1 Slee  +11.3
+s23_ft_ep8,s30_p01_ep8_seed1                                 folds [0, 1]: skill +23.12 | Demo  +63.1 Medi   +1.4 Vita  +38.8 Ment   -0.5 Slee  +12.8

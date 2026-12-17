@@ -1,0 +1,17 @@
+step 1000 loss 0.7968 top1 0.808 142s
+step 8000 loss 0.1269 top1 0.985 1103s
+gpu hours 0.306
+t14_p12_a
+CV over folds 0,1 (n=1411): skill +22.04 | Demo  +60.3 Medi   +1.4 Vita  +38.7 Ment   -1.7 Slee  +11.5
+t14_p12_b
+CV over folds 0,1 (n=1411): skill +22.13 | Demo  +61.2 Medi   +1.1 Vita  +39.1 Ment   -0.3 Slee   +9.5
+t14_p12_a,t14_p12_b                                          folds [0, 1]: skill +22.70 | Demo  +62.0 Medi   +1.2 Vita  +39.8 Ment   -0.8 Slee  +11.3
+   age=0.617 Biologic=0.966 Diabetes=0.160 Hyperten=0.472 cardiova=0.270 Heart Fa=0.012 Atrial f=0.038 PH=0.073 CAD=0.131 Congenit=0.011 Peripher=0.007 Cerebrov=0.067 framingh=0.414 sleep_di=0.387 BMI_valu=0.831 BMI_cate=0.760 WeightKi=0.875 Systolic=0.260 blood_pr=0.232 Hdl=0.178 Ldl=0.132 TotalCho=0.240 satisfie=0.209 feel_wor=0.172 feel_wor=0.139 feel_wor=0.086 feel_wor=0.157 work=0.912 vigorous=0.391 sleep_ti=0.082 WakeUpTi=0.265 GoSleepT=0.303
+s23_ft_ep8,s30_p01_ep8_seed1                                 folds [0, 1]: skill +23.12 | Demo  +63.1 Medi   +1.4 Vita  +38.8 Ment   -0.5 Slee  +12.8
+   age=0.636 Biologic=0.967 Diabetes=0.145 Hyperten=0.500 cardiova=0.261 Heart Fa=0.018 Atrial f=0.038 PH=0.072 CAD=0.104 Congenit=0.011 Peripher=0.009 Cerebrov=0.060 framingh=0.432 sleep_di=0.386 BMI_valu=0.834 BMI_cate=0.759 WeightKi=0.868 Systolic=0.259 blood_pr=0.226 Hdl=0.185 Ldl=0.110 TotalCho=0.183 satisfie=0.210 feel_wor=0.165 feel_wor=0.160 feel_wor=0.095 feel_wor=0.147 work=0.916 vigorous=0.370 sleep_ti=0.111 WakeUpTi=0.279 GoSleepT=0.313
+t14_p12_a,t14_p12_b                                          folds [0, 1]: skill +12.79 | Demo  +51.3 Medi  -10.0 Vita  +31.9 Ment  -22.4 Slee  +13.1
+   age=0.327 Biologic=0.969 Diabetes=0.085 Hyperten=0.291 cardiova=0.111 Heart Fa=0.012 Atrial f=0.042 PH=0.059 CAD=0.044 Congenit=0.016 Peripher=0.005 Cerebrov=0.018 framingh=0.162 sleep_di=0.252 BMI_valu=0.788 BMI_cate=0.718 WeightKi=0.841 Systolic=0.066 blood_pr=0.065 Hdl=0.059 Ldl=0.262 TotalCho=0.268 satisfie=0.001 feel_wor=-0.053 feel_wor=-0.146 feel_wor=0.028 feel_wor=0.020 work=0.929 vigorous=0.360 sleep_ti=0.020 WakeUpTi=0.260 GoSleepT=0.307
+s23_ft_ep8,s30_p01_ep8_seed1                                 folds [0, 1]: skill +13.28 | Demo  +51.6 Medi   -9.5 Vita  +28.9 Ment  -18.4 Slee  +13.8
+   age=0.392 Biologic=0.966 Diabetes=0.141 Hyperten=0.271 cardiova=0.122 Heart Fa=0.024 Atrial f=0.038 PH=0.062 CAD=0.058 Congenit=0.018 Peripher=0.005 Cerebrov=0.024 framingh=0.135 sleep_di=0.257 BMI_valu=0.785 BMI_cate=0.701 WeightKi=0.827 Systolic=0.161 blood_pr=0.013 Hdl=0.046 Ldl=0.280 TotalCho=0.063 satisfie=0.039 feel_wor=-0.009 feel_wor=-0.046 feel_wor=0.014 feel_wor=0.027 work=0.935 vigorous=0.311 sleep_ti=0.075 WakeUpTi=0.263 GoSleepT=0.277
+t14_p12_a,t14_p12_b                                          folds [0, 1]: skill +19.46 | Demo  +55.6 Medi   -8.5 Vita  +36.6 Ment   -5.6 Slee  +19.2
+s23_ft_ep8,s30_p01_ep8_seed1                                 folds [0, 1]: skill +18.99 | Demo  +56.3 Medi   -9.8 Vita  +33.6 Ment   -5.6 Slee  +20.5

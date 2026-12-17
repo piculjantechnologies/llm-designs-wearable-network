@@ -1,0 +1,31 @@
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.6\textwidth}@{}}
+\toprule
+Item & Value \\
+\midrule
+Model identifier & \texttt{claude-fable-5-2} \\
+Effort level & high \\
+Output tokens per turn (maximum) & 64,000 \\
+Thinking & adaptive, shown as summarized \\
+Prompt cache lifetime & 1h \\
+List prices (US\$ per million tokens) & input 8; output 40; cache write (1 h) 16; cache read 0.2 \\
+Limits enforced by the harness & US\$97 of model usage (no turn is started within US\$0.75 of it); 48 GPU-hours; 4 h per job; 100 GB of work files (checked before each file write and job start); 24 GB of memory \\
+Context restart threshold & 250,000 tokens (not reached) \\
+Graphics card and driver & NVIDIA GeForce RTX 2060, 595.112.07, 6144 MiB \\
+Operating system kernel & 7.0.0-48-generic \\
+Vendor software kit & anthropic 2.17.0 (Python) \\
+Software in the sandbox & Python 3.13.9; PyTorch 2.15.0 (CUDA runtime 13.2.86); NumPy 2.5.5; pandas 3.1.2; pyarrow 26.0.1; SciPy 1.18.1; scikit-learn 1.9.1 \\
+Session start & 2026-12-08 00:13:28 (UTC+01:00) \\
+Deliverable frozen & 2026-12-09 00:33:50 (UTC+01:00) \\
+Test run & 2026-12-09 01:52:44 (UTC+01:00) \\
+SHA-256 of the brief & \texttt{c17d2e987ad6bcc521f16a36af377c60}\newline\texttt{b21274ea39bc3dda2b354c9ee51b7527} \\
+SHA-256 of the tool definitions & \texttt{1e1c0e8f98a6733fc77ea0f2bf2216e7}\newline\texttt{df8f4ac89630e614d68622aa24bcfb75} \\
+SHA-256 of the harness & \texttt{07594ba59ed0911658e2cb2d2642928e}\newline\texttt{e9069a064a297fa9f87c9be905770907} \\
+SHA-256 of the data manifest & \texttt{188df7f0a209aff315547f2a221a80eb}\newline\texttt{58fdf93945faad49112866748ecc2ba7} \\
+SHA-256 of the software environment lock file & \texttt{f94b1ebaff0b59a9175d0931ec50309c}\newline\texttt{08f5882e6d89cb7c626616326ab0c4fb} \\
+SHA-256 of the test predictions & \texttt{ad8f734475183f6dbcdc2df3216a8760}\newline\texttt{c487feb81c473b8b34fe32c362f1ae1c} \\
+Evaluation script \texttt{src/nn\_test\_predict.py} & \texttt{22f68b4b3771bb806d93d2faeca412e2}\newline\texttt{a6704cd39e031940c6b9277d761b0c01}\newline last changed 2026-12-07 23:34:56 (UTC+01:00) \\
+Evaluation script \texttt{src/score\_predictions.py} & \texttt{68790e08994cd7fa66f68bd4581757e3}\newline\texttt{8189d7f212a2afcbc1ffed13bbc81960}\newline last changed 2026-12-07 14:45:03 (UTC+01:00) \\
+Evaluation script \texttt{src/score\_llm.py} & \texttt{7cc32bdeaa9e6f98fb9d2e615d7b333b}\newline\texttt{540b3436b4f3d6c555bdae7cdddcb59c}\newline last changed 2026-12-06 10:29:48 (UTC+01:00) \\
+Evaluation script \texttt{src/combine\_test.py} & \texttt{25c39b85568ab5a4edde3f1d7d75e88d}\newline\texttt{97b7a57bdafdfb54374a3837d14646fb}\newline last changed 2026-12-06 17:55:37 (UTC+01:00) \\
+\bottomrule
+\end{tabular}

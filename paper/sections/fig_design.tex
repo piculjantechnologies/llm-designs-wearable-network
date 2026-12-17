@@ -1,0 +1,60 @@
+% Figure 1: study design. Three stages; who does what; what crosses the boundary of the machine.
+% Text inside the nodes is single-spaced whatever the line spacing of the manuscript (\linespread{1}).
+\begin{tikzpicture}[font=\linespread{1}\sffamily\scriptsize\selectfont, >={Stealth[length=1.6mm]},
+  stage/.style={draw=cLine, rounded corners=2pt, line width=0.5pt, inner sep=2mm},
+  item/.style={draw=cLine, fill=white, rounded corners=1.5pt, line width=0.4pt, align=left, inner sep=2.6pt,
+               text width=#1, anchor=north west, execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 }},
+  head/.style={font=\linespread{1}\sffamily\footnotesize\bfseries\selectfont, text=cInk, anchor=north west, inner sep=0pt},
+  who/.style={font=\linespread{1}\sffamily\scriptsize\selectfont, text=cGrey, anchor=north west, inner sep=0pt},
+  lbl/.style={font=\linespread{1}\sffamily\tiny\selectfont, text=cGrey, inner sep=1.2pt},
+  flow/.style={->, draw=cInk, line width=0.6pt}]
+% ---- column origins (top left corner of each column's content)
+\coordinate (oA) at (0,0);
+\coordinate (oB) at (47mm,0);
+\coordinate (oC) at (114mm,0);
+\coordinate (bottom) at (0,-64.5mm);
+% ---- stage 1: preparation
+\node[head] (hA) at (oA) {1\quad Preparation};
+\node[who]  (wA) at ([yshift=-4.6mm]oA) {the author};
+\node[item=35mm] (a1) at ([yshift=-10mm]oA) {\textbf{Brief}: question, rules, scoring, budgets, deliverable};
+\node[item=35mm] (a2) at ([yshift=-2mm]a1.south west) {\textbf{Data}: minute-level arrays and labels of
+  \TrainN{} training and \ValN{} validation participants, read-only};
+\node[item=35mm] (a3) at ([yshift=-2mm]a2.south west) {\textbf{Harness}: seven tools, limits on time and cost,
+  log of every call};
+\node[item=35mm] (a4) at ([yshift=-2mm]a3.south west) {\textbf{Scorer} for the validation split};
+% ---- stage 2: session
+\node[head] (hB) at (oB) {2\quad Session};
+\node[who]  (wB) at ([yshift=-4.6mm]oB) {the LLM alone; offline sandbox on a laptop};
+\node[item=23mm] (b1) at ([yshift=-10mm]oB) {\textbf{LLM}\\Claude Fable~5.2\\(vendor's API)};
+\node[item=20.7mm] (b2) at ([xshift=37.5mm,yshift=-10mm]oB) {\textbf{Sandbox}\\shell, files, GPU;\\no network};
+\draw[flow] ([yshift=1.8mm]b1.east) -- node[lbl, above] {tool calls} ([yshift=1.8mm]b1.east -| b2.west);
+\draw[flow] ([yshift=-1.8mm]b1.east -| b2.west) -- node[lbl, below] {printed text} ([yshift=-1.8mm]b1.east);
+\node[item=58.2mm] (b3) at ([yshift=-2.5mm]b1.south west) {Inspect the data $\rightarrow$ choose input coding,
+  architecture and training method $\rightarrow$ write code $\rightarrow$ train $\rightarrow$ compare on held-out
+  training folds $\rightarrow$ record};
+\node[item=58.2mm] (b4) at ([yshift=-2mm]b3.south west) {\textbf{Acceptance check} (\NValChecks{} in all): the
+  prediction script is run on the validation split in a stricter container; the skill overall, by domain and
+  per task is returned};
+\node[item=58.2mm, fill=cFillA] (b5) at ([yshift=-2mm]b4.south west) {\textbf{Deliverable}: prediction script,
+  weights of \NNets{} networks, training script, description; notebook and one folder per run};
+% ---- stage 3: evaluation
+\node[head] (hC) at (oC) {3\quad Evaluation};
+\node[who]  (wC) at ([yshift=-4.6mm]oC) {the author; fixed scripts};
+\node[item=37mm] (c1) at ([yshift=-10mm]oC) {\textbf{Freeze}: SHA-256 hashes of the \FrozenFiles{} files,
+  recorded at acceptance and verified};
+\node[item=37mm] (c2) at ([yshift=-4mm]c1.south west) {\textbf{One run} on the arrays of the \TestN{} test
+  participants, which were never in the sandbox};
+\node[item=37mm] (c3) at ([yshift=-4mm]c2.south west) {\textbf{Skill score} against the linear reference; eight
+  published methods re-scored on the same bootstrap resamples};
+% ---- frames behind the columns, all down to the same line
+\begin{scope}[on background layer]
+\node[stage, fill=cFill,  fit=(hA)(a1)(a4)(a1 |- bottom)] (A) {};
+\node[stage, fill=cFillB, fit=(hB)(b1)(b2)(b5)(b1 |- bottom)] (B) {};
+\node[stage, fill=cFill,  fit=(hC)(c1)(c3)(c1 |- bottom)] (C) {};
+\end{scope}
+% ---- flows
+\draw[flow] (A.east |- b3.west) -- (b3.west);
+\draw[flow] (b5.east) -- ++(4.2mm,0) |- (c1.west);
+\draw[flow] (c1.south) -- (c2.north);
+\draw[flow] (c2.south) -- (c3.north);
+\end{tikzpicture}

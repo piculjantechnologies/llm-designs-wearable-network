@@ -1,0 +1,15 @@
+s05_base_seed1
+CV over folds 0,1,2,3,4 (n=3522): skill +15.09 | Demo  +44.1 Medi   -0.7 Vita  +27.8 Ment   +1.8 Slee   +2.3
+gpu hours 0.323
+s06_prof
+CV over folds 0,1,2,3,4 (n=3522): skill +11.43 | Demo  +36.0 Medi   -0.6 Vita  +22.2 Ment   -3.5 Slee   +3.1
+gpu hours 0.340
+s07_prof_tod
+CV over folds 0,1,2,3,4 (n=3522): skill +12.22 | Demo  +37.1 Medi   -0.9 Vita  +21.2 Ment   -2.0 Slee   +5.6
+gpu hours 0.355
+s08_ep20
+CV over folds 0,1,2,3,4 (n=3522): skill +14.34 | Demo  +41.5 Medi   +0.7 Vita  +26.1 Ment   +0.9 Slee   +2.7
+gpu hours 0.233
+s09_K6
+CV over folds 0,1,2,3,4 (n=3522): skill +15.99 | Demo  +45.8 Medi   -0.4 Vita  +29.9 Ment   +1.5 Slee   +3.2
+gpu hours 0.285

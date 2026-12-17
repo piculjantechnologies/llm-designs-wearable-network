@@ -1,0 +1,300 @@
+{
+ "overall_skill_pct": 24.26,
+ "domain_skill_pct": {
+  "Demographics": 62.41,
+  "Medical conditions & risk": 1.93,
+  "Vitals & blood biomarkers": 41.97,
+  "Mental well-being": 5.05,
+  "Sleep & lifestyle": 9.92
+ },
+ "items": [
+  {
+   "task": "age",
+   "domain": "Demographics",
+   "type": "regression",
+   "metric_name": "Pearson",
+   "n": 3429,
+   "metric": 0.6498,
+   "reference": 0.2543
+  },
+  {
+   "task": "BiologicalSex",
+   "domain": "Demographics",
+   "type": "binary",
+   "metric_name": "AUPRC",
+   "n": 3341,
+   "metric": 0.9639,
+   "reference": 0.8801
+  },
+  {
+   "task": "Diabetes",
+   "domain": "Medical conditions & risk",
+   "type": "binary",
+   "metric_name": "AUPRC",
+   "n": 1048,
+   "metric": 0.1414,
+   "reference": 0.2782
+  },
+  {
+   "task": "Hypertension",
+   "domain": "Medical conditions & risk",
+   "type": "binary",
+   "metric_name": "AUPRC",
+   "n": 1048,
+   "metric": 0.4776,
+   "reference": 0.5345
+  },
+  {
+   "task": "cardiovascular_disease",
+   "domain": "Medical conditions & risk",
+   "type": "binary",
+   "metric_name": "AUPRC",
+   "n": 2197,
+   "metric": 0.2744,
+   "reference": 0.2072
+  },
+  {
+   "task": "Heart Failure or CHF",
+   "domain": "Medical conditions & risk",
+   "type": "binary",
+   "metric_name": "AUPRC",
+   "n": 2197,
+   "metric": 0.0141,
+   "reference": 0.0195
+  },
+  {
+   "task": "Atrial fibrillation (Afib)",
+   "domain": "Medical conditions & risk",
+   "type": "binary",
+   "metric_name": "AUPRC",
+   "n": 2197,
+   "metric": 0.0412,
+   "reference": 0.1653
+  },
+  {
+   "task": "PH",
+   "domain": "Medical conditions & risk",
+   "type": "binary",
+   "metric_name": "AUPRC",
+   "n": 2197,
+   "metric": 0.0382,
+   "reference": 0.164
+  },
+  {
+   "task": "CAD",
+   "domain": "Medical conditions & risk",
+   "type": "binary",
+   "metric_name": "AUPRC",
+   "n": 2197,
+   "metric": 0.1062,
+   "reference": 0.1121
+  },
+  {
+   "task": "Congenital Heart",
+   "domain": "Medical conditions & risk",
+   "type": "binary",
+   "metric_name": "AUPRC",
+   "n": 2197,
+   "metric": 0.0122,
+   "reference": 0.0239
+  },
+  {
+   "task": "Peripheral/Systemic Vascular Disease",
+   "domain": "Medical conditions & risk",
+   "type": "binary",
+   "metric_name": "AUPRC",
+   "n": 2197,
+   "metric": 0.0162,
+   "reference": 0.0079
+  },
+  {
+   "task": "Cerebrovascular Disease",
+   "domain": "Medical conditions & risk",
+   "type": "binary",
+   "metric_name": "AUPRC",
+   "n": 2197,
+   "metric": 0.0682,
+   "reference": 0.0384
+  },
+  {
+   "task": "framingham_risk",
+   "domain": "Medical conditions & risk",
+   "type": "regression",
+   "metric_name": "Pearson",
+   "n": 544,
+   "metric": 0.5065,
+   "reference": 0.0265
+  },
+  {
+   "task": "sleep_diagnosis1",
+   "domain": "Medical conditions & risk",
+   "type": "binary",
+   "metric_name": "AUPRC",
+   "n": 2596,
+   "metric": 0.3674,
+   "reference": 0.3562
+  },
+  {
+   "task": "BMI_values",
+   "domain": "Vitals & blood biomarkers",
+   "type": "regression",
+   "metric_name": "Pearson",
+   "n": 2660,
+   "metric": 0.8391,
+   "reference": 0.4691
+  },
+  {
+   "task": "BMI_categories",
+   "domain": "Vitals & blood biomarkers",
+   "type": "ordinal",
+   "metric_name": "Spearman",
+   "n": 2660,
+   "metric": 0.766,
+   "reference": 0.3615
+  },
+  {
+   "task": "WeightKilograms",
+   "domain": "Vitals & blood biomarkers",
+   "type": "regression",
+   "metric_name": "Pearson",
+   "n": 2669,
+   "metric": 0.8857,
+   "reference": 0.5534
+  },
+  {
+   "task": "SystolicBloodPressure",
+   "domain": "Vitals & blood biomarkers",
+   "type": "regression",
+   "metric_name": "Pearson",
+   "n": 890,
+   "metric": 0.2686,
+   "reference": 0.0511
+  },
+  {
+   "task": "blood_pressure_categories",
+   "domain": "Vitals & blood biomarkers",
+   "type": "ordinal",
+   "metric_name": "Spearman",
+   "n": 890,
+   "metric": 0.2217,
+   "reference": 0.0781
+  },
+  {
+   "task": "Hdl",
+   "domain": "Vitals & blood biomarkers",
+   "type": "regression",
+   "metric_name": "Pearson",
+   "n": 797,
+   "metric": 0.2315,
+   "reference": 0.2278
+  },
+  {
+   "task": "Ldl",
+   "domain": "Vitals & blood biomarkers",
+   "type": "regression",
+   "metric_name": "Pearson",
+   "n": 668,
+   "metric": 0.1445,
+   "reference": 0.0805
+  },
+  {
+   "task": "TotalCholesterol",
+   "domain": "Vitals & blood biomarkers",
+   "type": "regression",
+   "metric_name": "Pearson",
+   "n": 841,
+   "metric": 0.2696,
+   "reference": 0.0272
+  },
+  {
+   "task": "satisfiedwith_life",
+   "domain": "Mental well-being",
+   "type": "ordinal",
+   "metric_name": "Spearman",
+   "n": 1676,
+   "metric": 0.2354,
+   "reference": 0.1655
+  },
+  {
+   "task": "feel_worthwhile1",
+   "domain": "Mental well-being",
+   "type": "ordinal",
+   "metric_name": "Spearman",
+   "n": 1677,
+   "metric": 0.1927,
+   "reference": 0.1772
+  },
+  {
+   "task": "feel_worthwhile2",
+   "domain": "Mental well-being",
+   "type": "ordinal",
+   "metric_name": "Spearman",
+   "n": 1680,
+   "metric": 0.1758,
+   "reference": 0.155
+  },
+  {
+   "task": "feel_worthwhile3",
+   "domain": "Mental well-being",
+   "type": "ordinal",
+   "metric_name": "Spearman",
+   "n": 1570,
+   "metric": 0.1851,
+   "reference": 0.1553
+  },
+  {
+   "task": "feel_worthwhile4",
+   "domain": "Mental well-being",
+   "type": "ordinal",
+   "metric_name": "Spearman",
+   "n": 1183,
+   "metric": 0.2216,
+   "reference": 0.1468
+  },
+  {
+   "task": "work",
+   "domain": "Sleep & lifestyle",
+   "type": "binary",
+   "metric_name": "AUPRC",
+   "n": 2325,
+   "metric": 0.9163,
+   "reference": 0.9077
+  },
+  {
+   "task": "vigorous_act",
+   "domain": "Sleep & lifestyle",
+   "type": "regression",
+   "metric_name": "Pearson",
+   "n": 2278,
+   "metric": 0.2817,
+   "reference": 0.2629
+  },
+  {
+   "task": "sleep_time_categories",
+   "domain": "Sleep & lifestyle",
+   "type": "ordinal",
+   "metric_name": "Spearman",
+   "n": 2324,
+   "metric": 0.0916,
+   "reference": 0.1188
+  },
+  {
+   "task": "WakeUpTime_categories",
+   "domain": "Sleep & lifestyle",
+   "type": "ordinal",
+   "metric_name": "Spearman",
+   "n": 2702,
+   "metric": 0.2801,
+   "reference": 0.1149
+  },
+  {
+   "task": "GoSleepTime_categories",
+   "domain": "Sleep & lifestyle",
+   "type": "ordinal",
+   "metric_name": "Spearman",
+   "n": 2725,
+   "metric": 0.3045,
+   "reference": 0.1314
+  }
+ ]
+}

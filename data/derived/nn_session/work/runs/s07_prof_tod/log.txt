@@ -1,0 +1,160 @@
+cache loaded 12s, days 661521
+params 1230624
+f0 ep01 loss 2.8891 9s 1914 days/s
+f0 ep02 loss 2.5927 7s 2751 days/s
+f0 ep03 loss 2.5141 8s 2136 days/s | holdout(cap48) skill  +3.01 | Demo  +24.5 Medi   -2.3 Vita   +4.8 Ment   -9.7 Slee   -2.2 (2s)
+f0 ep04 loss 2.4090 8s 2338 days/s
+f0 ep05 loss 2.3408 9s 2009 days/s
+f0 ep06 loss 2.2944 10s 1820 days/s | holdout(cap48) skill +12.31 | Demo  +46.6 Medi   +3.6 Vita  +18.2 Ment   -9.3 Slee   +2.4 (1s)
+f0 ep07 loss 2.2550 9s 1941 days/s
+f0 ep08 loss 2.2122 8s 2326 days/s
+f0 ep09 loss 2.1754 7s 2520 days/s | holdout(cap48) skill +15.09 | Demo  +50.8 Medi   +4.5 Vita  +22.0 Ment   -7.5 Slee   +5.6 (1s)
+f0 ep10 loss 2.1595 9s 2022 days/s
+f0 ep11 loss 2.1098 8s 2240 days/s
+f0 ep12 loss 2.0568 9s 2035 days/s | holdout(cap48) skill +15.58 | Demo  +53.1 Medi   +4.4 Vita  +21.4 Ment   -6.5 Slee   +5.6 (1s)
+f0 ep13 loss 1.9885 8s 2142 days/s
+f0 ep14 loss 1.9758 9s 2004 days/s
+f0 ep15 loss 1.9244 8s 2369 days/s | holdout(cap48) skill +15.52 | Demo  +51.5 Medi   +5.0 Vita  +21.1 Ment   -7.2 Slee   +7.1 (1s)
+f0 ep16 loss 1.8601 5s 3370 days/s
+f0 ep17 loss 1.8169 8s 2242 days/s
+f0 ep18 loss 1.7547 9s 1984 days/s | holdout(cap48) skill +15.18 | Demo  +47.6 Medi   +4.5 Vita  +22.5 Ment   -7.1 Slee   +8.4 (1s)
+f0 ep19 loss 1.7057 8s 2243 days/s
+f0 ep20 loss 1.6505 8s 2237 days/s
+f0 ep21 loss 1.6021 5s 3283 days/s | holdout(cap48) skill +14.72 | Demo  +45.9 Medi   +4.1 Vita  +22.6 Ment   -7.7 Slee   +8.7 (1s)
+f0 ep22 loss 1.5724 5s 3365 days/s
+f0 ep23 loss 1.5365 6s 2867 days/s
+f0 ep24 loss 1.5007 9s 2019 days/s | holdout(cap48) skill +14.49 | Demo  +44.5 Medi   +3.5 Vita  +22.2 Ment   -5.9 Slee   +8.1 (1s)
+f0 ep25 loss 1.4674 6s 2863 days/s
+f0 ep26 loss 1.4366 8s 2253 days/s
+f0 ep27 loss 1.4408 9s 1967 days/s | holdout(cap48) skill +14.27 | Demo  +44.7 Medi   +3.3 Vita  +21.8 Ment   -6.6 Slee   +8.2 (1s)
+f0 ep28 loss 1.4277 7s 2585 days/s
+f0 ep29 loss 1.4292 6s 2847 days/s
+f0 ep30 loss 1.4200 9s 1981 days/s | holdout(cap48) skill +14.15 | Demo  +44.3 Medi   +3.1 Vita  +21.9 Ment   -6.5 Slee   +8.0 (1s)
+f0 FINAL holdout(all days) skill +14.40 | Demo  +44.7 Medi   +3.6 Vita  +22.5 Ment   -7.2 Slee   +8.4 (10s)
+f1 ep01 loss 2.9149 8s 2337 days/s
+f1 ep02 loss 2.6115 6s 3173 days/s
+f1 ep03 loss 2.5040 5s 3372 days/s | holdout(cap48) skill  +5.91 | Demo  +32.6 Medi   -4.4 Vita  +13.3 Ment   -6.3 Slee   -5.6 (1s)
+f1 ep04 loss 2.4281 8s 2146 days/s
+f1 ep05 loss 2.3587 8s 2299 days/s
+f1 ep06 loss 2.3148 7s 2508 days/s | holdout(cap48) skill +11.01 | Demo  +41.7 Medi   -1.3 Vita  +17.4 Ment   -3.6 Slee   +0.8 (1s)
+f1 ep07 loss 2.2763 6s 3192 days/s
+f1 ep08 loss 2.2291 7s 2638 days/s
+f1 ep09 loss 2.2119 7s 2462 days/s | holdout(cap48) skill +13.58 | Demo  +44.5 Medi   -0.6 Vita  +22.0 Ment   -3.0 Slee   +5.0 (1s)
+f1 ep10 loss 2.1666 8s 2121 days/s
+f1 ep11 loss 2.1285 6s 3191 days/s
+f1 ep12 loss 2.1093 9s 2085 days/s | holdout(cap48) skill +14.25 | Demo  +43.4 Medi   +0.2 Vita  +24.4 Ment   -5.0 Slee   +8.2 (1s)
+f1 ep13 loss 2.0770 8s 2356 days/s
+f1 ep14 loss 2.0143 9s 1963 days/s
+f1 ep15 loss 1.9811 7s 2599 days/s | holdout(cap48) skill +14.73 | Demo  +43.0 Medi   +1.4 Vita  +24.0 Ment   -4.0 Slee   +9.4 (1s)
+f1 ep16 loss 1.9102 6s 3024 days/s
+f1 ep17 loss 1.8546 7s 2755 days/s
+f1 ep18 loss 1.8090 7s 2414 days/s | holdout(cap48) skill +14.47 | Demo  +43.6 Medi   +0.6 Vita  +23.4 Ment   -5.1 Slee   +9.7 (1s)
+f1 ep19 loss 1.7616 6s 3006 days/s
+f1 ep20 loss 1.6958 7s 2722 days/s
+f1 ep21 loss 1.6503 9s 1933 days/s | holdout(cap48) skill +14.41 | Demo  +44.1 Medi   +0.8 Vita  +22.8 Ment   -4.3 Slee   +8.7 (1s)
+f1 ep22 loss 1.5887 9s 2051 days/s
+f1 ep23 loss 1.5659 9s 1945 days/s
+f1 ep24 loss 1.5379 9s 1950 days/s | holdout(cap48) skill +13.10 | Demo  +42.0 Medi   +0.1 Vita  +21.8 Ment   -5.2 Slee   +6.8 (1s)
+f1 ep25 loss 1.5060 9s 2083 days/s
+f1 ep26 loss 1.4909 9s 1974 days/s
+f1 ep27 loss 1.4710 9s 2074 days/s | holdout(cap48) skill +12.58 | Demo  +41.5 Medi   -0.8 Vita  +21.3 Ment   -5.8 Slee   +6.7 (1s)
+f1 ep28 loss 1.4648 7s 2756 days/s
+f1 ep29 loss 1.4618 7s 2443 days/s
+f1 ep30 loss 1.4612 9s 2082 days/s | holdout(cap48) skill +12.25 | Demo  +40.7 Medi   -0.6 Vita  +21.5 Ment   -6.3 Slee   +6.0 (1s)
+f1 FINAL holdout(all days) skill +12.59 | Demo  +40.4 Medi   -0.2 Vita  +22.1 Ment   -5.8 Slee   +6.5 (10s)
+f2 ep01 loss 2.9093 9s 2021 days/s
+f2 ep02 loss 2.6445 9s 1998 days/s
+f2 ep03 loss 2.5402 6s 2878 days/s | holdout(cap48) skill  +7.75 | Demo  +26.6 Medi   -3.0 Vita  +14.5 Ment   -0.7 Slee   +1.3 (1s)
+f2 ep04 loss 2.4314 9s 2070 days/s
+f2 ep05 loss 2.3871 9s 1968 days/s
+f2 ep06 loss 2.3378 9s 1960 days/s | holdout(cap48) skill +12.93 | Demo  +44.7 Medi   -0.6 Vita  +13.5 Ment   +1.8 Slee   +5.2 (1s)
+f2 ep07 loss 2.3082 9s 2075 days/s
+f2 ep08 loss 2.2690 9s 1944 days/s
+f2 ep09 loss 2.2335 7s 2475 days/s | holdout(cap48) skill +16.91 | Demo  +47.8 Medi   +1.9 Vita  +21.1 Ment   +6.0 Slee   +7.7 (1s)
+f2 ep10 loss 2.1800 6s 3016 days/s
+f2 ep11 loss 2.1624 7s 2410 days/s
+f2 ep12 loss 2.1220 9s 1959 days/s | holdout(cap48) skill +17.85 | Demo  +47.4 Medi   +2.5 Vita  +23.6 Ment   +5.3 Slee  +10.4 (1s)
+f2 ep13 loss 2.0750 7s 2509 days/s
+f2 ep14 loss 2.0307 7s 2520 days/s
+f2 ep15 loss 1.9879 9s 1969 days/s | holdout(cap48) skill +17.62 | Demo  +44.7 Medi   +2.5 Vita  +24.1 Ment   +5.1 Slee  +11.8 (1s)
+f2 ep16 loss 1.9154 8s 2368 days/s
+f2 ep17 loss 1.8656 8s 2191 days/s
+f2 ep18 loss 1.7995 8s 2269 days/s | holdout(cap48) skill +17.50 | Demo  +42.7 Medi   +3.8 Vita  +23.6 Ment   +5.2 Slee  +12.1 (1s)
+f2 ep19 loss 1.7452 8s 2248 days/s
+f2 ep20 loss 1.6948 9s 2056 days/s
+f2 ep21 loss 1.6534 7s 2467 days/s | holdout(cap48) skill +16.49 | Demo  +40.2 Medi   +3.3 Vita  +22.9 Ment   +4.2 Slee  +11.9 (1s)
+f2 ep22 loss 1.6068 7s 2554 days/s
+f2 ep23 loss 1.5709 8s 2122 days/s
+f2 ep24 loss 1.5323 7s 2569 days/s | holdout(cap48) skill +15.67 | Demo  +38.5 Medi   +2.4 Vita  +22.4 Ment   +3.5 Slee  +11.5 (1s)
+f2 ep25 loss 1.5091 8s 2222 days/s
+f2 ep26 loss 1.4824 8s 2279 days/s
+f2 ep27 loss 1.4726 7s 2486 days/s | holdout(cap48) skill +15.14 | Demo  +37.3 Medi   +3.3 Vita  +21.6 Ment   +2.4 Slee  +11.2 (1s)
+f2 ep28 loss 1.4672 8s 2123 days/s
+f2 ep29 loss 1.4501 9s 1954 days/s
+f2 ep30 loss 1.4546 7s 2657 days/s | holdout(cap48) skill +14.43 | Demo  +36.1 Medi   +2.0 Vita  +21.4 Ment   +2.1 Slee  +10.5 (1s)
+f2 FINAL holdout(all days) skill +14.39 | Demo  +36.4 Medi   +1.6 Vita  +20.9 Ment   +1.9 Slee  +11.2 (10s)
+f3 ep01 loss 2.9105 8s 2327 days/s
+f3 ep02 loss 2.6306 9s 1948 days/s
+f3 ep03 loss 2.5389 9s 1958 days/s | holdout(cap48) skill  -3.77 | Demo  +13.0 Medi   -4.8 Vita  -19.2 Ment   -3.6 Slee   -4.2 (1s)
+f3 ep04 loss 2.4644 8s 2207 days/s
+f3 ep05 loss 2.3721 7s 2592 days/s
+f3 ep06 loss 2.3275 8s 2226 days/s | holdout(cap48) skill  +9.67 | Demo  +27.1 Medi   -2.1 Vita  +20.4 Ment   +4.0 Slee   -1.0 (1s)
+f3 ep07 loss 2.2733 8s 2140 days/s
+f3 ep08 loss 2.2458 9s 1961 days/s
+f3 ep09 loss 2.1966 7s 2591 days/s | holdout(cap48) skill +13.09 | Demo  +34.7 Medi   -0.4 Vita  +24.4 Ment   +5.1 Slee   +1.6 (1s)
+f3 ep10 loss 2.1474 5s 3374 days/s
+f3 ep11 loss 2.1304 6s 2825 days/s
+f3 ep12 loss 2.0723 8s 2199 days/s | holdout(cap48) skill +15.01 | Demo  +37.5 Medi   +0.7 Vita  +24.7 Ment   +8.8 Slee   +3.4 (1s)
+f3 ep13 loss 2.0369 9s 2016 days/s
+f3 ep14 loss 1.9688 9s 1958 days/s
+f3 ep15 loss 1.9107 8s 2206 days/s | holdout(cap48) skill +15.87 | Demo  +38.2 Medi   +1.1 Vita  +25.8 Ment   +8.3 Slee   +6.0 (1s)
+f3 ep16 loss 1.8606 7s 2630 days/s
+f3 ep17 loss 1.7795 6s 2930 days/s
+f3 ep18 loss 1.7296 5s 3291 days/s | holdout(cap48) skill +14.57 | Demo  +36.6 Medi   +2.6 Vita  +23.3 Ment   +5.7 Slee   +4.6 (1s)
+f3 ep19 loss 1.6762 6s 3050 days/s
+f3 ep20 loss 1.6090 8s 2191 days/s
+f3 ep21 loss 1.5915 7s 2542 days/s | holdout(cap48) skill +14.14 | Demo  +35.3 Medi   +2.5 Vita  +22.8 Ment   +5.2 Slee   +4.9 (1s)
+f3 ep22 loss 1.5378 8s 2133 days/s
+f3 ep23 loss 1.4796 8s 2245 days/s
+f3 ep24 loss 1.4629 9s 1947 days/s | holdout(cap48) skill +14.22 | Demo  +33.8 Medi   +2.8 Vita  +22.0 Ment   +7.5 Slee   +5.0 (1s)
+f3 ep25 loss 1.4472 6s 3098 days/s
+f3 ep26 loss 1.4308 8s 2235 days/s
+f3 ep27 loss 1.4066 9s 1973 days/s | holdout(cap48) skill +13.62 | Demo  +32.3 Medi   +3.1 Vita  +21.2 Ment   +6.7 Slee   +4.7 (1s)
+f3 ep28 loss 1.3939 9s 2089 days/s
+f3 ep29 loss 1.3933 8s 2147 days/s
+f3 ep30 loss 1.4021 8s 2345 days/s | holdout(cap48) skill +13.53 | Demo  +32.2 Medi   +3.4 Vita  +20.8 Ment   +6.3 Slee   +5.0 (1s)
+f3 FINAL holdout(all days) skill +13.70 | Demo  +32.1 Medi   +2.9 Vita  +21.1 Ment   +7.6 Slee   +4.8 (9s)
+f4 ep01 loss 2.8938 7s 2602 days/s
+f4 ep02 loss 2.5934 8s 2310 days/s
+f4 ep03 loss 2.5331 8s 2193 days/s | holdout(cap48) skill  -2.30 | Demo  +11.6 Medi   -1.3 Vita  -13.4 Ment   +2.0 Slee  -10.4 (1s)
+f4 ep04 loss 2.4625 8s 2199 days/s
+f4 ep05 loss 2.4018 5s 3346 days/s
+f4 ep06 loss 2.3291 8s 2112 days/s | holdout(cap48) skill +11.46 | Demo  +31.0 Medi   +2.8 Vita  +21.9 Ment   +3.2 Slee   -1.7 (1s)
+f4 ep07 loss 2.2831 8s 2121 days/s
+f4 ep08 loss 2.2475 8s 2255 days/s
+f4 ep09 loss 2.2039 9s 1975 days/s | holdout(cap48) skill +15.35 | Demo  +38.0 Medi   +3.7 Vita  +26.3 Ment   +7.5 Slee   +1.3 (1s)
+f4 ep10 loss 2.1866 8s 2227 days/s
+f4 ep11 loss 2.1549 9s 1962 days/s
+f4 ep12 loss 2.0836 9s 1963 days/s | holdout(cap48) skill +17.10 | Demo  +42.2 Medi   +4.9 Vita  +27.8 Ment   +8.4 Slee   +2.2 (1s)
+f4 ep13 loss 2.0672 6s 2952 days/s
+f4 ep14 loss 2.0180 9s 1925 days/s
+f4 ep15 loss 1.9819 9s 1944 days/s | holdout(cap48) skill +16.63 | Demo  +41.1 Medi   +4.9 Vita  +28.3 Ment   +7.1 Slee   +1.8 (1s)
+f4 ep16 loss 1.9390 8s 2162 days/s
+f4 ep17 loss 1.8725 9s 1932 days/s
+f4 ep18 loss 1.8335 9s 2025 days/s | holdout(cap48) skill +15.34 | Demo  +41.3 Medi   +5.0 Vita  +26.3 Ment   +3.3 Slee   +0.7 (1s)
+f4 ep19 loss 1.7822 7s 2573 days/s
+f4 ep20 loss 1.7337 7s 2738 days/s
+f4 ep21 loss 1.6948 9s 1896 days/s | holdout(cap48) skill +14.17 | Demo  +40.3 Medi   +5.2 Vita  +24.3 Ment   -0.1 Slee   +1.2 (1s)
+f4 ep22 loss 1.6433 9s 2091 days/s
+f4 ep23 loss 1.6012 9s 1949 days/s
+f4 ep24 loss 1.5925 8s 2286 days/s | holdout(cap48) skill +13.03 | Demo  +38.9 Medi   +4.7 Vita  +21.7 Ment   -1.7 Slee   +1.6 (1s)
+f4 ep25 loss 1.5580 8s 2169 days/s
+f4 ep26 loss 1.5532 7s 2553 days/s
+f4 ep27 loss 1.5369 7s 2640 days/s | holdout(cap48) skill +12.23 | Demo  +37.5 Medi   +3.9 Vita  +20.9 Ment   -2.3 Slee   +1.1 (1s)
+f4 ep28 loss 1.5195 9s 2045 days/s
+f4 ep29 loss 1.5219 9s 1949 days/s
+f4 ep30 loss 1.5109 7s 2708 days/s | holdout(cap48) skill +11.65 | Demo  +36.0 Medi   +3.9 Vita  +20.2 Ment   -2.4 Slee   +0.6 (1s)
+f4 FINAL holdout(all days) skill +11.66 | Demo  +36.3 Medi   +2.9 Vita  +20.6 Ment   -2.3 Slee   +0.8 (9s)
+CV over folds 0,1,2,3,4 (n=3522): skill +12.22 | Demo  +37.1 Medi   -0.9 Vita  +21.2 Ment   -2.0 Slee   +5.6
+items: age=0.559 Biological=0.920 Diabetes=0.105 Hypertensi=0.423 cardiovasc=0.288 Heart Fail=0.012 Atrial fib=0.063 PH=0.074 CAD=0.074 Congenital=0.011 Peripheral=0.013 Cerebrovas=0.049 framingham=0.409 sleep_diag=0.345 BMI_values=0.674 BMI_catego=0.591 WeightKilo=0.757 SystolicBl=0.189 blood_pres=0.203 Hdl=0.166 Ldl=0.059 TotalChole=0.170 satisfiedw=0.181 feel_worth=0.150 feel_worth=0.111 feel_worth=0.137 feel_worth=0.137 work=0.912 vigorous_a=0.279 sleep_time=0.080 WakeUpTime=0.227 GoSleepTim=0.236
+gpu hours 0.355

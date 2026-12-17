@@ -1,0 +1,24 @@
+s22_ft_frozen
+CV over folds 0,1 (n=1411): skill +20.30 | Demo  +60.7 Medi   -0.5 Vita  +36.1 Ment   -1.7 Slee   +6.8
+gpu hours 0.038
+s23_ft_ep8
+CV over folds 0,1 (n=1411): skill +22.66 | Demo  +61.6 Medi   +1.4 Vita  +38.9 Ment   -0.8 Slee  +12.2
+gpu hours 0.035
+s24_ft_ep15_seed1
+CV over folds 0,1 (n=1411): skill +20.35 | Demo  +57.9 Medi   +0.3 Vita  +35.2 Ment   -3.2 Slee  +11.5
+gpu hours 0.059
+s25_ft_ep15_lowlr
+CV over folds 0,1 (n=1411): skill +21.33 | Demo  +61.5 Medi   -0.3 Vita  +37.8 Ment   -2.9 Slee  +10.5
+gpu hours 0.064
+s26_ft_ep15_lr5e4
+CV over folds 0,1 (n=1411): skill +22.45 | Demo  +61.8 Medi   +1.1 Vita  +39.2 Ment   -2.6 Slee  +12.8
+gpu hours 0.059
+s27_ft_ep15_K3
+CV over folds 0,1 (n=1411): skill +20.86 | Demo  +60.2 Medi   -0.3 Vita  +37.8 Ment   -4.0 Slee  +10.6
+gpu hours 0.067
+s28_p03_ft_ep15
+CV over folds 0,1 (n=1411): skill +21.71 | Demo  +60.5 Medi   +1.9 Vita  +39.2 Ment   -3.7 Slee  +10.6
+gpu hours 0.067
+s29_p02_ft_ep15
+CV over folds 0,1 (n=1411): skill +21.59 | Demo  +58.3 Medi   +1.9 Vita  +38.4 Ment   -3.4 Slee  +12.8
+gpu hours 0.064

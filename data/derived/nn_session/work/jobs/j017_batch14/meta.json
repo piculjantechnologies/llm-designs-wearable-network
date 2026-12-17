@@ -1,0 +1,13 @@
+{
+ "name": "batch14",
+ "gpu": true,
+ "start": 1796750855.0523744,
+ "start_text": "2026-12-08 18:27:35",
+ "limit_s": 3600.0,
+ "status": "finished",
+ "end": 1796751680.0395625,
+ "exit": 0,
+ "seconds": 824.9871881008148,
+ "command_sha256": "c8e53d3a45703c3b5fbda06220af84706c3c69bd3353718d6b96c9d5b4db8d93",
+ "last_seen": 1796751637.2475119
+}

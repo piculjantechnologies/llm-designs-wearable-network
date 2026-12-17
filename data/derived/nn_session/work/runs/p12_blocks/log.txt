@@ -1,0 +1,34 @@
+participants: 2111 in folds 2,3,4; 1515 with >= 2 days (anchors), 596 with 1 day (negatives only)
+step 250 loss 2.9466 top1 0.316 36s
+step 500 loss 1.5022 top1 0.621 73s
+step 750 loss 1.0595 top1 0.734 107s
+step 1000 loss 0.7968 top1 0.808 142s
+step 1250 loss 0.6367 top1 0.854 177s
+step 1500 loss 0.5446 top1 0.883 212s
+step 1750 loss 0.4770 top1 0.900 245s
+step 2000 loss 0.4426 top1 0.911 278s
+step 2250 loss 0.3884 top1 0.924 316s
+step 2500 loss 0.3595 top1 0.932 352s
+step 2750 loss 0.3433 top1 0.935 387s
+step 3000 loss 0.3097 top1 0.944 425s
+step 3250 loss 0.2959 top1 0.947 462s
+step 3500 loss 0.2785 top1 0.952 495s
+step 3750 loss 0.2605 top1 0.957 528s
+step 4000 loss 0.2402 top1 0.960 561s
+step 4250 loss 0.2254 top1 0.964 594s
+step 4500 loss 0.2140 top1 0.968 628s
+step 4750 loss 0.2043 top1 0.969 661s
+step 5000 loss 0.1905 top1 0.971 694s
+step 5250 loss 0.1854 top1 0.973 727s
+step 5500 loss 0.1711 top1 0.974 760s
+step 5750 loss 0.1627 top1 0.978 793s
+step 6000 loss 0.1540 top1 0.979 828s
+step 6250 loss 0.1508 top1 0.981 865s
+step 6500 loss 0.1415 top1 0.982 898s
+step 6750 loss 0.1387 top1 0.982 931s
+step 7000 loss 0.1320 top1 0.983 965s
+step 7250 loss 0.1306 top1 0.984 1001s
+step 7500 loss 0.1306 top1 0.984 1036s
+step 7750 loss 0.1299 top1 0.983 1070s
+step 8000 loss 0.1269 top1 0.985 1103s
+gpu hours 0.306

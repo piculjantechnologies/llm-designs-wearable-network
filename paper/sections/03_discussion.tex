@@ -1,0 +1,90 @@
+\section{Discussion}
+\label{sec:discussion}
+
+A general-purpose LLM, given raw minute-level data and a laptop GPU, designed and trained in one day a model with a
+skill of $\TestSkill\%$ against the linear reference on the OpenMHC test participants, $\DiffLsm$ percentage points
+above the best published method. With the benchmark's
+metrics it had the best average rank and the highest skill in every domain, although two of these domain leads were
+not statistically clear, the lead in mental well-being rests on banded tasks, where its continuous output has an
+advantage, and with AUROC it trailed LSM-2 in the medical domain. The session cost US\$\Usd{} of model usage
+and \GpuHours{} hours of a laptop GPU; pre-training the best published method alone took about 45~GPU-hours on a
+data-centre card~\citep{schuetz2026openmhc}, although the hardware differs and this is not a controlled comparison.
+
+The comparison needs to be read with care. The foundation models in the benchmark are, in the words of its authors,
+``best-effort reimplementations'' that ``may not reproduce the performance of the original proprietary
+models''~\citep{schuetz2026openmhc}. They were pre-trained with general objectives and read out with probes, whereas the
+LLM built its network for these 32 tasks and trained it end to end, and the model's continuous output on the banded
+tasks adds to the difference (without these tasks it was $\SensNoBandedDiff$ points above LSM-2). The result
+therefore shows that an LLM can
+produce a strong task-specific model for this benchmark; it does not show that this network is a better foundation
+model. Simple baselines can be strong as well: gradient-boosted trees on hand-made features reach $\XgbSkill\%$ in the
+benchmark.
+
+None of the ingredients of the LLM's model is new. Contrasting segments of the same person against other
+people~\citep{abbaspourazad2024large,kiyasseh2021clocs,diamant2022patient}, multi-scale convolutions, short fine-tuning
+and ensembles~\citep{lakshminarayanan2017simple} are established. The LLM's contribution lies in the engineering
+judgement that combined them under tight limits: an 8-bit code that keeps minute resolution and lets \TrainGB{}~GB of
+data fit in memory; explicit flags for missing sensors in place of imputation; a pretext task matched to labels that
+describe persons, not days; a development protocol that guarded against the leakage its own pre-training would
+otherwise have caused; and a decision to stop when further changes stayed within noise. Its finding that hourly
+averaging costs skill agrees with the benchmark's, where the largest loss for LSM-2 came from hourly
+input~\citep{schuetz2026openmhc}; 5-minute averaging cost no clear skill. The LLM also ran ablations that the brief had
+not asked for and reported, against its own headline number, what they showed.
+
+Much of the accuracy in the body-size tasks probably reflects how the device computes energy rather than physiological
+inference. The Apple Watch converts estimated effort into calories with the user's body
+weight~\citep{apple2024calorimetry}, and the benchmark's body-weight label is the body mass recorded in HealthKit, from
+which BMI and its category are derived. If, as seems likely, the device's weight and the label go back to the same
+record, a model that sees the energy channel can recover the label from the way calories scale with movement. The
+LLM's ablation shows this for its own network. For the published methods it is likely but not shown: neither LSM-2 nor XGBoost
+predicted weight better than chance in the test participants without energy data, but most of these participants had
+no watch data at all. The three affected tasks belong to the vitals domain, which has eight. Leaving them out lowers
+overall skill by \WeightShareOurs\% of its value for the LLM's model, \WeightShareLsm\% for LSM-2 and
+\WeightShareXgb\% for XGBoost, but does not change the comparison. We suggest that results on this benchmark be
+reported with and without these three tasks, or with the energy channel removed. The device also uses height, age and
+sex in the calculation~\citep{apple2026support}, so calorie-derived inputs could inform other tasks too, although
+blanking the channel hardly changed the result for age (Table~\ref{tab:ablation}); a similar caveat has been raised
+for the inputs of WBM~\citep{erturk2025beyond}.
+
+In the medical domain as a whole the model was not distinguishable from the linear reference, which for all medical
+tasks except the Framingham risk score also uses age, sex and BMI. Task by task (post hoc), intervals excluded zero in
+its favour for \MedSigAboveLinearList{} and against it for \MedSigBelowLinearList, and with AUROC in place of AUPRC its medical-domain
+skill was negative. The labels are self-reported and several conditions are rare. The benchmark's authors describe
+these tasks as retrospective digital phenotyping, not diagnosis or screening~\citep{schuetz2026openmhc}, and nothing in
+this result supports a clinical use.
+
+The LLM did not predict from a participant's data itself, as in the benchmark's own tests of
+LLMs~\citep{schuetz2026openmhc}; it built and trained a predictor. The delivered model, an ensemble of \NNets{} small
+conventional networks, runs on a laptop in minutes without any LLM. While it was designed, participant records stayed on
+the author's computer: apart from the brief and the tool definitions, only the text returned by the LLM's tool calls
+reached the model vendor, and it held aggregate numbers apart from the few single-participant values described in
+Methods. This design suits data-use terms that restrict passing participant-level data to third parties. A group that
+holds wearable data under such terms could run the same protocol on its own computer; whether it would succeed on
+another cohort is untested.
+
+This study has limitations. It is one session of one LLM on one benchmark. LLM output is not deterministic and GPU
+training is not exactly repeatable, so the spread of outcomes over repeated sessions is unknown; the result is an
+existence proof, not an expected value. The protocol was fixed in advance but not registered with a third party; the
+hashes of the brief and the harness, recorded at the start of the session, and the hashes and last-change times of the
+evaluation scripts on the author's computer (Supplementary Table~\ref{tab:session}) are the evidence of its timing. The human contribution is not zero. The
+author wrote the brief and the data dictionary, which carried domain knowledge (the stored unit of heart rate, the
+benchmark's rule for zeros and missing values, a time-zone problem in the sleep-time labels, and kinds of hand-made
+summaries of the minute data that predict well). The brief also named design options, among them label-free pre-training (as the
+approach of the best published method) and averaging several networks; the LLM chose among them, but not every
+option was its own idea. The LLM may also have met the benchmark paper or related literature in its training data,
+although no published method approaches the reported score.
+
+The model itself has limits that matter for use. It receives the length of the record, which correlates with age in
+this cohort (Spearman correlation \NdaysAgeRho{} among the training participants); this cue would not transfer to a study
+with a fixed recording period. The cohort consists of volunteers who are predominantly male and
+white~\citep{schuetz2026openmhc}; we report no results by demographic subgroup, no calibration and no external
+validation, and the labels are questionnaire answers or HealthKit records rather than clinical measurements. Finally,
+we did not tune the comparison methods, the per-task comparisons are not adjusted for multiplicity, and the cost
+reflects one vendor's list prices at one time.
+
+The next step is to repeat the protocol: with several sessions per LLM, as an engineering study has
+done~\citep{liu2026automating}, the variance between sessions and the differences between LLMs become measurable, and
+the scaffolding can be reduced step by step to find out how much of it is needed. The same design applies to any biosignal benchmark with a protected test set. In this study the record of
+the session was as informative as the score, because the LLM's own ablations exposed a shortcut that probably affects
+every method on this benchmark. Design sessions of this kind, with the test set kept out of reach and every step
+recorded, are a practical and auditable way to build, and to examine, models for wearable signals.

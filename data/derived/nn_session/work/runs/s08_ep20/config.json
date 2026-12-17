@@ -1,0 +1,20 @@
+{
+ "run": "s08_ep20",
+ "folds": "0,1,2,3,4",
+ "seed": 0,
+ "epochs": 20,
+ "B": 48,
+ "K": 12,
+ "lr": 0.002,
+ "wd": 0.05,
+ "drop": 0.3,
+ "enc": "{}",
+ "dh": 256,
+ "no_std": false,
+ "ema": 0.995,
+ "eval_cap": 48,
+ "eval_every": 3,
+ "final_cap": 0,
+ "init": "",
+ "save": 1
+}

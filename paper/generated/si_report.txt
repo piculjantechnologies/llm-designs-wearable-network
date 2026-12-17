@@ -1,0 +1,6 @@
+brief: 10,626 bytes, SHA-256 c17d2e987ad6bcc5... equals the hash recorded at session start
+data dictionary: the 'max' column of the record-length table (2 cells) removed
+notebook: one sentence with the observed extreme values of four channels removed
+notebook: 1 non-ASCII character(s) written in ASCII
+final message: 2 non-ASCII character(s) written in ASCII
+configuration table: 13 settings

@@ -1,0 +1,337 @@
+% References of the manuscript. Every entry was checked on 9 December 2026 (zhu2026clinicrealm and liu2026automating on
+% 17 December 2026) against the record named in its comment:
+%   [arXiv]    title, authors and comment line from the arXiv API (export.arxiv.org/api/query?id_list=...)
+%   [Crossref] title, authors, journal, volume and pages from api.crossref.org/works/<DOI>
+%   [page]     the page itself was opened (proceedings sites: title, authors and page numbers from the page's metadata)
+% Author lists of more than eight people are cut after the sixth ("and others").
+
+% ---------------------------------------------------------------- benchmark and data
+% source: [arXiv] v4 of 17 Nov 2026, journal reference "NeurIPS 2026"; [page] neurips.cc poster 139369, track name
+@misc{schuetz2026openmhc,
+  author = {Schuetz, Narayan and Bai, Yuze and Pan, Lianggang and Eggert, Edgar and Nerrise, Favour and
+            Delgado-SanMartin, Juan and others},
+  title  = {{OpenMHC}: Accelerating the science of wearable foundation models},
+  year   = {2026},
+  howpublished = {Advances in Neural Information Processing Systems (NeurIPS 2026), Evaluations \& Datasets track;
+                  arXiv:2607.16235v4 (version of 17 November)},
+  doi    = {10.48550/arXiv.2607.16235}
+}
+% source: [page] Harvard Dataverse metadata of the deposit, version 1.4 released 18 Nov 2026 (it spells the first author
+% Sch\"utz; written here as in the benchmark report, for one spelling in the list)
+@misc{schuetz2026data,
+  author = {Schuetz, Narayan and Bai, Yuze and Pan, Lianggang and Eggert, Edgar and Nerrise, Favour and
+            Delgado-SanMartin, Juan and others},
+  title  = {{OpenMyHeartCounts} ({OpenMHC})},
+  year   = {2026},
+  howpublished = {Harvard Dataverse, version 1.4 [dataset], \url{https://doi.org/10.7910/DVN/XNBITM}},
+  doi    = {10.7910/DVN/XNBITM}
+}
+% source: [Crossref]
+@article{mcconnell2017feasibility,
+  author  = {McConnell, Michael V. and Shcherbina, Anna and Pavlovic, Aleksandra and Homburger, Julian R. and
+             Goldfeder, Rachel L. and Waggot, Daryl and others},
+  title   = {Feasibility of obtaining measures of lifestyle from a smartphone app: the {MyHeart Counts} cardiovascular
+             health study},
+  journal = {JAMA Cardiol.}, year = {2017}, volume = {2}, number = {1}, pages = {67--76},
+  doi     = {10.1001/jamacardio.2016.4395}
+}
+% source: [Crossref]
+@article{hershman2019physical,
+  author  = {Hershman, Steven G. and Bot, Brian M. and Shcherbina, Anna and Doerr, Megan and Moayedi, Yasbanoo and
+             Pavlovic, Aleksandra and others},
+  title   = {Physical activity, sleep and cardiovascular health data for 50,000 individuals from the {MyHeart Counts}
+             study},
+  journal = {Sci. Data}, year = {2019}, volume = {6}, pages = {24},
+  doi     = {10.1038/s41597-019-0016-7}
+}
+
+% ---------------------------------------------------------------- wearable foundation models, contrastive learning
+% source: [page] proceedings.iclr.cc (title, 6 authors, pages)
+@inproceedings{abbaspourazad2024large,
+  author    = {Abbaspourazad, Salar and Elachqar, Oussama and Miller, Andrew C. and Emrani, Saba and
+               Nallasamy, Udhyakumar and Shapiro, Ian},
+  title     = {Large-scale training of foundation models for wearable biosignals},
+  booktitle = {International Conference on Learning Representations (ICLR)}, year = {2024}, pages = {3158--3181}
+}
+% source: [arXiv] 2410.13638; [page] proceedings.iclr.cc (title, 18 authors, pages)
+@inproceedings{narayanswamy2024scaling,
+  author    = {Narayanswamy, Girish and Liu, Xin and Ayush, Kumar and Yang, Yuzhe and Xu, Xuhai and Liao, Shun and others},
+  title     = {Scaling wearable foundation models},
+  booktitle = {International Conference on Learning Representations (ICLR)}, year = {2025}, pages = {59382--59413}
+}
+% source: [arXiv] 2506.05321
+@misc{xu2025lsm2,
+  author = {Xu, Maxwell A. and Narayanswamy, Girish and Ayush, Kumar and Spathis, Dimitris and Liao, Shun and
+            Tailor, Shyam A. and others},
+  title  = {{LSM-2}: Learning from incomplete wearable sensor data},
+  year   = {2025}, howpublished = {arXiv:2506.05321}, doi = {10.48550/arXiv.2506.05321}
+}
+% source: [arXiv] 2507.00191; [page] proceedings.mlr.press/v267/erturk25a.html (pages)
+@inproceedings{erturk2025beyond,
+  author    = {Erturk, Eray and Kamran, Fahad and Abbaspourazad, Salar and Jewell, Sean and Sharma, Harsh and
+               Li, Yujie and others},
+  title     = {Beyond sensor data: foundation models of behavioral data from wearables improve health predictions},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research}, volume = {267}, pages = {15516--15541}, year = {2025}
+}
+% source: [arXiv] 2005.13249; [page] proceedings.mlr.press/v139/kiyasseh21a.html (pages)
+@inproceedings{kiyasseh2021clocs,
+  author    = {Kiyasseh, Dani and Zhu, Tingting and Clifton, David A.},
+  title     = {{CLOCS}: Contrastive learning of cardiac signals across space, time, and patients},
+  booktitle = {Proceedings of the 38th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research}, volume = {139}, pages = {5606--5615}, year = {2021}
+}
+% source: [Crossref]; [page] journals.plos.org (positive pairs are ECGs of the same patient taken at different times).
+% Replaces Cheng et al. 2020 (arXiv:2007.04871), whose subject-specific loss draws its negatives from the same subject
+% and which therefore did not support the sentences that cited it.
+@article{diamant2022patient,
+  author  = {Diamant, Nathaniel and Reinertsen, Erik and Song, Steven and Aguirre, Aaron D. and Stultz, Collin M. and
+             Batra, Puneet},
+  title   = {Patient contrastive learning: A performant, expressive, and practical approach to electrocardiogram
+             modeling},
+  journal = {PLoS Comput. Biol.}, year = {2022}, volume = {18}, number = {2}, pages = {e1009862},
+  doi     = {10.1371/journal.pcbi.1009862}
+}
+% source: [arXiv] 1807.03748
+@misc{oord2018representation,
+  author = {van den Oord, Aaron and Li, Yazhe and Vinyals, Oriol},
+  title  = {Representation learning with contrastive predictive coding},
+  year   = {2018}, howpublished = {arXiv:1807.03748}, doi = {10.48550/arXiv.1807.03748}
+}
+% source: [arXiv] 1612.01474; [page] papers.nips.cc (title, 3 authors, volume 30; the proceedings give no pages)
+@inproceedings{lakshminarayanan2017simple,
+  author    = {Lakshminarayanan, Balaji and Pritzel, Alexander and Blundell, Charles},
+  title     = {Simple and scalable predictive uncertainty estimation using deep ensembles},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NIPS 2017)}, year = {2017}
+}
+
+% ---------------------------------------------------------------- language models applied to wearable data
+% source: [arXiv] 2305.15525
+@misc{liu2023fewshot,
+  author = {Liu, Xin and McDuff, Daniel and Kovacs, Geza and Galatzer-Levy, Isaac and Sunshine, Jacob and
+            Zhan, Jiening and others},
+  title  = {Large language models are few-shot health learners},
+  year   = {2023}, howpublished = {arXiv:2305.15525}, doi = {10.48550/arXiv.2305.15525}
+}
+% source: [arXiv] 2401.06866; [page] proceedings.mlr.press/v248/kim24b.html (published version: title, 5 authors, pages)
+@inproceedings{kim2024healthllm,
+  author    = {Kim, Yubin and Xu, Xuhai and McDuff, Daniel and Breazeal, Cynthia and Park, Hae Won},
+  title     = {{Health-LLM}: Large language models for health prediction via wearable sensor data},
+  booktitle = {Proceedings of the Fifth Conference on Health, Inference, and Learning},
+  series    = {Proceedings of Machine Learning Research}, volume = {248}, pages = {522--539}, year = {2024}
+}
+% source: [Crossref]
+@article{khasentino2025phllm,
+  author  = {Khasentino, Justin and Belyaeva, Anastasiya and Liu, Xin and Yang, Zhun and Furlotte, Nicholas A. and
+             Lee, Chace and others},
+  title   = {A personal health large language model for sleep and fitness coaching},
+  journal = {Nat. Med.}, year = {2025}, volume = {31}, number = {10}, pages = {3394--3403},
+  doi     = {10.1038/s41591-025-03888-0}
+}
+% source: [arXiv] 2510.02410; [page] proceedings.mlr.press/v306/langer26a.html (published version: title, 22 authors, pages)
+@inproceedings{langer2025opentslm,
+  author    = {Langer, Patrick and Kaar, Thomas and Rosenblattl, Max and Xu, Maxwell A. and Chow, Winnie and
+               Maritsch, Martin and others},
+  title     = {{OpenTSLM}: Time-series language models for reasoning over multivariate medical text- and time-series
+               data},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research}, volume = {306}, pages = {62642--62676}, year = {2026}
+}
+% source: [Crossref] published version (40 authors; its author order differs from arXiv:2508.20148)
+@article{heydari2025pha,
+  author  = {Heydari, A. Ali and Gu, Ken and Srinivas, Vidya and Yu, Hong and Paruchuri, Akshay and Zhang, Zhihan and
+             others},
+  title   = {The anatomy of a personal health agent},
+  journal = {Nature}, year = {2026}, volume = {659}, number = {8139}, pages = {197--207},
+  doi     = {10.1038/s41586-026-11161-8}
+}
+% source: [Crossref] (12 authors); the abstract and the discussion on the journal's page give the cited finding
+@article{zhu2026clinicrealm,
+  author  = {Zhu, Yinghao and Gao, Junyi and Wang, Zixiang and Liao, Weibin and Zheng, Xiaochen and Liang, Lifang and
+             others},
+  title   = {{ClinicRealm}: Re-evaluating large language models with conventional machine learning for non-generative
+             clinical prediction tasks},
+  journal = {npj Digit. Med.}, year = {2026}, volume = {9}, pages = {319},
+  doi     = {10.1038/s41746-026-02539-z}
+}
+
+% ---------------------------------------------------------------- agents that do machine-learning engineering
+% source: [Crossref] (4 authors); numbers from the preprint, arXiv:2510.01398 (24,579 data points; 10 trials per set-up;
+% test RMSE: experts' deep ensemble 228.9, best run 230.2, mean of the runs 250.4 and 251.1)
+@article{liu2026automating,
+  author  = {Liu, Yang and Abulawi, Zaid and Garimidi, Abhiram and Lim, Doyeong},
+  title   = {Automating data-driven modeling and analysis for engineering applications using large language model agents},
+  journal = {Knowl.-Based Syst.}, year = {2026}, volume = {343}, pages = {115989},
+  doi     = {10.1016/j.knosys.2026.115989}
+}
+% source: [arXiv] 2410.07095; [page] proceedings.iclr.cc (title, 12 authors, pages)
+@inproceedings{chan2025mlebench,
+  author    = {Chan, Jun Shern and Chowdhury, Neil and Jaffe, Oliver and Aung, James and Sherburn, Dane and Mays, Evan
+               and others},
+  title     = {{MLE-bench}: Evaluating machine learning agents on machine learning engineering},
+  booktitle = {International Conference on Learning Representations (ICLR)}, year = {2025}, pages = {50466--50494}
+}
+% source: [arXiv] 2502.13138
+@misc{jiang2025aide,
+  author = {Jiang, Zhengyao and Schmidt, Dominik and Srikanth, Dhruv and Xu, Dixing and Kaplan, Ian and
+            Jacenko, Deniss and Wu, Yuxiang},
+  title  = {{AIDE}: {AI}-driven exploration in the space of code},
+  year   = {2025}, howpublished = {arXiv:2502.13138}, doi = {10.48550/arXiv.2502.13138}
+}
+% source: [arXiv] 2411.15114; [page] proceedings.mlr.press/v267/wijk25a.html (pages)
+@inproceedings{wijk2024rebench,
+  author    = {Wijk, Hjalmar and Lin, Tao and Becker, Joel and Jawhar, Sami and Parikh, Neev and Broadley, Thomas and others},
+  title     = {{RE-Bench}: Evaluating frontier {AI} {R\&D} capabilities of language model agents against human experts},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research}, volume = {267}, pages = {66772--66832}, year = {2025}
+}
+% source: [arXiv] 2504.01848; [page] proceedings.mlr.press/v267/starace25a.html (published version: title, 13 authors, pages)
+@inproceedings{starace2025paperbench,
+  author    = {Starace, Giulio and Jaffe, Oliver and Sherburn, Dane and Aung, James and Chan, Jun Shern and
+               Maksin, Leon and others},
+  title     = {{PaperBench}: Evaluating {AI}'s ability to replicate {AI} research},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research}, volume = {267}, pages = {56843--56873}, year = {2025}
+}
+% source: [Crossref]
+@article{lu2026aiscientist,
+  author  = {Lu, Chris and Lu, Cong and Lange, Robert Tjarko and Yamada, Yutaro and Hu, Shengran and Foerster, Jakob
+             and Ha, David and Clune, Jeff},
+  title   = {Towards end-to-end automation of {AI} research},
+  journal = {Nature}, year = {2026}, volume = {651}, pages = {914--919},
+  doi     = {10.1038/s41586-026-10265-5}
+}
+% source: [arXiv] 2505.13291
+@misc{cai2025timeseriesgym,
+  author = {Cai, Yifu and Li, Xinyu and Goswami, Mononito and Wili{\'n}ski, Micha{\l} and Welter, Gus and
+            Dubrawski, Artur},
+  title  = {{TimeSeriesGym}: A scalable benchmark for (time series) machine learning engineering agents},
+  year   = {2025}, howpublished = {arXiv:2505.13291}, doi = {10.48550/arXiv.2505.13291}
+}
+
+% ---------------------------------------------------------------- agents that build models for medical data
+% source: [Crossref] (7 authors, volume, article number)
+@article{tayebi2024automl,
+  author  = {Tayebi Arasteh, Soroosh and Han, Tianyu and Lotfinia, Mahshad and Kuhl, Christiane and Kather, Jakob Nikolas
+             and Truhn, Daniel and Nebelung, Sven},
+  title   = {Large language models streamline automated machine learning for clinical studies},
+  journal = {Nat. Commun.}, year = {2024}, volume = {15}, pages = {1603},
+  doi     = {10.1038/s41467-024-45879-8}
+}
+% source: [page] PubMed Central PMC13340167 (11 authors; Bioinformatics 42, Suppl. 1, btag250)
+@article{martinek2026agentomics,
+  author  = {Martinek, Vlastimil and Gariboldi, Andrea and Tzimotoudis, Dimosthenis and Galea, Mark and
+             Zacharopoulou, Elissavet and Alberdi Escudero, Aitor and others},
+  title   = {Agentomics: an agentic system that autonomously develops novel state-of-the-art solutions for biomedical
+             machine learning tasks},
+  journal = {Bioinformatics}, year = {2026}, volume = {42}, number = {Supplement 1}, pages = {btag250},
+  doi     = {10.1093/bioinformatics/btag250}
+}
+% source: [arXiv] 2610.25069 v1 (the abstract page and the PDF disagree on the number of authors; first author only)
+@misc{zhou2026automdbench,
+  author = {Zhou, Shenqi and others},
+  title  = {{Auto-MD-bench}: Evaluating autoresearch agents for real-world medical tasks},
+  year   = {2026}, howpublished = {arXiv:2610.25069}, doi = {10.48550/arXiv.2610.25069}
+}
+% source: [arXiv] 2604.14615 v2 (36 authors)
+@misc{kim2026codas,
+  author = {Kim, Yubin and Rahman, Salman and Schmidgall, Samuel and Park, Chunjong and Heydari, A. Ali and
+            Metwally, Ahmed A. and others},
+  title  = {An {AI} co-data-scientist for prioritizing candidate biomarkers from wearable sensor data},
+  year   = {2026}, howpublished = {arXiv:2604.14615}, doi = {10.48550/arXiv.2604.14615}
+}
+
+% ---------------------------------------------------------------- agents that design models for biosignals
+% source: [arXiv] 2605.22759
+@misc{narayanswamy2026sensorfm,
+  author = {Narayanswamy, Girish and Xu, Maxwell A. and Heydari, A. Ali and Abdel-Ghaffar, Samy and
+            Guerard, Marius and Vaillancourt, Kara and others},
+  title  = {Towards a general intelligence and interface for wearable health data},
+  year   = {2026}, howpublished = {arXiv:2605.22759}, doi = {10.48550/arXiv.2605.22759}
+}
+% source: [arXiv] 2602.13473
+@misc{wang2026neuroweaver,
+  author = {Wang, Guoan and Yang, Shihao and Liu, Feng},
+  title  = {{NeuroWeaver}: An autonomous evolutionary agent for exploring the programmatic space of {EEG} analysis
+            pipelines},
+  year   = {2026}, howpublished = {arXiv:2602.13473}, doi = {10.48550/arXiv.2602.13473}
+}
+% source: [arXiv] 2607.24419
+@misc{deng2026recursiveecg,
+  author = {Deng, Jinliang and Niu, Yiming and Pan, Yibo and Shao, Zhiqi and Luo, Qin and Tong, Yongxin},
+  title  = {Failures reveal what metrics miss: an evidence-driven agent for recursive refinement of {ECG} classifiers},
+  year   = {2026}, howpublished = {arXiv:2607.24419}, doi = {10.48550/arXiv.2607.24419}
+}
+% source: [Crossref]
+@inproceedings{trirat2025monaq,
+  author    = {Trirat, Patara and Lee, Jae-Gil},
+  title     = {{MONAQ}: Multi-objective neural architecture querying for time-series analysis on resource-constrained
+               devices},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2025}, year = {2025},
+  pages     = {16922--16950}, doi = {10.18653/v1/2025.findings-emnlp.918}
+}
+% source: [arXiv] 2603.15939
+@misc{hardarson2026datalocal,
+  author = {Hardarson, Emil and Biedebach, Luka and {\'O}marsson, {\'O}mar Bessi and Hr{\'o}lfsson, Teitur and
+            Islind, Anna Sigridur and {\'O}skarsd{\'o}ttir, Mar{\'i}a},
+  title  = {Data-local autonomous {LLM}-guided neural architecture search for multiclass multimodal time-series
+            classification},
+  year   = {2026}, howpublished = {arXiv:2603.15939}, doi = {10.48550/arXiv.2603.15939}
+}
+% source: [Crossref] and [page] aclanthology.org/2026.findings-emnlp.1688 (published version: new title, 5 authors, pages);
+% both records swap the given and family name of Gang Liu, written here as on arXiv:2602.01078
+@inproceedings{xia2026autohealth,
+  author    = {Xia, Tong and Li, Weibin and Liu, Yu and Liu, Gang and Li, Yong},
+  title     = {{AutoHealth}: Uncertainty-aware multi-agent framework for autonomous health prediction},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026}, year = {2026},
+  pages     = {36027--36083}, doi = {10.18653/2026.findings-emnlp.1688}
+}
+
+% ---------------------------------------------------------------- vendor and manufacturer documents, methods
+% source: [page] lists the identifier claude-fable-5-2
+@misc{anthropic2026models,
+  author = {{Anthropic}},
+  title  = {Models overview},
+  year   = {2026},
+  howpublished = {Claude API documentation, \url{https://platform.claude.com/docs/en/models/overview}},
+  note   = {Accessed 9 December 2026}
+}
+% source: [page] lists the prices used by the harness
+@misc{anthropic2026pricing,
+  author = {{Anthropic}},
+  title  = {Pricing},
+  year   = {2026},
+  howpublished = {Claude API documentation, \url{https://platform.claude.com/docs/en/about-claude/pricing}},
+  note   = {Accessed 9 December 2026}
+}
+% source: [page] PDF opened; the sentence on weight is on p. 18
+@misc{apple2024calorimetry,
+  author = {{Apple Inc.}},
+  title  = {Using {Apple Watch} to measure heart rate, calorimetry, and activity},
+  year   = {2024},
+  howpublished = {White paper, November 2024,
+                  \url{https://www.apple.com/health/pdf/Heart_Rate_Calorimetry_Activity_on_Apple_Watch_November_2024.pdf}},
+  note   = {Accessed 9 December 2026}
+}
+% source: [page] section "Keep your personal information up to date"
+@misc{apple2026support,
+  author = {{Apple Inc.}},
+  title  = {Get the most accurate measurements using your {Apple Watch}},
+  year   = {2026},
+  howpublished = {Apple Support, \url{https://support.apple.com/en-us/105002}},
+  note   = {Accessed 9 December 2026}
+}
+% source: as in the author's earlier manuscript
+@book{efron1993bootstrap,
+  author    = {Efron, Bradley and Tibshirani, Robert J.},
+  title     = {An Introduction to the Bootstrap},
+  publisher = {Chapman \& Hall}, address = {New York}, year = {1993}
+}
+% source: [Crossref]
+@article{merrill2026phia,
+  author  = {Merrill, Mike A. and Paruchuri, Akshay and Rezaei, Naghmeh and Kovacs, Geza and Perez, Javier and
+             Liu, Yun and others},
+  title   = {Transforming wearable data into personal health insights using large language model agents},
+  journal = {Nat. Commun.}, year = {2026}, volume = {17}, pages = {1143},
+  doi     = {10.1038/s41467-025-67922-y}
+}

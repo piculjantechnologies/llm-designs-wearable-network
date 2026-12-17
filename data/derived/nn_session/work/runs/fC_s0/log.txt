@@ -1,0 +1,55 @@
+cache loaded 13s, days 661521
+init encoder: <All keys matched successfully>
+params 897792
+f0 ep01 loss 2.6705 9s 1190 days/s
+f0 ep02 loss 2.2326 8s 1391 days/s
+f0 ep03 loss 2.1418 8s 1372 days/s | holdout(cap48) skill +22.81 | Demo  +61.5 Medi   +4.7 Vita  +36.9 Ment   -0.3 Slee  +11.3 (2s)
+f0 ep04 loss 2.0374 8s 1454 days/s
+f0 ep05 loss 1.9331 8s 1377 days/s
+f0 ep06 loss 1.8301 4s 2679 days/s | holdout(cap48) skill +24.97 | Demo  +67.0 Medi   +5.8 Vita  +39.1 Ment   -2.9 Slee  +15.8 (1s)
+f0 ep07 loss 1.7446 4s 2481 days/s
+f0 ep08 loss 1.7133 5s 2173 days/s | holdout(cap48) skill +25.03 | Demo  +67.0 Medi   +6.0 Vita  +39.2 Ment   -3.5 Slee  +16.5 (1s)
+f0 FINAL holdout(all days) skill +25.08 | Demo  +67.2 Medi   +5.9 Vita  +39.1 Ment   -3.4 Slee  +16.6 (9s)
+init encoder: <All keys matched successfully>
+f1 ep01 loss 2.6595 6s 1739 days/s
+f1 ep02 loss 2.2780 7s 1541 days/s
+f1 ep03 loss 2.1548 6s 1852 days/s | holdout(cap48) skill +23.34 | Demo  +63.1 Medi   -0.6 Vita  +40.4 Ment   +4.2 Slee   +9.6 (1s)
+f1 ep04 loss 2.0272 6s 1757 days/s
+f1 ep05 loss 1.9251 8s 1394 days/s
+f1 ep06 loss 1.7994 8s 1386 days/s | holdout(cap48) skill +24.57 | Demo  +63.6 Medi   +0.2 Vita  +42.5 Ment   +4.9 Slee  +11.7 (1s)
+f1 ep07 loss 1.7377 7s 1457 days/s
+f1 ep08 loss 1.6949 7s 1469 days/s | holdout(cap48) skill +24.61 | Demo  +63.8 Medi   +1.0 Vita  +42.6 Ment   +4.0 Slee  +11.7 (1s)
+f1 FINAL holdout(all days) skill +24.68 | Demo  +63.8 Medi   +1.0 Vita  +42.7 Ment   +4.2 Slee  +11.7 (9s)
+init encoder: <All keys matched successfully>
+f2 ep01 loss 2.6998 7s 1575 days/s
+f2 ep02 loss 2.2883 6s 1704 days/s
+f2 ep03 loss 2.1585 4s 2963 days/s | holdout(cap48) skill +24.23 | Demo  +60.3 Medi   +4.4 Vita  +40.0 Ment   +5.5 Slee  +11.0 (1s)
+f2 ep04 loss 2.0435 7s 1498 days/s
+f2 ep05 loss 1.9402 4s 3053 days/s
+f2 ep06 loss 1.8192 5s 2238 days/s | holdout(cap48) skill +25.70 | Demo  +61.5 Medi   +6.3 Vita  +43.0 Ment   +5.5 Slee  +12.2 (1s)
+f2 ep07 loss 1.7510 6s 1908 days/s
+f2 ep08 loss 1.7138 8s 1396 days/s | holdout(cap48) skill +25.81 | Demo  +62.0 Medi   +5.8 Vita  +42.9 Ment   +5.5 Slee  +12.8 (1s)
+f2 FINAL holdout(all days) skill +26.01 | Demo  +62.1 Medi   +6.2 Vita  +42.9 Ment   +5.6 Slee  +13.3 (10s)
+init encoder: <All keys matched successfully>
+f3 ep01 loss 2.7029 6s 1852 days/s
+f3 ep02 loss 2.2852 4s 3004 days/s
+f3 ep03 loss 2.1547 4s 2915 days/s | holdout(cap48) skill +23.16 | Demo  +55.2 Medi   +1.3 Vita  +41.8 Ment  +11.0 Slee   +6.4 (1s)
+f3 ep04 loss 2.0480 8s 1454 days/s
+f3 ep05 loss 1.9348 8s 1409 days/s
+f3 ep06 loss 1.8205 7s 1577 days/s | holdout(cap48) skill +25.54 | Demo  +60.0 Medi   +3.6 Vita  +43.9 Ment  +11.4 Slee   +8.9 (1s)
+f3 ep07 loss 1.7485 7s 1465 days/s
+f3 ep08 loss 1.7087 8s 1391 days/s | holdout(cap48) skill +25.91 | Demo  +60.7 Medi   +4.6 Vita  +43.8 Ment  +11.8 Slee   +8.6 (1s)
+f3 FINAL holdout(all days) skill +25.83 | Demo  +60.7 Medi   +4.4 Vita  +43.8 Ment  +11.9 Slee   +8.4 (9s)
+init encoder: <All keys matched successfully>
+f4 ep01 loss 2.6810 6s 1939 days/s
+f4 ep02 loss 2.2414 7s 1612 days/s
+f4 ep03 loss 2.1343 4s 2959 days/s | holdout(cap48) skill +23.18 | Demo  +56.2 Medi   +5.4 Vita  +42.4 Ment   +8.9 Slee   +3.0 (1s)
+f4 ep04 loss 2.0148 6s 1735 days/s
+f4 ep05 loss 1.9057 7s 1466 days/s
+f4 ep06 loss 1.8193 8s 1420 days/s | holdout(cap48) skill +25.92 | Demo  +62.4 Medi   +6.2 Vita  +43.3 Ment  +11.4 Slee   +6.3 (1s)
+f4 ep07 loss 1.7350 7s 1465 days/s
+f4 ep08 loss 1.6922 8s 1372 days/s | holdout(cap48) skill +25.94 | Demo  +62.3 Medi   +6.8 Vita  +43.5 Ment  +11.6 Slee   +5.5 (1s)
+f4 FINAL holdout(all days) skill +25.89 | Demo  +62.5 Medi   +6.3 Vita  +43.5 Ment  +12.0 Slee   +5.2 (9s)
+CV over folds 0,1,2,3,4 (n=3522): skill +24.37 | Demo  +63.0 Medi   +1.8 Vita  +41.7 Ment   +5.3 Slee  +10.1
+items: age=0.654 Biological=0.965 Diabetes=0.128 Hypertensi=0.482 cardiovasc=0.266 Heart Fail=0.012 Atrial fib=0.039 PH=0.050 CAD=0.081 Congenital=0.019 Peripheral=0.012 Cerebrovas=0.064 framingham=0.515 sleep_diag=0.374 BMI_values=0.840 BMI_catego=0.767 WeightKilo=0.883 SystolicBl=0.244 blood_pres=0.247 Hdl=0.225 Ldl=0.140 TotalChole=0.254 satisfiedw=0.231 feel_worth=0.187 feel_worth=0.190 feel_worth=0.186 feel_worth=0.229 work=0.914 vigorous_a=0.305 sleep_time=0.065 WakeUpTime=0.290 GoSleepTim=0.313
+gpu hours 0.090

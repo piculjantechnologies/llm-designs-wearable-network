@@ -1,0 +1,5 @@
+features (3522, 209) 64s
+  File "<project>/.venv-nn/lib/python3.13/site-packages/joblib/externals/loky/backend/context.py", line 272, in _count_physical_cores
+    raise ValueError(f"found {cpu_count_physical} physical cores < 1")
+DIAG hand features + HGB, 5-fold CV: skill +12.19 | Demo  +45.2 Medi   -3.9 Vita  +17.3 Ment   -6.6 Slee   +8.9
+items: age=0.563 Biological=0.939 Diabetes=0.121 Hypertensi=0.425 cardiovasc=0.231 Heart Fail=0.013 Atrial fib=0.037 PH=0.088 CAD=0.052 Congenital=0.008 Peripheral=0.010 Cerebrovas=0.019 framingham=0.282 sleep_diag=0.326 BMI_values=0.660 BMI_catego=0.587 WeightKilo=0.723 SystolicBl=0.116 blood_pres=0.161 Hdl=0.129 Ldl=0.043 TotalChole=0.172 satisfiedw=0.164 feel_worth=0.070 feel_worth=0.039 feel_worth=0.142 feel_worth=0.103 work=0.916 vigorous_a=0.295 sleep_time=0.084 WakeUpTime=0.273 GoSleepTim=0.268

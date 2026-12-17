@@ -1,0 +1,32 @@
+step 20000 loss 0.0753 top1 0.995 3124s
+gpu hours 0.868
+fE_s0
+CV over folds 0,1,2,3,4 (n=3522): skill +24.10 | Demo  +61.8 Medi   +1.6 Vita  +41.5 Ment   +5.3 Slee  +10.4
+step 20000 loss 0.0771 top1 0.995 3254s
+gpu hours 0.904
+fF_s0
+CV over folds 0,1,2,3,4 (n=3522): skill +23.76 | Demo  +61.2 Medi   +1.7 Vita  +41.5 Ment   +4.2 Slee  +10.2
+ABLATION pool5 {"pool":5}
+step 8000 loss 0.0928 top1 0.992 1266s
+ab_pool5_a
+CV over folds 0,1 (n=1411): skill +21.71 | Demo  +60.4 Medi   +1.6 Vita  +35.2 Ment   -0.5 Slee  +11.8
+ab_pool5_b
+CV over folds 0,1 (n=1411): skill +21.44 | Demo  +59.6 Medi   +1.4 Vita  +34.7 Ment   -1.1 Slee  +12.6
+ab_pool5_a,ab_pool5_b                                        folds [0, 1]: skill +22.30 | Demo  +61.3 Medi   +1.8 Vita  +36.0 Ment   -0.5 Slee  +13.0
+   age=0.632 Biologic=0.964 Diabetes=0.151 Hyperten=0.491 cardiova=0.277 Heart Fa=0.017 Atrial f=0.034 PH=0.069 CAD=0.141 Congenit=0.013 Peripher=0.010 Cerebrov=0.053 framingh=0.437 sleep_di=0.383 BMI_valu=0.803 BMI_cate=0.726 WeightKi=0.845 Systolic=0.284 blood_pr=0.254 Hdl=0.181 Ldl=0.106 TotalCho=0.213 satisfie=0.215 feel_wor=0.164 feel_wor=0.144 feel_wor=0.103 feel_wor=0.148 work=0.922 vigorous=0.349 sleep_ti=0.091 WakeUpTi=0.281 GoSleepT=0.311
+ABLATION pool60 {"pool":60}
+step 8000 loss 0.1222 top1 0.987 1269s
+ab_pool60_a
+CV over folds 0,1 (n=1411): skill +19.75 | Demo  +56.6 Medi   +1.5 Vita  +30.3 Ment   -1.1 Slee  +11.4
+ab_pool60_b
+CV over folds 0,1 (n=1411): skill +19.49 | Demo  +56.0 Medi   +0.8 Vita  +30.0 Ment   -1.2 Slee  +11.8
+ab_pool60_a,ab_pool60_b                                      folds [0, 1]: skill +20.22 | Demo  +57.3 Medi   +1.4 Vita  +31.0 Ment   -0.9 Slee  +12.4
+   age=0.613 Biologic=0.958 Diabetes=0.157 Hyperten=0.479 cardiova=0.268 Heart Fa=0.017 Atrial f=0.036 PH=0.113 CAD=0.111 Congenit=0.012 Peripher=0.008 Cerebrov=0.046 framingh=0.422 sleep_di=0.386 BMI_valu=0.768 BMI_cate=0.692 WeightKi=0.827 Systolic=0.240 blood_pr=0.206 Hdl=0.153 Ldl=0.058 TotalCho=0.209 satisfie=0.192 feel_wor=0.161 feel_wor=0.114 feel_wor=0.138 feel_wor=0.153 work=0.920 vigorous=0.365 sleep_ti=0.071 WakeUpTi=0.276 GoSleepT=0.307
+ABLATION noenergy {"drop":["energy"]}
+step 8000 loss 0.1239 top1 0.985 1250s
+ab_noenergy_a
+CV over folds 0,1 (n=1411): skill +10.94 | Demo  +54.2 Medi   +1.0 Vita   -7.2 Ment   -1.9 Slee   +8.6
+ab_noenergy_b
+CV over folds 0,1 (n=1411): skill +11.00 | Demo  +55.0 Medi   +0.2 Vita   -6.5 Ment   -2.4 Slee   +8.7
+ab_noenergy_a,ab_noenergy_b                                  folds [0, 1]: skill +11.85 | Demo  +56.2 Medi   +1.2 Vita   -6.0 Ment   -1.7 Slee   +9.5
+   age=0.622 Biologic=0.955 Diabetes=0.167 Hyperten=0.499 cardiova=0.279 Heart Fa=0.025 Atrial f=0.061 PH=0.088 CAD=0.119 Congenit=0.010 Peripher=0.010 Cerebrov=0.047 framingh=0.433 sleep_di=0.306 BMI_valu=0.332 BMI_cate=0.303 WeightKi=0.351 Systolic=0.150 blood_pr=0.091 Hdl=0.135 Ldl=0.101 TotalCho=0.198 satisfie=0.156 feel_wor=0.145 feel_wor=0.158 feel_wor=0.094 feel_wor=0.174 work=0.911 vigorous=0.310 sleep_ti=0.049 WakeUpTi=0.284 GoSleepT=0.329

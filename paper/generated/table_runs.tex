@@ -1,0 +1,130 @@
+\begin{longtable}{@{}lllrrr@{}}
+\caption{The runs of the session as listed in the LLM's run table.}\label{tab:runs}\\
+\toprule
+Run & Script & Folds scored & Seed & GPU-hours & Skill (\%) \\
+\midrule
+\endfirsthead
+\toprule
+Run & Script & Folds scored & Seed & GPU-hours & Skill (\%) \\
+\midrule
+\endhead
+\texttt{s01\_base} & \texttt{train\_sup.py} & 0, 1, 2, 3, 4 & 0 & 0.32 & $+15.68$ \\
+\texttt{s02\_ep60} & \texttt{train\_sup.py} & 0, 1, 2, 3, 4 & 0 & 0.65 & $+14.11$ \\
+\texttt{s03\_K32} & \texttt{train\_sup.py} & 0, 1, 2, 3, 4 & 0 & 0.45 & $+14.67$ \\
+\texttt{s04\_nostd} & \texttt{train\_sup.py} & 0, 1, 2, 3, 4 & 0 & 0.31 & $+14.77$ \\
+\texttt{s05\_base\_seed1} & \texttt{train\_sup.py} & 0, 1, 2, 3, 4 & 1 & 0.32 & $+15.09$ \\
+\texttt{s06\_prof} & \texttt{train\_sup.py} & 0, 1, 2, 3, 4 & 0 & 0.34 & $+11.43$ \\
+\texttt{s07\_prof\_tod} & \texttt{train\_sup.py} & 0, 1, 2, 3, 4 & 0 & 0.35 & $+12.22$ \\
+\texttt{s08\_ep20} & \texttt{train\_sup.py} & 0, 1, 2, 3, 4 & 0 & 0.23 & $+14.34$ \\
+\texttt{s09\_K6} & \texttt{train\_sup.py} & 0, 1, 2, 3, 4 & 0 & 0.28 & $+15.99$ \\
+\texttt{s10\_K3} & \texttt{train\_sup.py} & 0, 1, 2, 3, 4 & 0 & 0.26 & $+16.35$ \\
+\texttt{s11\_K6\_small} & \texttt{train\_sup.py} & 0, 1, 2, 3, 4 & 0 & 0.27 & $+15.37$ \\
+\texttt{s12\_K6\_drop} & \texttt{train\_sup.py} & 0, 1, 2, 3, 4 & 0 & 0.29 & $+15.68$ \\
+\texttt{s13\_K6\_lr1e3} & \texttt{train\_sup.py} & 0, 1, 2, 3, 4 & 0 & 0.28 & $+15.69$ \\
+\texttt{s14\_K6\_wd} & \texttt{train\_sup.py} & 0, 1, 2, 3, 4 & 0 & 0.30 & $+15.97$ \\
+\texttt{s15\_K6\_con\_ft} & \texttt{train\_sup.py} & 0, 1 & 0 & 0.12 & $+18.33$ \\
+\texttt{s16\_con\_ft\_K3} & \texttt{train\_sup2.py} & 0, 1 & 0 & 0.11 & $+18.60$ \\
+\texttt{s18\_con\_ft\_lowlr} & \texttt{train\_sup2.py} & 0, 1 & 0 & 0.12 & $+18.15$ \\
+\texttt{s19\_con\_ft\_ep15} & \texttt{train\_sup2.py} & 0, 1 & 0 & 0.06 & $+21.14$ \\
+\texttt{s20\_p02\_ft} & \texttt{train\_sup2.py} & 0, 1 & 0 & 0.12 & $+18.16$ \\
+\texttt{s21\_p03\_ft} & \texttt{train\_sup2.py} & 0, 1 & 0 & 0.11 & $+19.59$ \\
+\texttt{s22\_ft\_frozen} & \texttt{train\_sup3.py} & 0, 1 & 0 & 0.04 & $+20.30$ \\
+\texttt{s23\_ft\_ep8} & \texttt{train\_sup3.py} & 0, 1 & 0 & 0.04 & $+22.66$ \\
+\texttt{s24\_ft\_ep15\_seed1} & \texttt{train\_sup3.py} & 0, 1 & 1 & 0.06 & $+20.35$ \\
+\texttt{s25\_ft\_ep15\_lowlr} & \texttt{train\_sup3.py} & 0, 1 & 0 & 0.06 & $+21.33$ \\
+\texttt{s26\_ft\_ep15\_lr5e4} & \texttt{train\_sup3.py} & 0, 1 & 0 & 0.06 & $+22.45$ \\
+\texttt{s27\_ft\_ep15\_K3} & \texttt{train\_sup3.py} & 0, 1 & 0 & 0.07 & $+20.86$ \\
+\texttt{s28\_p03\_ft\_ep15} & \texttt{train\_sup3.py} & 0, 1 & 0 & 0.07 & $+21.71$ \\
+\texttt{s29\_p02\_ft\_ep15} & \texttt{train\_sup3.py} & 0, 1 & 0 & 0.06 & $+21.59$ \\
+\texttt{s30\_p01\_ep8\_seed1} & \texttt{train\_sup3.py} & 0, 1 & 1 & 0.04 & $+21.96$ \\
+\texttt{s31\_p01\_ep8\_lr5e4} & \texttt{train\_sup3.py} & 0, 1 & 0 & 0.04 & $+21.74$ \\
+\texttt{s32\_p01\_ep5} & \texttt{train\_sup3.py} & 0, 1 & 0 & 0.02 & $+21.79$ \\
+\texttt{s33\_p04\_a} & \texttt{train\_sup3.py} & 0, 1 & 0 & 0.03 & $+21.28$ \\
+\texttt{s33\_p04\_b} & \texttt{train\_sup3.py} & 0, 1 & 1 & 0.04 & $+21.27$ \\
+\texttt{s34\_p05\_a} & \texttt{train\_sup3.py} & 0, 1 & 0 & 0.04 & $+22.20$ \\
+\texttt{s34\_p05\_b} & \texttt{train\_sup3.py} & 0, 1 & 1 & 0.04 & $+20.67$ \\
+\texttt{s35\_p06\_a} & \texttt{train\_sup3.py} & 0, 1 & 0 & 0.05 & $+22.31$ \\
+\texttt{s35\_p06\_b} & \texttt{train\_sup3.py} & 0, 1 & 1 & 0.05 & $+21.83$ \\
+\texttt{s36\_p07\_a} & \texttt{train\_sup3.py} & 0, 1 & 0 & 0.04 & $+20.85$ \\
+\texttt{s36\_p07\_b} & \texttt{train\_sup3.py} & 0, 1 & 1 & 0.04 & $+21.06$ \\
+\texttt{fA\_s0} & \texttt{train\_sup3.py} & 0, 1, 2, 3, 4 & 0 & 0.09 & $+23.40$ \\
+\texttt{fA\_s1} & \texttt{train\_sup3.py} & 0, 1, 2, 3, 4 & 1 & 0.09 & $+23.87$ \\
+\texttt{fA\_s2} & \texttt{train\_sup3.py} & 0, 1, 2, 3, 4 & 2 & 0.08 & $+23.81$ \\
+\texttt{s40\_con1\_ep8\_a} & \texttt{train\_sup4.py} & 0, 1 & 0 & 0.04 & $+22.52$ \\
+\texttt{s40\_con1\_ep8\_b} & \texttt{train\_sup4.py} & 0, 1 & 1 & 0.04 & $+21.87$ \\
+\texttt{s41\_con1\_ep15\_a} & \texttt{train\_sup4.py} & 0, 1 & 0 & 0.09 & $+21.85$ \\
+\texttt{s41\_con1\_ep15\_b} & \texttt{train\_sup4.py} & 0, 1 & 1 & 0.08 & $+22.07$ \\
+\texttt{s42\_con1\_ep15\_B96} & \texttt{train\_sup4.py} & 0, 1 & 0 & 0.09 & $+22.37$ \\
+\texttt{s43\_con03\_ep8} & \texttt{train\_sup4.py} & 0, 1 & 0 & 0.05 & $+23.12$ \\
+\texttt{s44\_scratch\_con1\_ep30} & \texttt{train\_sup4.py} & 0, 1 & 0 & 0.14 & $+14.73$ \\
+\texttt{t1\_lp3ft8\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.05 & $+22.30$ \\
+\texttt{t1\_lp3ft8\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.04 & $+22.39$ \\
+\texttt{t2\_lp3ft8\_low\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.05 & $+21.98$ \\
+\texttt{t2\_lp3ft8\_low\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.04 & $+21.70$ \\
+\texttt{t3\_uniform\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.04 & $+20.59$ \\
+\texttt{t3\_uniform\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.04 & $+20.99$ \\
+\texttt{t4\_noshare\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.04 & $+21.87$ \\
+\texttt{t4\_noshare\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.04 & $+20.79$ \\
+\texttt{t5\_nostd\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.04 & $+22.03$ \\
+\texttt{t5\_nostd\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.04 & $+21.71$ \\
+\texttt{t6\_sqrt\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.04 & $+21.52$ \\
+\texttt{t6\_sqrt\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.04 & $+21.71$ \\
+\texttt{t7\_p08\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.04 & $+20.08$ \\
+\texttt{t7\_p08\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.04 & $+19.29$ \\
+\texttt{fB\_s0} & \texttt{train\_sup3.py} & 0, 1, 2, 3, 4 & 10 & 0.09 & $+24.02$ \\
+\texttt{fB\_s1} & \texttt{train\_sup3.py} & 0, 1, 2, 3, 4 & 11 & 0.09 & $+24.13$ \\
+\texttt{fB\_s2} & \texttt{train\_sup3.py} & 0, 1, 2, 3, 4 & 12 & 0.09 & $+24.26$ \\
+\texttt{fC\_s0} & \texttt{train\_sup3.py} & 0, 1, 2, 3, 4 & 20 & 0.09 & $+24.37$ \\
+\texttt{fD\_s0} & \texttt{train\_sup3.py} & 0, 1, 2, 3, 4 & 30 & 0.10 & $+23.79$ \\
+\texttt{t8\_p09\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.04 & $+22.03$ \\
+\texttt{t8\_p09\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.04 & $+22.17$ \\
+\texttt{t9\_p10\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.04 & $+21.84$ \\
+\texttt{t9\_p10\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.04 & $+22.48$ \\
+\texttt{t10\_p11\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.05 & $+18.59$ \\
+\texttt{t10\_p11\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.05 & $+18.45$ \\
+\texttt{t11\_p11\_lr1e3\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.05 & $+21.18$ \\
+\texttt{t11\_p11\_lr1e3\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.05 & $+20.91$ \\
+\texttt{t12\_p11\_lr4e4\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.05 & $+20.29$ \\
+\texttt{t12\_p11\_lr4e4\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.05 & $+20.09$ \\
+\texttt{t13\_p11\_lr1e3\_enc03\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.05 & $+21.03$ \\
+\texttt{t13\_p11\_lr1e3\_enc03\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.05 & $+21.19$ \\
+\texttt{fE\_s0} & \texttt{train\_sup3.py} & 0, 1, 2, 3, 4 & 40 & 0.08 & $+24.10$ \\
+\texttt{fF\_s0} & \texttt{train\_sup3.py} & 0, 1, 2, 3, 4 & 50 & 0.10 & $+23.76$ \\
+\texttt{ab\_pool5\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.04 & $+21.71$ \\
+\texttt{ab\_pool5\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.04 & $+21.44$ \\
+\texttt{ab\_pool60\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.04 & $+19.75$ \\
+\texttt{ab\_pool60\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.04 & $+19.49$ \\
+\texttt{ab\_noenergy\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.04 & $+10.94$ \\
+\texttt{ab\_noenergy\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.04 & $+11.00$ \\
+\texttt{p01\_con\_f234} & \texttt{pretrain\_con.py} & (pre-trained on 2, 3, 4) & 0 & 0.35 & -- \\
+\texttt{p02\_con\_m1} & \texttt{pretrain\_con.py} & (pre-trained on 2, 3, 4) & 0 & 0.42 & -- \\
+\texttt{p03\_con\_long} & \texttt{pretrain\_con.py} & (pre-trained on 2, 3, 4) & 0 & 0.87 & -- \\
+\texttt{p04\_aug} & \texttt{pretrain\_con2.py} & (pre-trained on 2, 3, 4) & 0 & 0.35 & -- \\
+\texttt{p05\_t02} & \texttt{pretrain\_con2.py} & (pre-trained on 2, 3, 4) & 0 & 0.35 & -- \\
+\texttt{p06\_big} & \texttt{pretrain\_con2.py} & (pre-trained on 2, 3, 4) & 0 & 0.57 & -- \\
+\texttt{p07\_m4} & \texttt{pretrain\_con2.py} & (pre-trained on 2, 3, 4) & 0 & 0.39 & -- \\
+\texttt{p08\_cls\_f234} & \texttt{pretrain\_cls.py} & (pre-trained on 2, 3, 4) & 0 & 0.30 & -- \\
+\texttt{p09\_t005} & \texttt{pretrain\_con2.py} & (pre-trained on 2, 3, 4) & 0 & 0.35 & -- \\
+\texttt{p10\_B384} & \texttt{pretrain\_con2.py} & (pre-trained on 2, 3, 4) & 0 & 0.71 & -- \\
+\texttt{p11\_T} & \texttt{pretrain\_con3.py} & (pre-trained on 2, 3, 4) & 0 & 0.70 & -- \\
+\texttt{pA\_con\_all\_s0} & \texttt{pretrain\_con2.py} & (pre-trained on 0, 1, 2, 3, 4) & 0 & 0.88 & -- \\
+\texttt{pB\_con\_all\_s1} & \texttt{pretrain\_con2.py} & (pre-trained on 0, 1, 2, 3, 4) & 1 & 0.87 & -- \\
+\texttt{pC\_con\_all\_s2} & \texttt{pretrain\_con2.py} & (pre-trained on 0, 1, 2, 3, 4) & 2 & 0.87 & -- \\
+\texttt{pD\_con\_all\_s3} & \texttt{pretrain\_con2.py} & (pre-trained on 0, 1, 2, 3, 4) & 3 & 0.87 & -- \\
+\texttt{pE\_con\_all\_s4} & \texttt{pretrain\_con2.py} & (pre-trained on 0, 1, 2, 3, 4) & 4 & 0.87 & -- \\
+\texttt{pF\_con\_all\_s5} & \texttt{pretrain\_con2.py} & (pre-trained on 0, 1, 2, 3, 4) & 5 & 0.90 & -- \\
+\texttt{pab\_noenergy} & \texttt{pretrain\_con3.py} & (pre-trained on 2, 3, 4) & 0 & 0.35 & -- \\
+\texttt{pab\_pool5} & \texttt{pretrain\_con3.py} & (pre-trained on 2, 3, 4) & 0 & 0.35 & -- \\
+\texttt{pab\_pool60} & \texttt{pretrain\_con3.py} & (pre-trained on 2, 3, 4) & 0 & 0.35 & -- \\
+\texttt{ab\_nohr\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.03 & $+21.09$ \\
+\texttt{ab\_nohr\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.03 & $+21.84$ \\
+\texttt{ab\_nowatch\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.04 & $+2.79$ \\
+\texttt{ab\_nowatch\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.04 & $+1.76$ \\
+\texttt{ab\_nosleepwo\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.04 & $+23.19$ \\
+\texttt{ab\_nosleepwo\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.04 & $+22.07$ \\
+\texttt{ab\_nophone\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.04 & $+20.05$ \\
+\texttt{ab\_nophone\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.04 & $+20.51$ \\
+\texttt{t14\_p12\_a} & \texttt{train\_sup5.py} & 0, 1 & 0 & 0.04 & $+22.04$ \\
+\texttt{t14\_p12\_b} & \texttt{train\_sup5.py} & 0, 1 & 1 & 0.04 & $+22.13$ \\
+\bottomrule
+\end{longtable}

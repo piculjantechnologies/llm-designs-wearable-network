@@ -1,0 +1,22 @@
+{
+ "run": "s31_p01_ep8_lr5e4",
+ "folds": "0,1",
+ "seed": 0,
+ "epochs": 8,
+ "B": 48,
+ "K": 6,
+ "lr": 0.0005,
+ "wd": 0.05,
+ "drop": 0.3,
+ "enc": "{}",
+ "dh": 256,
+ "no_std": false,
+ "ema": 0.995,
+ "eval_cap": 48,
+ "eval_every": 3,
+ "final_cap": 0,
+ "init": "/work/runs/p01_con_f234/enc.pt",
+ "save": 0,
+ "enc_lr_mult": 1.0,
+ "freeze_enc": false
+}

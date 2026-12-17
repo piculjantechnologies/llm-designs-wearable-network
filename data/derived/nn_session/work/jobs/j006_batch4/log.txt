@@ -1,0 +1,35 @@
+s10_K3 all       skill +16.35 | Demo  +46.6 Medi   -0.7 Vita  +30.3 Ment   +1.6 Slee   +3.9  age=0.597 sex=0.937 work=0.908
+s10_K3 g3        skill +16.26 | Demo  +46.3 Medi   -0.8 Vita  +30.3 Ment   +1.6 Slee   +3.9  age=0.594 sex=0.936 work=0.908
+s10_K3 g6        skill +16.34 | Demo  +46.5 Medi   -0.7 Vita  +30.3 Ment   +1.7 Slee   +3.9  age=0.596 sex=0.937 work=0.908
+s10_K3 g12       skill +16.36 | Demo  +46.6 Medi   -0.6 Vita  +30.3 Ment   +1.6 Slee   +3.9  age=0.597 sex=0.937 work=0.908
+s10_K3 g30       skill +16.35 | Demo  +46.6 Medi   -0.7 Vita  +30.3 Ment   +1.6 Slee   +3.9  age=0.597 sex=0.937 work=0.908
+s10_K3 first7    skill +12.38 | Demo  +38.6 Medi   -3.3 Vita  +25.2 Ment   -0.5 Slee   +1.7  age=0.518 sex=0.930 work=0.902
+s10_K3 first30   skill +14.37 | Demo  +42.7 Medi   -2.6 Vita  +27.8 Ment   +1.2 Slee   +2.8  age=0.557 sex=0.934 work=0.905
+s10_K3 first100  skill +15.27 | Demo  +44.4 Medi   -2.0 Vita  +28.9 Ment   +1.5 Slee   +3.5  age=0.574 sex=0.935 work=0.907
+s10_K3 last30    skill +15.43 | Demo  +45.2 Medi   -1.2 Vita  +28.4 Ment   +2.0 Slee   +2.8  age=0.592 sex=0.934 work=0.906
+s16_con_ft_K3
+CV over folds 0,1 (n=1411): skill +18.60 | Demo  +56.5 Medi   -0.0 Vita  +36.4 Ment   -8.4 Slee   +8.6
+gpu hours 0.110
+s17_con_ft_frozen
+s18_con_ft_lowlr
+CV over folds 0,1 (n=1411): skill +18.15 | Demo  +59.1 Medi   +0.3 Vita  +35.3 Ment  -10.2 Slee   +6.2
+gpu hours 0.120
+s19_con_ft_ep15
+CV over folds 0,1 (n=1411): skill +21.14 | Demo  +58.4 Medi   +1.9 Vita  +36.9 Ment   -1.9 Slee  +10.5
+gpu hours 0.056
+step 1000 loss 1.2309 top1 0.741 187s
+step 4000 loss 0.4020 top1 0.931 750s
+step 8000 loss 0.2317 top1 0.967 1503s
+gpu hours 0.417
+s20_p02_ft
+CV over folds 0,1 (n=1411): skill +18.16 | Demo  +55.0 Medi   +1.1 Vita  +35.8 Ment   -5.5 Slee   +4.4
+gpu hours 0.124
+step 1000 loss 0.8651 top1 0.807 158s
+step 4000 loss 0.2077 top1 0.970 627s
+step 8000 loss 0.1095 top1 0.990 1253s
+step 10000 loss 0.0859 top1 0.993 1566s
+step 20000 loss 0.0376 top1 0.999 3135s
+gpu hours 0.871
+s21_p03_ft
+CV over folds 0,1 (n=1411): skill +19.59 | Demo  +56.5 Medi   +1.4 Vita  +37.6 Ment   -7.1 Slee   +9.4
+gpu hours 0.107

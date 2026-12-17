@@ -1,0 +1,241 @@
+% Supplementary Information. Built together with main.tex (see Makefile); labels are shared through xr-hyper.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{pdflscape}
+\usepackage{float}
+\newcommand{\ExternalDocument}{main}
+\input{preamble}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\fontsize{7}{8.4}\selectfont, breaklines=true, breakatwhitespace=true, columns=fullflexible,
+        keepspaces=true, frame=single, framerule=0.3pt, rulecolor=\color{cLine}, xleftmargin=2pt, xrightmargin=2pt,
+        aboveskip=6pt, belowskip=6pt, showstringspaces=false, upquote=false}
+\setlength{\belowcaptionskip}{5pt}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\title{Supplementary Information\\[1ex]\large \PaperTitle}
+\author{Neven Pi\v{c}uljan\\[0.5ex]
+{\normalsize Pi\v{c}uljan Technologies d.o.o., 10000 Zagreb, Croatia}}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\bigskip
+
+\noindent The brief is available in full in the public repository, and its hash is in Table~\ref{tab:session}. The
+documents in Sections~\ref{sec:si-data}, \ref{sec:si-notebook} and \ref{sec:si-final} are copied from the session record by the script \texttt{paper/analysis/si.py}. Two kinds of
+change were made, and nothing else: three non-ASCII characters are written in ASCII, and values that belong to a
+single participant are removed (the two maxima of record length in the data dictionary, and one sentence with the
+observed extreme values of four channels in the notebook), because the data-use terms do not allow publishing any
+portion of the data. Removed text is marked in square brackets. The documents keep the LLM's own numbers, which it
+computed on its own runs and with its own settings (for example, 300 bootstrap resamples); some differ in the last
+digit from the values recomputed for the article.
+
+\section{The tools}
+\label{sec:si-tools}
+The seven tools, with the descriptions and parameters exactly as the LLM received them.
+
+{\small\input{generated/si_tools}}
+
+\section{The data given to the LLM}
+\label{sec:si-data}
+
+\begin{table}[H]
+\centering
+\caption{The 19 channels of a participant-day (1,440 values each). Missing and non-zero shares are over all minutes
+of all eligible days of the three splits, the test split included; the data dictionary given to the LLM contained the
+same shares.}
+\label{tab:channels}
+\footnotesize
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\input{generated/table_channels}}
+\end{table}
+
+\noindent The data dictionary that was in the sandbox, verbatim:
+
+\lstinputlisting{generated/si_dictionary.txt}
+
+\section{Configuration of the session}
+\label{sec:si-config}
+
+\begin{table}[H]
+\centering
+\caption{Settings, limits, prices and hashes recorded by the harness, and the hashes of the evaluation scripts
+with the time of their last change (file times on the author's computer). The public repository holds the first two of these scripts, the
+second with its helpers imported from one module that holds their source text (so its hash differs), and not the
+other two, whose helper definitions are in that module. Prices are the vendor's list prices for this
+model; cache reads cost 0.025 times the input price. Times are local times of the author's computer.}
+\label{tab:session}
+\footnotesize
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\input{generated/si_session}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Every setting of the delivered model, read from the configurations of the runs that trained it and from the
+delivered code.}
+\label{tab:config}
+\footnotesize
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\input{generated/table_config}}
+\end{table}
+
+\section{The LLM's notebook}
+\label{sec:si-notebook}
+The lab notebook as the LLM left it at the end of the session, verbatim. It was written for the LLM's own use and
+for the reader of the record; run names (for example \texttt{fA\_s0}) are those of the run folders.
+
+\lstinputlisting{generated/si_notebook.txt}
+
+\clearpage
+\section{The LLM's final message and the description of the delivered model}
+\label{sec:si-final}
+The final message of the session:
+
+\lstinputlisting{generated/si_final_message.txt}
+
+\noindent The description (README) delivered with the model:
+
+\lstinputlisting{generated/si_readme.txt}
+
+\clearpage
+\begin{landscape}
+\section{Supplementary tables}
+\label{sec:si-tables}
+
+\begin{table}[H]
+\centering
+\caption{Post hoc: task metrics of the nine methods on the test participants, in the order of
+Table~\ref{tab:main}. $n$, participants with a label. Bold marks the best method of a task. The interval is the 95\%
+bootstrap interval for this work.}
+\label{tab:tasks}
+\resizebox{0.8\linewidth}{!}{\input{generated/table_tasks}}
+\end{table}
+\end{landscape}
+
+\begin{table}[H]
+\centering
+\caption{Post hoc: body-size tasks and age on the test participants with and without watch energy data. A participant
+counts as having energy data if the active-energy channel is not empty on at least one eligible day
+(\EnTestShare\% of the test participants). Values are the task metric with its 95\% bootstrap interval. The linear
+reference has no access to age, sex or BMI in these four tasks.}
+\label{tab:energy}
+\resizebox{\textwidth}{!}{\input{generated/table_energy}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Post hoc: sensitivity of the comparison on the test participants to the scoring rule. AUROC, area under
+the receiver operating characteristic curve. The last two columns give the skill in the medical domain.}
+\label{tab:sensitivity}
+\footnotesize
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\input{generated/table_sensitivity}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Post hoc: task metrics on the test participants by length of record. $n$, participants in the stratum.
+Intervals are omitted here; for age and BMI they are shown in Fig.~\ref{fig:robust}b,c.}
+\label{tab:strata}
+\footnotesize
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\input{generated/table_strata}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Task metrics on the \ValN{} validation participants at the final acceptance check, as the harness returned
+them to the LLM, with the validation metrics of the author's re-implementation of the benchmark's linear reference.}
+\label{tab:validation}
+\footnotesize
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\input{generated/table_validation}}
+\end{table}
+
+\clearpage
+\subsection*{All runs in the LLM's run table}
+Table~\ref{tab:runs} lists the runs in the order of the LLM's own run table. Skill is the cross-validated skill on
+held-out training participants as the LLM recorded it: for runs scored on folds 0--4, all training participants; for
+runs scored on folds 0 and 1, the participants of those two folds. Pre-training runs have no skill of their own.
+
+{\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\LTcapwidth}{\textwidth}
+\input{generated/table_runs}
+}
+
+\section{Audit of the record}
+\label{sec:si-audit}
+\emph{Use of the validation labels.} We searched the input of all \ToolCalls{} tool calls and all files written by
+the LLM for reads of the validation labels (the label file of the validation split, and calls of the LLM's own
+label-loading function with a split other than the training split). None was found. The validation split was used
+inside the session in four ways only: the \NValChecksWord{} acceptance checks run by the harness; one comparison of the
+participant identifiers of the training and validation splits (the overlap was zero); the re-coding of the validation
+arrays into the LLM's 8-bit cache, without labels; and label-free runs of the prediction script, on a short excerpt of
+the validation array to test the script and twice on the whole split, with the second and the third deliverable, to
+confirm that it reproduces the scores of the development code.
+
+\emph{Symbolic links.} The harness, which runs outside the sandbox, reads and writes some files of the writable work
+folder (job logs, the run table, the prediction file of the acceptance check) without guarding against symbolic
+links. The LLM created none: no tool call contains a command that creates a link, and the work folder holds no
+symbolic link.
+
+\emph{Participant-level data in tool output.} Tool results (\ResultChars{} characters in the original record) are
+what left the machine, together with the brief and the tool definitions.
+We searched them for the shape of participant identifiers, for long lists of numbers, for printed table rows and for
+counts of one participant, searched the commands for constructs that print rows or extreme values, and read every
+flagged result. No participant identifier and no participant row was found. Four results contained extreme
+values, each of which belongs to one participant: the largest value of every channel in a sample of days; the
+lowest and highest heart rate in that sample; the lowest and highest value of each of the nine continuous labels of
+the training participants, with the smallest number of labels of a participant; and, in a later result, the highest
+value of one of these labels again. The data dictionary, which the LLM printed with its first command, gave the
+longest record of each split, and two results gave the number of days of the one validation participant on which
+the LLM tested its prediction script. Three results contained a folder path of the author's computer.
+
+All of these are removed from the public copy of the record, together with the two places where the LLM repeated
+such values in its own writing: one sentence of its reasoning (the number of days of that validation participant)
+and one sentence of its notebook (the observed ranges of four channels). Percentiles were kept where at least ten
+participants have a value at or beyond them; in the sample of days that the LLM summarised, this removed the
+99.9th percentile of flights climbed, which fewer than ten participants reach (for the binary channels every
+percentile is 1 by construction). The delivered model stores, for
+each continuous label, the 0.5th and 99.5th percentiles of the training participants as clipping bounds; for five of
+the nine labels fewer than ten participants lie beyond a bound, so all of these bounds are removed from the public
+copy, and the training script recomputes them. Per-participant predictions and scores and the trained weights are
+not part of the public copy.
+
+\section{Notes on the record}
+\label{sec:si-notes}
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+\item The LLM's run table lists \NRuns{} runs. Five further label-free pre-training runs (four for the input
+ablations and one for the experiment with single-day participants) have complete run folders with script,
+configuration and log but no line in the table. Counts in the article use the \NRunFolders{} run folders.
+\item The brief describes the session as running unattended for up to about two days. The harness set no limit on
+wall-clock time, and the LLM ended the session after \WallHours{}~hours.
+\item The brief states a budget of US\$\BudgetUsd{} of model usage; the harness enforced US\$\CapUsd{}, and this
+figure was shown to the LLM in the status line that the harness appended to the last tool result of every turn (the
+brief says every tool result).
+\item Development skill on training participants uses the validation metrics of the linear reference as
+$m_t^{\mathrm{ref}}$, because that model's metrics on the training participants are not available. Absolute levels
+are therefore indicative.
+\item The benchmark's authors released predictions of the linear reference for the test participants only. Its
+validation metrics, which the task table gave to the LLM and which the acceptance check uses, come from the author's
+re-implementation of that model, fitted on the training participants. On the test participants the re-implementation
+gives the published metric of every one of the 32 tasks to the three decimals that the benchmark's authors report. A
+script of the public repository recomputes the validation metrics from the data and gives the values of the task
+table to their four decimals, with the same numbers of participants.
+\item The notebook reports bootstrap intervals from 300 resamples; the article recomputes them with 1,000.
+\item The data dictionary given to the LLM describes all 32 labels as answers in questionnaires or profile entries,
+and the LLM's notebook treats the body-weight label accordingly. According to the benchmark's documentation that
+label is the body-mass record of HealthKit, and BMI is computed from it and the recorded height; the article follows
+the documentation.
+\item The LLM's description of the model counts three validation checks; the fourth is the one run by the
+\texttt{finish} tool on the same \NNets{} networks (the prediction script, the description and one helper script had
+been edited in between, and the scores were unchanged).
+\item The description of the acceptance check in Section~\ref{sec:si-tools} mentions the skill overall and by domain;
+the check also returned the metric of each task next to that of the reference, as in Table~\ref{tab:validation}.
+\item The run folders keep copies of the script and the shared modules that each run used. The LLM later extended two
+shared modules in place, although the brief asked for a new version of any script that a recorded run had used: four
+of the six delivered encoders and four of the six fine-tuning runs used an earlier copy of the model module, and one
+fine-tuning run an earlier copy of the training helpers. The additions (a switch for the input ablations, the
+transformer encoder, a scoring path that shares the input features between networks, and an option of the loss)
+leave the computation unchanged at their default settings, which the delivered model uses.
+\end{enumerate}
+
+\end{document}

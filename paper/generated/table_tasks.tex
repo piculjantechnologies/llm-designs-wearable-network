@@ -1,0 +1,43 @@
+\begin{tabular}{@{}llrrrrrrrrrrl@{}}
+\toprule
+Task & Metric & $n$ & This work & LSM-2 & XGBoost & MultiRocket & WBM & GRU-D & Linear & Chronos-2 & Toto & 95\% CI (this work) \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Demographics}} \\
+\quad Age & Pearson & 1,730 & {\boldmath\bfseries 0.688} & 0.556 & 0.587 & 0.437 & 0.423 & 0.357 & 0.284 & 0.398 & 0.408 & 0.656 to 0.717 \\
+\quad Biological Sex & AUPRC & 1,674 & {\boldmath\bfseries 0.966} & 0.931 & 0.940 & 0.918 & 0.911 & 0.911 & 0.876 & 0.883 & 0.854 & 0.957 to 0.974 \\
+\multicolumn{13}{@{}l}{\emph{Medical conditions \& risk}} \\
+\quad Atrial Fibrillation & AUPRC & 1,091 & 0.037 & 0.037 & 0.028 & 0.030 & 0.044 & 0.024 & {\boldmath\bfseries 0.099} & 0.025 & 0.030 & 0.024 to 0.062 \\
+\quad Cardiovascular Disease & AUPRC & 1,091 & 0.331 & 0.270 & 0.306 & 0.231 & 0.288 & 0.212 & {\boldmath\bfseries 0.367} & 0.197 & 0.209 & 0.271 to 0.420 \\
+\quad Cerebrovascular Disease & AUPRC & 1,091 & 0.051 & 0.042 & 0.032 & 0.027 & 0.052 & 0.031 & {\boldmath\bfseries 0.065} & 0.028 & 0.023 & 0.027 to 0.095 \\
+\quad Congenital Heart Disease & AUPRC & 1,091 & 0.016 & 0.016 & 0.017 & 0.012 & 0.020 & {\boldmath\bfseries 0.029} & 0.017 & 0.024 & 0.011 & 0.006 to 0.053 \\
+\quad Coronary Artery Disease & AUPRC & 1,091 & {\boldmath\bfseries 0.172} & 0.116 & 0.072 & 0.072 & 0.153 & 0.113 & 0.137 & 0.059 & 0.085 & 0.110 to 0.289 \\
+\quad Diabetes & AUPRC & 525 & {\boldmath\bfseries 0.170} & 0.137 & 0.088 & 0.095 & 0.074 & 0.147 & 0.127 & 0.095 & 0.092 & 0.092 to 0.299 \\
+\quad Framingham CVD Risk & Pearson & 276 & {\boldmath\bfseries 0.471} & 0.327 & 0.327 & 0.249 & 0.236 & 0.213 & 0.181 & 0.049 & 0.122 & 0.380 to 0.564 \\
+\quad Heart Failure / CHF & AUPRC & 1,091 & 0.047 & 0.088 & 0.018 & 0.012 & 0.028 & {\boldmath\bfseries 0.153} & 0.035 & 0.016 & 0.015 & 0.007 to 0.272 \\
+\quad Hypertension & AUPRC & 525 & 0.515 & 0.451 & 0.504 & 0.433 & 0.523 & 0.410 & {\boldmath\bfseries 0.578} & 0.391 & 0.366 & 0.433 to 0.610 \\
+\quad Pulmonary Hypertension & AUPRC & 1,091 & 0.010 & 0.035 & 0.105 & {\boldmath\bfseries 0.151} & 0.017 & 0.041 & 0.019 & 0.020 & 0.021 & 0.003 to 0.029 \\
+\quad Sleep Disorder Diagnosis & AUPRC & 1,320 & 0.333 & {\boldmath\bfseries 0.343} & 0.282 & 0.246 & 0.272 & 0.270 & 0.269 & 0.237 & 0.233 & 0.277 to 0.403 \\
+\quad Vascular Disease & AUPRC & 1,091 & 0.010 & 0.010 & 0.005 & 0.007 & 0.007 & 0.015 & {\boldmath\bfseries 0.035} & 0.007 & 0.006 & 0.003 to 0.040 \\
+\multicolumn{13}{@{}l}{\emph{Vitals \& blood biomarkers}} \\
+\quad BMI Categories & Spearman & 1,328 & {\boldmath\bfseries 0.773} & 0.556 & 0.459 & 0.385 & 0.401 & 0.344 & 0.338 & 0.069 & 0.103 & 0.747 to 0.799 \\
+\quad BMI Value & Pearson & 1,328 & {\boldmath\bfseries 0.849} & 0.706 & 0.618 & 0.511 & 0.492 & 0.517 & 0.317 & 0.117 & 0.180 & 0.824 to 0.870 \\
+\quad Blood Pressure Categories & Spearman & 458 & {\boldmath\bfseries 0.289} & 0.163 & 0.178 & 0.069 & 0.079 & 0.217 & 0.091 & 0.080 & 0.027 & 0.201 to 0.374 \\
+\quad Body Weight & Pearson & 1,333 & {\boldmath\bfseries 0.881} & 0.770 & 0.657 & 0.549 & 0.522 & 0.555 & 0.339 & 0.087 & 0.120 & 0.854 to 0.902 \\
+\quad HDL Cholesterol & Pearson & 406 & {\boldmath\bfseries 0.234} & 0.065 & 0.066 & 0.119 & 0.099 & 0.083 & 0.138 & 0.055 & 0.115 & 0.150 to 0.321 \\
+\quad LDL Cholesterol & Pearson & 352 & {\boldmath\bfseries 0.131} & \ensuremath{-}0.041 & 0.027 & \ensuremath{-}0.027 & \ensuremath{-}0.002 & \ensuremath{-}0.026 & 0.023 & \ensuremath{-}0.032 & 0.106 & 0.006 to 0.272 \\
+\quad Systolic Blood Pressure & Pearson & 458 & {\boldmath\bfseries 0.309} & 0.255 & 0.118 & 0.146 & 0.199 & 0.236 & 0.164 & 0.061 & \ensuremath{-}0.007 & 0.225 to 0.393 \\
+\quad Total Cholesterol & Pearson & 431 & {\boldmath\bfseries 0.238} & 0.162 & 0.068 & 0.107 & 0.072 & 0.012 & 0.014 & 0.048 & 0.104 & 0.124 to 0.359 \\
+\multicolumn{13}{@{}l}{\emph{Mental well-being}} \\
+\quad Feel Depressed & Spearman & 596 & {\boldmath\bfseries 0.147} & 0.115 & 0.062 & 0.134 & 0.050 & 0.037 & 0.056 & 0.117 & 0.046 & 0.063 to 0.226 \\
+\quad Feel Happy & Spearman & 843 & {\boldmath\bfseries 0.189} & 0.138 & 0.004 & 0.134 & 0.088 & 0.086 & 0.144 & 0.069 & 0.078 & 0.122 to 0.252 \\
+\quad Feel Worried & Spearman & 799 & {\boldmath\bfseries 0.183} & 0.155 & 0.084 & 0.143 & 0.072 & 0.065 & 0.088 & 0.111 & 0.092 & 0.112 to 0.248 \\
+\quad Life Satisfaction & Spearman & 842 & {\boldmath\bfseries 0.236} & 0.168 & 0.119 & 0.148 & 0.190 & 0.083 & 0.207 & 0.121 & 0.043 & 0.169 to 0.296 \\
+\quad Things Are Worthwhile & Spearman & 842 & {\boldmath\bfseries 0.187} & 0.135 & 0.075 & 0.151 & 0.120 & 0.058 & 0.137 & 0.093 & 0.083 & 0.119 to 0.247 \\
+\multicolumn{13}{@{}l}{\emph{Sleep \& lifestyle}} \\
+\quad Bedtime & Spearman & 1,354 & {\boldmath\bfseries 0.296} & 0.210 & 0.218 & 0.192 & 0.128 & 0.109 & 0.100 & 0.098 & 0.112 & 0.245 to 0.345 \\
+\quad Currently Employed & AUPRC & 1,178 & 0.905 & {\boldmath\bfseries 0.921} & 0.899 & 0.893 & 0.861 & 0.877 & 0.871 & 0.893 & 0.889 & 0.883 to 0.928 \\
+\quad Sleep Duration & Spearman & 1,174 & 0.026 & 0.072 & 0.029 & 0.025 & 0.073 & 0.036 & 0.059 & {\boldmath\bfseries 0.081} & \ensuremath{-}0.023 & \ensuremath{-}0.033 to 0.081 \\
+\quad Vigorous Activity Minutes & Pearson & 1,141 & {\boldmath\bfseries 0.247} & 0.221 & 0.152 & 0.225 & 0.203 & 0.129 & 0.214 & 0.101 & 0.070 & 0.189 to 0.316 \\
+\quad Wake-up Time & Spearman & 1,358 & {\boldmath\bfseries 0.300} & 0.213 & 0.160 & 0.195 & 0.132 & 0.156 & 0.126 & 0.099 & 0.139 & 0.253 to 0.351 \\
+\bottomrule
+\end{tabular}

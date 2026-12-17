@@ -1,0 +1,25 @@
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{1}{c}{Skill} & \multicolumn{1}{c}{Difference} & \multicolumn{5}{c}{Skill by domain (\%)} & \multicolumn{2}{c}{Pearson $r$} \\
+\cmidrule(lr){4-8}\cmidrule(lr){9-10}
+ & \multicolumn{1}{c}{(\%)} & \multicolumn{1}{c}{(95\% CI)} & Demo. & Medical & Vitals & Mental & Sleep & BMI & Age \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Input ablations}} \\
+\quad All 19 channels, every minute & $+23.1$ & -- & $+63.1$ & $+1.4$ & $+38.8$ & $-0.5$ & $+12.8$ & 0.83 & 0.64 \\
+\quad 5-minute block means & $+22.3$ & $-0.8$ ($-1.8$ to $+0.1$) & $+61.3$ & $+1.8$ & $+36.0$ & $-0.5$ & $+13.0$ & 0.80 & 0.63 \\
+\quad 60-minute block means & $+20.2$ & $-2.9$ ($-4.2$ to $-1.6$) & $+57.3$ & $+1.4$ & $+31.0$ & $-0.9$ & $+12.4$ & 0.77 & 0.61 \\
+\quad Sleep and workout channels blanked & $+23.4$ & $+0.3$ ($-0.6$ to $+1.2$) & $+63.7$ & $+2.0$ & $+41.0$ & $-1.1$ & $+11.6$ & 0.84 & 0.64 \\
+\quad Watch heart rate blanked & $+22.4$ & $-0.7$ ($-2.0$ to $+0.5$) & $+60.1$ & $+1.0$ & $+40.4$ & $-0.7$ & $+11.2$ & 0.85 & 0.62 \\
+\quad iPhone channels blanked & $+21.0$ & $-2.2$ ($-3.5$ to $-0.9$) & $+53.8$ & $+2.2$ & $+40.7$ & $-2.2$ & $+10.4$ & 0.84 & 0.62 \\
+\quad Watch active energy blanked & $+11.8$ & $-11.3$ ($-13.0$ to $-9.6$) & $+56.2$ & $+1.2$ & $-6.0$ & $-1.7$ & $+9.5$ & 0.33 & 0.62 \\
+\quad Four watch channels blanked & $+3.3$ & $-19.8$ ($-22.3$ to $-17.3$) & $+29.4$ & $-2.6$ & $-14.8$ & $-2.9$ & $+7.3$ & 0.29 & 0.53 \\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{Training and architecture variants (full input)}} \\
+\quad One fine-tuning run (8 epochs)$^{\dagger}$ & $+22.7$ & -- & $+61.6$ & $+1.4$ & $+38.9$ & $-0.8$ & $+12.2$ & 0.83 & 0.63 \\
+\quad No pre-training (from scratch, 30 epochs)$^{\dagger}$ & $+15.9$ & $-6.8$ ($-8.7$ to $-4.9$) & $+49.0$ & $-0.1$ & $+30.2$ & $-4.6$ & $+4.8$ & 0.76 & 0.58 \\
+\quad Frozen pre-trained encoder, head only (15 epochs)$^{\dagger}$ & $+20.3$ & $-2.4$ ($-3.9$ to $-0.8$) & $+60.7$ & $-0.5$ & $+36.1$ & $-1.7$ & $+6.8$ & 0.82 & 0.60 \\
+\quad 30 fine-tuning epochs in place of 8$^{\dagger}$ & $+18.3$ & $-4.3$ ($-5.9$ to $-2.6$) & $+57.0$ & $+0.7$ & $+34.0$ & $-6.5$ & $+6.5$ & 0.81 & 0.60 \\
+\quad Identity-classification pre-training & $+20.6$ & $-2.5$ ($-3.7$ to $-1.4$) & $+57.1$ & $+1.0$ & $+35.0$ & $-2.3$ & $+12.1$ & 0.80 & 0.60 \\
+\quad Transformer day encoder (best of four learning rates) & $+21.8$ & $-1.3$ ($-2.5$ to $-0.1$) & $+61.6$ & $+0.7$ & $+38.1$ & $-1.3$ & $+9.8$ & 0.81 & 0.61 \\
+\bottomrule
+\end{tabular}

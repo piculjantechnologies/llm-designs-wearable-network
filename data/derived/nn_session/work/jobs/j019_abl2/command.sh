@@ -1,0 +1,1 @@
+bash /work/src/batch15.sh nohr '{"drop":["hr"]}' nowatch '{"drop":["watch_motion","hr","energy"]}' nosleepwo '{"drop":["sleep","workouts"]}' nophone '{"drop":["phone"]}'

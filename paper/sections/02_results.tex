@@ -1,0 +1,262 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Study design and the session}
+
+The author prepared the inputs: a written brief, the data, a scorer for the validation split and the software that
+runs the session (the harness). Claude Fable~5.2 then worked alone in an offline sandbox, and the deliverable it
+submitted was frozen by file hashes and run once on the test participants (Fig.~\ref{fig:design}; Methods).
+
+\begin{figure}[t]
+\centering
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\input{sections/fig_design}}
+\caption{\textbf{Study design.} The author prepared the inputs; the LLM worked alone in an offline sandbox; the
+accepted deliverable was frozen by file hashes and run once on test participants whose data had never been in the
+sandbox. Apart from the brief and the tool definitions, only the text returned by the LLM's tool calls left the
+machine.}
+\label{fig:design}
+\end{figure}
+
+The session ran for \WallHours{}~hours (Fig.~\ref{fig:timeline}). The LLM took \Turns{} turns and made \ToolCalls{}
+tool calls: \ToolShell{} shell commands, \ToolWrite{} file writes, \ToolStart{} background jobs (\NGpuJobs{} on the
+graphics processing unit, GPU) with \ToolWait{} waits and one early stop, \ToolCheckWord{} requests for an acceptance check (the first was
+refused because two files were missing) and the final \texttt{finish}, which runs the check once more. It wrote
+\PyFiles{} Python files (\PyLines{} lines) and carried out \NRunFolders{} training runs, \NPreFolders{} of them
+label-free pre-training runs. Model usage cost US\$\Usd{} at list prices~\citep{anthropic2026pricing}. The harness
+counted \GpuHours{} of the \BudgetGpu{} GPU-hours allowed (the wall-clock time of GPU jobs, GPU shell commands and
+acceptance checks; \GpuJobHours{} in jobs). The LLM ended the session by its own decision, noting that every further
+change it had tested ``landed within noise of the current model''.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_timeline}
+\caption{\textbf{The session over time.} Each small marker is one supervised training run of the LLM, placed at the
+time it finished and at its skill on held-out training participants. Stars are the complete deliverables that the LLM
+submitted to the acceptance check on the validation split. The diamond is the single run on the test participants
+after the session. Bars at the bottom show when a GPU job was running. Development values are indicative (Methods)
+and not directly comparable with the validation and test values.}
+\label{fig:timeline}
+\end{figure}
+
+The work fell into four phases. In the first \HourCheckOne{}~hours the LLM measured the data, re-coded the
+\TrainGB{}~GB training array into an 8-bit form at full minute resolution so that it would fit in memory, fixed five
+participant-level folds of the training set as its development protocol, trained a convolutional network from scratch
+and submitted a first complete deliverable (validation skill $\ValCheckOne\%$). Its \NScratchRuns{} five-fold runs
+from scratch, including a seed repeat and some started just after this deliverable, stayed between $\ScratchLo\%$
+and $\ScratchHi\%$ in cross-validation; its note reads ``Overfitting is the limit''. The second phase began when its
+first label-free pre-training run, written in the first phase, finished at hour \HourFirstPre{}. The LLM found that
+the benefit of pre-training grew as supervised fine-tuning was shortened from 30 to 8 epochs. To measure this without
+leakage it pre-trained on three of the five folds only and scored the participants of the other two, each with a
+network that had not seen them in fine-tuning either. In this phase it also tried other pre-training settings and an
+auxiliary contrastive loss in fine-tuning. The second deliverable, at \HourCheckTwo{}~hours, reached
+$\ValCheckTwo\%$. In the third phase the LLM tested further alternatives (an identity-classification objective, a
+transformer day encoder, fine-tuning variants, second-stage read-outs), none of which improved on its base design,
+and added pre-trained encoders to the ensemble until the cross-validated gain levelled off. In the last four hours
+it ran \NAblationsWord{} input ablations to find out what its result depended on; the third deliverable, submitted
+at \HourCheckThree{}~hours, reached $\ValCheckThree\%$ and holds the networks it finished with.
+
+\subsection{The model the LLM designed}
+
+Fig.~\ref{fig:model} summarises the delivered model; the quotations below are from the LLM's notebook
+(Supplementary Section~\ref{sec:si-notebook}).
+
+\begin{figure}[t]
+\centering
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\input{sections/fig_model}}
+\caption{\textbf{The model designed by the LLM.} \textbf{a}~Each network encodes every day of a participant at
+one-minute resolution and pools the day embeddings into one prediction per task. \textbf{b}~The day encoder is first
+trained without labels to recognise that two sets of days come from the same participant. \textbf{c}~Six such encoders
+are each fine-tuned on the labels in five participant folds, and the scores of the \NNets{} networks are averaged. SD, standard deviation.}
+\label{fig:model}
+\end{figure}
+
+Every day is kept at one-minute resolution. For storage, six continuous channels are square-root companded to 8 bits,
+heart rate is stored in steps of 0.8~beats per minute and the twelve binary channels are bit-packed (measured coding
+error 1--3\%). On the GPU each minute becomes 30 features: every continuous channel except heart rate on a square-root
+and on a logarithmic scale (``so that ratios such as distance/steps or energy/steps are differences''), heart rate on a
+linear scale with a presence mask, the binary channels, and the time of day as two sine--cosine pairs. Missing values
+are set to zero and flagged rather than imputed: flags for channels that are absent or all-zero on a day and for days
+with fewer than 180 minutes asleep or in bed, together with the day's position in the record, enter as a bias after
+the pointwise layers and again at the day embedding.
+
+In the day encoder, two pointwise layers mix the channels at each minute, so that averages over the day can act as
+``soft histograms of per-minute states such as cadence bins''. Residual one-dimensional convolutions follow at 1-,
+5-, 20- and 60-minute resolution (64, 96, 128 and 160 channels). The means of the minute-level and 5-minute features,
+the mean and maximum of the 24 hourly features and the day's flags are projected to a 256-dimensional day embedding.
+At the participant level, the mean and standard deviation of the day embeddings over all of a participant's days, the
+logarithm of the number of days and a single-day flag feed a two-layer head with one output per binary or continuous
+task and a softmax over the stored codes of each banded task. Training samples participants uniformly with up to
+\FtDaysWord{} random days each, because a tenth of the participants own most of the days; prediction uses all days.
+
+Pre-training uses no labels. A batch holds \PreBatch{} participants with at least two days; two disjoint sets of up to
+two random days are drawn from each (one day each for participants with two or three days), encoded, averaged and
+projected, and an InfoNCE loss~\citep{oord2018representation} makes the two sets of a participant more similar to each
+other than to those of the other participants; \PreNeg{} single-day participants per batch serve as additional
+negatives. One encoder takes \PreSteps{} steps, or about \EncGpuHours{}~GPU-hours. All 32 tasks are then trained
+jointly for only \FtEpochsWord{} epochs; the loss of each task is weighted by one over the number of tasks in its
+domain and by the share of the batch that has its label. The final model averages the standardised scores of \NNets{}
+networks: \NEncWord{} pre-trained encoders, each fine-tuned in \NFoldsWord{} participant folds (all settings in
+Supplementary Table~\ref{tab:config}). The delivered training script re-runs the \NPlanRunsWord{} runs that produced
+these networks, which took \ReproGpuHours{}~GPU-hours in the session; it was not executed from scratch, and GPU
+training is not exactly repeatable. Prediction for the \TestN{} test participants (\TestDays{} days) took
+\PredSecondsTest{}~s.
+
+\subsection{Performance on the test participants}
+
+On the test participants the frozen model reached a skill of $\TestSkill\%$ against the linear reference (95\%
+confidence interval, CI, $\TestSkillLo$ to $\TestSkillHi$; Table~\ref{tab:main}). The best published method, LSM-2, has
+$\LsmSkill\%$ ($\LsmSkillLo$ to $\LsmSkillHi$); the paired difference is $\DiffLsm$ percentage points ($\DiffLsmLo$
+to $\DiffLsmHi$). Test skill was close to the validation skill of $\ValSkill\%$, which does not suggest that the
+\NValChecksWord{} validation checks produced an optimistic estimate. The model had the best average rank
+(\AvgRankOurs{}, against \AvgRankLsm{} for LSM-2) and, post hoc, the highest skill of the nine benchmark methods in
+each of the five domains (the runner-up was \DomRunnerUpList). Two of these leads were not statistically clear: in
+sleep and lifestyle the difference from LSM-2 was $\DDomSleepLsm$ points ($\DDomSleepLsmLo$ to $\DDomSleepLsmHi$), and
+in medical conditions and risk the model's skill of $\DomMedOurs\%$ ($\DomMedOursLo$ to $\DomMedOursHi$) was not
+distinguishable from the reference. Scored with the area under the receiver operating characteristic curve (AUROC)
+instead of the area under the precision--recall curve (AUPRC), the benchmark's metric for binary tasks, the model
+trailed LSM-2 in the medical domain ($\SensAurocMedOurs\%$ against $\SensAurocMedLsm\%$), and both were below the
+reference. The lead in mental well-being ($\DDomMenLsm$ points, $\DDomMenLsmLo$ to $\DDomMenLsmHi$) rests on banded
+tasks, on which the model's continuous output has an advantage over the predicted bands of the published methods
+(see Sensitivity of the comparison).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Skill on the \TestN{} test participants against the benchmark's linear reference, by method.}
+Intervals are 95\% percentile bootstrap intervals over participants (\Boot{} resamples, the same for all methods).
+Rank is the benchmark's average rank (Methods; 1 = best of nine; among the eight published methods alone, LSM-2's is
+\AvgRankLsmPublished, as in the benchmark's report). Skill by domain (post hoc): Demo., demographics; Medical, medical
+conditions and risk; Vitals, vitals and blood biomarkers; Mental, mental well-being; Sleep, sleep and lifestyle.
+Differences are computed before rounding. $^{*}$Re-implementations by the benchmark's authors, pre-trained on the
+training participants. FT, fine-tuned. On the \NBanded{} banded tasks this work gives a continuous score and the
+published methods a predicted band (Methods). Bold marks the best value in a column.}
+\label{tab:main}
+\vspace{1.5mm}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\input{generated/table_main}}
+\end{table}
+
+Fig.~\ref{fig:tasks} shows the 32 tasks (post hoc; values in Supplementary Table~\ref{tab:tasks}). The model was the
+best of the nine methods on \NBest{} tasks. Compared with LSM-2 it was better on \NAboveLsm{} tasks (on
+\NAboveLsmTinyWord{} of them by less than 0.001), with an interval excluding zero on \NSigAboveLsm{}, and worse with
+an interval excluding zero on \NSigBelowLsmWord{} (\SigBelowLsmList). Gains were large for the demographic and body-size
+tasks: the Pearson correlation was \MetAgeOurs{} against \MetAgeLsm{} for age, \MetBmiOurs{} against \MetBmiLsm{}
+for body-mass index (BMI) and \MetWeightOurs{} against \MetWeightLsm{} for body weight. The model was below the linear reference on
+\NBelowLinearWord{} tasks (\BelowLinearList), with an interval excluding zero on \NSigBelowLinearWord{}
+(\SigBelowLinearList). In all of these tasks the reference also receives the participant's age, sex and BMI, which
+the sensor-only methods do not.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{fig_tasks}
+\caption{\textbf{All 32 tasks on the test participants (post hoc).} The error of a task is one minus its metric; the
+horizontal position is the reduction of error relative to the linear reference, $100\,(1-q_t)$ in the notation of
+equation~\eqref{eq:skill}, for this work, LSM-2 and XGBoost, with 95\% bootstrap intervals for this work. The columns
+give the task metric itself; bold marks the best of all nine methods, which may be one not shown. $\rho$, Spearman
+correlation; $r$, Pearson correlation; CVD, cardiovascular disease; CHF, congestive heart failure; HDL and LDL,
+high- and low-density lipoprotein cholesterol.}
+\label{fig:tasks}
+\end{figure}
+
+\subsection{What the result rests on}
+
+The LLM's controlled experiments on training participants, which we recomputed from its saved predictions, identify
+three sources of the result (Table~\ref{tab:ablation}, Fig.~\ref{fig:robust}).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Experiments of the LLM on training participants under its stricter protocol.} Label-free
+pre-training (\CleanPreSteps{} steps) on three of five folds; skill on the \NHeldOut{} participants of the other two
+folds, each scored by a network that had not seen them in fine-tuning. Rows without a mark are ensembles of two
+fine-tuning runs and are compared with the first row; in the input ablations both training stages used the changed
+input. Rows marked $^{\dagger}$ are single runs and are compared with the single run at the top of their block.
+Intervals are 95\% bootstrap intervals over participants and do not include the variation between fine-tuning runs
+(two seeds of the same setting differed by \SeedGap{}~points). The transformer row is the best of four learning rates
+tried on these participants. Runs made at different times used different copies of the LLM's shared modules; the later
+additions leave the computation at the default settings unchanged (Methods).}
+\label{tab:ablation}
+\vspace{1.5mm}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\input{generated/table_ablation}}
+\end{table}
+
+Of the LLM's design choices, label-free pre-training contributed most. In five-fold cross-validation one pre-trained and fine-tuned run scored
+$\CvSingle\%$, against $\CvScratch\%$ for the same architecture trained from scratch: a gain of $\CvDiffPre$ points
+($\CvDiffPreLo$ to $\CvDiffPreHi$). Under the stricter protocol, where the scored participants were excluded from
+pre-training as well, the gain of one run over the from-scratch run was $\CleanDiffSingle$ points
+($\CleanDiffSingleLo$ to $\CleanDiffSingleHi$). Fine-tuning had to be short: with one seed each, 30 epochs gave
+$\AblEpThirty\%$, 15 epochs $\AblEpFifteen\%$, 8 epochs $\CleanSingleA\%$ and 5 epochs $\AblEpFive\%$, and even a
+frozen encoder with a head trained for 15 epochs ($\AblFrozen\%$) was better than the network trained from scratch
+($\AblScratch\%$).
+
+Ensembling added a smaller gain. In cross-validation each training participant is scored by one network per encoder,
+the one whose fine-tuning fold left the participant out; averaging the networks of the six encoders added
+$\CvDiffEns$ points to the single pre-trained run above ($\CvDiffEnsLo$ to $\CvDiffEnsHi$), and between
+$\CvDiffEnsMin$ and $\CvDiffEnsMax$ points to each of the six encoders alone, with little further gain beyond four
+encoders (Fig.~\ref{fig:robust}a). The delivered model averages all \NNets{} networks
+for every test participant.
+
+Hourly input cost skill, and one channel dominated. Averaging the input over 5-minute blocks changed the skill by $\AblPoolFiveDiff$ points ($\AblPoolFiveDiffLo$ to $\AblPoolFiveDiffHi$), and averaging
+over 60-minute blocks by $\AblPoolSixtyDiff$ points ($\AblPoolSixtyDiffLo$ to $\AblPoolSixtyDiffHi$). Blanking the
+watch's active-energy channel changed the skill by $\AblNoEnergyDiff$ points ($\AblNoEnergyDiffLo$ to
+$\AblNoEnergyDiffHi$): skill in vitals and blood biomarkers fell from $\VitalsFull\%$ to $\VitalsNoEnergy\%$ and the
+correlation for BMI from \BmiFull{} to \BmiNoEnergy{}, while that for age hardly changed (\AgeItemFull{} to
+\AgeItemNoEnergy{}); skill in demographics fell from $\DemoFull\%$ to $\DemoNoEnergy\%$ and in sleep and lifestyle
+from $\SleepFull\%$ to $\SleepNoEnergy\%$. Blanking heart rate changed the skill by $\AblNoHrDiff$ points, blanking
+the twelve sleep and workout channels by $\AblNoSleepDiff$ and blanking the iPhone channels by $\AblNoPhoneDiff$; with
+the four watch channels blanked (iPhone, sleep and workout channels kept) the skill was $\AblNoWatch\%$.
+
+The LLM traced this dependence to the device. Its notebook reads ``the device computes active calories from the
+body weight the user entered, so the network largely reads weight (and with it BMI) back from the calorie stream'';
+its final message (Supplementary Section~\ref{sec:si-final}) calls this explanation an assumption it had not verified. The explanation agrees with the
+manufacturer's documentation, according to which the user's weight is used to convert the estimated effort into
+calories~\citep{apple2024calorimetry}, and with the benchmark's documentation, according to which the weight label is
+the body-mass record of HealthKit~\citep{schuetz2026openmhc}. It predicts that, for any method, weight should be poorly predicted without the
+channel. We examined this post hoc on the test participants. For the \EnNWith{} participants with a weight label and
+at least one day of watch energy data, the correlation between predicted and recorded weight was
+\EnWeightWithOurs{} for the LLM's model, \EnWeightWithLsm{} for LSM-2 and \EnWeightWithXgb{} for XGBoost; for the
+\EnNWithout{} participants without energy data it was \EnWeightWithoutOurs{}, \EnWeightWithoutLsm{} and
+\EnWeightWithoutXgb{}, with intervals that include zero (Supplementary Table~\ref{tab:energy}). This agrees with the
+prediction but does not isolate the channel for the published methods: \EnTestWithoutNoWatch{} of the
+\EnTestWithout{} test participants without energy data have no watch data at all. For the LLM's model, the ablations
+isolate it: blanking the energy channel lowered the correlation for weight from \WeightFull{} to \WeightNoEnergy{} and
+that for BMI from \BmiFull{} to \BmiNoEnergy{}, and blanking all four watch channels lowered them to \WeightNoWatch{}
+and \BmiNoWatch{}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_robust}
+\caption{\textbf{Ensemble size and length of record.} \textbf{a}~Cross-validated skill on training participants by
+the number of pre-trained encoders whose networks are averaged; each participant is scored by one network per encoder,
+the one whose fine-tuning fold left the participant out (mean and range over all subsets of the six encoders; dashed
+line, the same architecture trained from scratch). The encoders were pre-trained without labels on all training
+participants, including those scored, so these values are mildly optimistic. \textbf{b},~\textbf{c}~Post hoc:
+correlation between prediction and label on the test participants by length of record, for age (\textbf{b}) and BMI
+(\textbf{c}), with 95\% bootstrap intervals.}
+\label{fig:robust}
+\end{figure}
+
+\subsection{Sensitivity of the comparison}
+
+The advantage over the published methods persisted without the body-size tasks and under other scoring details
+(post hoc; Supplementary Table~\ref{tab:sensitivity}). Without body weight, BMI and BMI category the skill was
+$\SensNoWeightOurs\%$ for the LLM's model and $\SensNoWeightLsm\%$ for LSM-2 (difference $\SensNoWeightDiff$ points,
+$\SensNoWeightDiffLo$ to $\SensNoWeightDiffHi$). With AUROC for the
+binary tasks the difference from LSM-2 was $\SensAurocDiff$ ($\SensAurocDiffLo$ to $\SensAurocDiffHi$), although skill
+in the medical domain was then negative for both ($\SensAurocMedOurs\%$ and $\SensAurocMedLsm\%$); without the four
+rarest conditions the difference was $\SensNoRareDiff$ ($\SensNoRareDiffLo$ to $\SensNoRareDiffHi$).
+
+The type of output on the \NBanded{} banded tasks favours the LLM's model (post hoc). For these tasks the released
+predictions of all eight published methods, the reference included, are whole-number bands, whereas the LLM's model
+gives a continuous score, and ties lower the Spearman correlation. Without the banded tasks the
+skill was $\SensNoBandedOurs\%$ for the LLM's model and $\SensNoBandedLsm\%$ for LSM-2 (difference $\SensNoBandedDiff$
+points, $\SensNoBandedDiffLo$ to $\SensNoBandedDiffHi$). In sleep and lifestyle, with \NSleepUnbandedWord{} tasks
+left, the model's skill was then below that of LSM-2 ($\SensNoBandedSleepOurs\%$ against $\SensNoBandedSleepLsm\%$;
+difference $\SensNoBandedSleepDiff$ points, $\SensNoBandedSleepDiffLo$ to $\SensNoBandedSleepDiffHi$). The model's lead in mental
+well-being, where all five tasks are banded, may therefore reflect the type of output rather than better prediction.
+
+Body size and sex were predicted almost as well from a single day as from long records, whereas age required
+longer records (Fig.~\ref{fig:robust}b,c and Supplementary Table~\ref{tab:strata}): with one day of data the
+correlation for age was \StrAgeOneOurs{}, and with 50 or more days \StrAgeLongOurs{}. For these four tasks, the model's point
+estimate was above that of LSM-2 in every stratum of record length.

@@ -1,0 +1,22 @@
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
+\toprule
+Setting & Value \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Label-free pre-training}} \\
+\quad Runs and seeds & 6 encoders, seeds 0, 1, 2, 3, 4, 5; all training participants \\
+\quad Objective & InfoNCE between two sets of days of a participant, temperature 0.1; projection 256 $\rightarrow$ 256 $\rightarrow$ 128 \\
+\quad Batch & 192 participants with at least two days, two disjoint sets of up to 2 days each (one day each with two or three days); 48 single-day participants as further negatives \\
+\quad Optimisation & 20,000 steps; AdamW, learning rate 0.002, weight decay 0.05; one-cycle schedule with cosine annealing, warm-up 5\% of the steps; float16 mixed precision \\
+\multicolumn{2}{@{}l}{\emph{Supervised fine-tuning}} \\
+\quad Runs and seeds & one run per encoder, seeds 0, 10, 20, 30, 40, 50; each run trains 5 networks, one per held-out participant fold \\
+\quad Folds & 5 folds of the training participants, stratified by number of days (seed 20261208) \\
+\quad Batch & 48 participants, up to 6 random days each; prediction uses all days \\
+\quad Optimisation & 8 epochs; AdamW, learning rate 0.002 (encoder $\times$ 1), weight decay 0.05 on weight matrices only; one-cycle schedule with cosine annealing, warm-up 10\%; float16 mixed precision \\
+\quad Head & mean and standard deviation of the day embeddings, log number of days, single-day flag; hidden width 256, dropout 0.3 \\
+\quad Weight averaging & exponential moving average of the weights, decay rising to 0.995 over the first steps; the averaged weights are saved and used for prediction \\
+\quad Losses & binary cross-entropy (binary tasks); cross-entropy over the stored codes (banded tasks); squared error on standardised targets clipped at the 0.5th and 99.5th percentiles of the training participants (continuous tasks) \\
+\quad Task weights & one over the number of tasks in the domain, times the share of the batch that has the label \\
+\multicolumn{2}{@{}l}{\emph{Ensemble}} \\
+\quad Networks & 30; the scores of each network are standardised with the mean and standard deviation of its run's out-of-fold scores and averaged with equal weights \\
+\bottomrule
+\end{tabular}

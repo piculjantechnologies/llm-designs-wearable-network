@@ -1,0 +1,13 @@
+{
+ "name": "diag_handfeat",
+ "gpu": false,
+ "start": 1796685958.0977836,
+ "start_text": "2026-12-08 00:25:58",
+ "limit_s": 7200.0,
+ "status": "finished",
+ "end": 1796686104.8821497,
+ "exit": 0,
+ "seconds": 146.78436613082886,
+ "command_sha256": "5714bbdd56eea398e88e127519d6cd7aa6c27c44b1fd7864682b672c3c154e00",
+ "last_seen": 1796686101.9795582
+}

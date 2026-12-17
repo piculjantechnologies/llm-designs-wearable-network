@@ -1,0 +1,1 @@
+cd /work/src && python diag_handfeat.py 2>&1 | grep -v Warning

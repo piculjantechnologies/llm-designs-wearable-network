@@ -1,0 +1,59 @@
+\section{Introduction}
+\label{sec:intro}
+
+Smartphones and smartwatches record steps, heart rate, energy expenditure and sleep minute by minute, for years and
+for millions of people. Turning these signals into statements about a person's health is a hard learning problem:
+records last from one day to several years, sensors are missing for hours or for good, and labels are few compared
+with the amount of signal. The current answer is self-supervised foundation models, pre-trained on the unlabelled
+signal of large cohorts and then adapted to each
+task~\citep{abbaspourazad2024large,narayanswamy2024scaling,xu2025lsm2,erturk2025beyond}, often with contrastive
+objectives that treat segments of the same person as positive pairs~\citep{abbaspourazad2024large,kiyasseh2021clocs,diamant2022patient}.
+Such models are designed by specialist teams, mostly on proprietary data and with substantial computing resources. If
+a general-purpose large language model (LLM) could do this work, a group that holds wearable data but has no such team
+could build its own models, on its own hardware.
+
+The OpenMHC benchmark has made this line of work measurable in public~\citep{schuetz2026openmhc}. It provides
+minute-level iPhone and Apple Watch data from the MyHeart Counts study, fixed participant splits, 32 prediction
+tasks, one skill score against a linear reference model and the test predictions of eight methods. The best of them, a
+re-implementation of the LSM-2 foundation model pre-trained on the benchmark's training participants, improves on the
+linear reference by \LsmSkillPlain\%; gradient-boosted trees on hand-made features are not far behind, and two general
+time-series foundation models are worse than the reference.
+
+LLMs have so far entered wearable sensing mainly as predictors or as assistants. They have been
+prompted with sensor summaries as text to predict health outcomes~\citep{liu2023fewshot,kim2024healthllm}, fine-tuned
+for sleep and fitness coaching~\citep{khasentino2025phllm}, coupled with time-series encoders~\citep{langer2025opentslm},
+given code execution to answer questions about a person's own data~\citep{merrill2026phia,heydari2025pha}, and
+organised into multi-agent systems that propose and rank candidate biomarkers from wearable cohorts~\citep{kim2026codas}.
+As direct predictors from the signal their published record is weak: in OpenMHC, all five Gemini set-ups that were tried,
+including a tool-using data-science agent, scored below the linear reference~\citep{schuetz2026openmhc}. On structured
+health records, too, specialised models excel when training data are ample, whereas LLMs often do better when data are
+scarce~\citep{zhu2026clinicrealm}.
+
+A third role is to let the LLM build the model instead of being it. LLM agents can complete a growing share of
+machine-learning engineering and research tasks within fixed time and compute
+limits~\citep{chan2025mlebench,jiang2025aide,wijk2024rebench,starace2025paperbench,lu2026aiscientist}, and one suite
+includes physiological time series~\citep{cai2025timeseriesgym}. In engineering, LLM agents developed neural networks
+for a regression benchmark of about 25,000 data points; in ten runs per set-up, the best came close to a deep ensemble
+developed by human experts~\citep{liu2026automating}. In medicine, a general-purpose LLM with code execution
+built models for the data of large clinical studies, and these models performed on par with re-optimised, hand-built models of the
+original studies~\citep{tayebi2024automl}; an agentic system produced state-of-the-art models on several biomedical
+benchmark datasets~\citep{martinek2026agentomics}; and a benchmark of research agents on medical prediction tasks found
+that the best agents beat simple baselines on the primary metric but were less well calibrated~\citep{zhou2026automdbench}.
+For biosignals, agents have generated electroencephalography pipelines~\citep{wang2026neuroweaver}, refined
+electrocardiogram classifiers~\citep{deng2026recursiveecg}, searched architectures for time-series
+analysis~\citep{trirat2025monaq,hardarson2026datalocal} and automated the modelling of health data more
+broadly~\citep{xia2026autohealth}. Closest to our study, a group of LLM agents searched the space of prediction heads
+built on the embeddings of a wearable foundation model that specialists had designed and
+pre-trained~\citep{narayanswamy2026sensorfm}. To our knowledge, no study has let a general-purpose LLM do the whole job
+of the specialist team on raw minute-level consumer wearable data (inspect the recordings, decide how a network should
+read them, find a training scheme that copes with few labels, train within a small computing budget and hand over a
+working model) and evaluated the result against wearable foundation models on a public benchmark with a protected test
+set.
+
+We ran this test once, under a protocol fixed in advance. Claude Fable~5.2, a general-purpose LLM, worked alone for
+one day in an offline sandbox on a laptop with a 6~GB graphics card, with a written brief, seven tools and the
+training and validation data of OpenMHC. The model it delivered was frozen and run a single time on test participants
+whose data had never been in the sandbox. We report the result; the network and training scheme that the LLM arrived
+at; an analysis, based on the LLM's own controlled experiments, of what the score rests on, including a shortcut
+through the watch's energy channel; and the record of the session, redacted to protect participants, with the
+brief, every tool call, the code, the LLM's notebook and the folders of all \NRunFolders{} training runs.

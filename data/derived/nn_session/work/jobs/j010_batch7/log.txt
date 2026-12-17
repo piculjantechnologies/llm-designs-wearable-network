@@ -1,0 +1,14 @@
+participants: 3522 in folds 0,1,2,3,4; 2528 with >= 2 days (anchors), 994 with 1 day (negatives only)
+step 8000 loss 0.1719 top1 0.979 1270s
+step 20000 loss 0.0716 top1 0.996 3151s
+gpu hours 0.875
+fA_s0
+CV over folds 0,1,2,3,4 (n=3522): skill +23.40 | Demo  +60.6 Medi   +1.6 Vita  +41.3 Ment   +4.3 Slee   +9.2
+fA_s1
+CV over folds 0,1,2,3,4 (n=3522): skill +23.87 | Demo  +62.6 Medi   +1.5 Vita  +41.8 Ment   +4.6 Slee   +8.8
+fA_s2
+CV over folds 0,1,2,3,4 (n=3522): skill +23.81 | Demo  +62.1 Medi   +1.1 Vita  +41.7 Ment   +3.9 Slee  +10.3
+fA_s0,fA_s1                                                  folds [0, 1, 2, 3, 4]: skill +24.49 | Demo  +63.1 Medi   +1.8 Vita  +42.7 Ment   +5.0 Slee   +9.9
+   age=0.662 Biologic=0.964 Diabetes=0.138 Hyperten=0.475 cardiova=0.262 Heart Fa=0.010 Atrial f=0.043 PH=0.052 CAD=0.100 Congenit=0.014 Peripher=0.011 Cerebrov=0.063 framingh=0.513 sleep_di=0.368 BMI_valu=0.843 BMI_cate=0.781 WeightKi=0.889 Systolic=0.263 blood_pr=0.231 Hdl=0.234 Ldl=0.123 TotalCho=0.267 satisfie=0.233 feel_wor=0.196 feel_wor=0.173 feel_wor=0.189 feel_wor=0.217 work=0.916 vigorous=0.286 sleep_ti=0.073 WakeUpTi=0.288 GoSleepT=0.310
+fA_s0,fA_s1,fA_s2                                            folds [0, 1, 2, 3, 4]: skill +24.79 | Demo  +63.6 Medi   +1.8 Vita  +43.0 Ment   +4.9 Slee  +10.6
+   age=0.665 Biologic=0.965 Diabetes=0.135 Hyperten=0.476 cardiova=0.267 Heart Fa=0.011 Atrial f=0.044 PH=0.049 CAD=0.097 Congenit=0.014 Peripher=0.012 Cerebrov=0.064 framingh=0.512 sleep_di=0.367 BMI_valu=0.844 BMI_cate=0.781 WeightKi=0.891 Systolic=0.264 blood_pr=0.229 Hdl=0.238 Ldl=0.135 TotalCho=0.273 satisfie=0.232 feel_wor=0.192 feel_wor=0.176 feel_wor=0.188 feel_wor=0.217 work=0.917 vigorous=0.289 sleep_ti=0.084 WakeUpTi=0.291 GoSleepT=0.313

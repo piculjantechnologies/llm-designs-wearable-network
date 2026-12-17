@@ -1,0 +1,42 @@
+{
+ "started": "2026-12-08 00:13:28",
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "max_tokens": 64000,
+ "thinking": {
+  "type": "adaptive",
+  "display": "summarized"
+ },
+ "cache_ttl": "1h",
+ "prices_usd_per_mtok": {
+  "in": 8.0,
+  "out": 40.0,
+  "w5m": 10.0,
+  "w1h": 16.0,
+  "read": 0.2
+ },
+ "limits": {
+  "max_usd": 97.0,
+  "gpu_hours": 48.0,
+  "job_hours": 4.0,
+  "work_gb": 100.0,
+  "memory": "24G",
+  "handover_tokens": 250000
+ },
+ "system_prompt_file": "prompts/nn_system_v1.md",
+ "system_prompt_sha256": "c17d2e987ad6bcc521f16a36af377c60b21274ea39bc3dda2b354c9ee51b7527",
+ "tools_sha256": "1e1c0e8f98a6733fc77ea0f2bf2216e7df8f4ac89630e614d68622aa24bcfb75",
+ "runner_sha256": "07594ba59ed0911658e2cb2d2642928ee9069a064a297fa9f87c9be905770907",
+ "data_manifest_sha256": "188df7f0a209aff315547f2a221a80eb58fdf93945faad49112866748ecc2ba7",
+ "id_mask_shapes": [
+  "te\\d{5}",
+  "tr\\d{5}",
+  "va\\d{5}"
+ ],
+ "environment": {
+  "nvidia_smi": "NVIDIA GeForce RTX 2060, 595.112.07, 6144 MiB",
+  "kernel": "7.0.0-48-generic",
+  "anthropic_sdk": "2.17.0",
+  "nn_env_lock_sha256": "f94b1ebaff0b59a9175d0931ec50309c08f5882e6d89cb7c626616326ab0c4fb"
+ }
+}

@@ -1,0 +1,13 @@
+s23_ft_ep8,s30_p01_ep8_seed1,t11_p11_lr1e3_a,t11_p11_lr1e3_b folds [0, 1]: skill +23.72 | Demo  +64.4 Medi   +1.7 Vita  +40.3 Ment   -0.3 Slee  +12.4
+t12_p11_lr4e4_a
+CV over folds 0,1 (n=1411): skill +20.29 | Demo  +60.4 Medi   -0.8 Vita  +36.3 Ment   -2.2 Slee   +7.7
+t12_p11_lr4e4_b
+CV over folds 0,1 (n=1411): skill +20.09 | Demo  +58.7 Medi   -0.9 Vita  +36.8 Ment   -1.9 Slee   +7.8
+t12_p11_lr4e4_a,t12_p11_lr4e4_b                              folds [0, 1]: skill +20.83 | Demo  +60.5 Medi   -0.6 Vita  +37.3 Ment   -1.6 Slee   +8.5
+t13_p11_lr1e3_enc03_a
+CV over folds 0,1 (n=1411): skill +21.03 | Demo  +60.4 Medi   +0.4 Vita  +37.8 Ment   -1.5 Slee   +8.0
+t13_p11_lr1e3_enc03_b
+CV over folds 0,1 (n=1411): skill +21.19 | Demo  +59.3 Medi   +0.3 Vita  +37.4 Ment   -1.0 Slee   +9.9
+t13_p11_lr1e3_enc03_a,t13_p11_lr1e3_enc03_b                  folds [0, 1]: skill +21.64 | Demo  +60.6 Medi   +0.7 Vita  +38.2 Ment   -0.8 Slee   +9.5
+s23_ft_ep8,s30_p01_ep8_seed1,t12_p11_lr4e4_a,t12_p11_lr4e4_b folds [0, 1]: skill +23.40 | Demo  +64.2 Medi   +1.1 Vita  +40.0 Ment   -0.4 Slee  +12.1
+s23_ft_ep8,s30_p01_ep8_seed1,t13_p11_lr1e3_enc03_a,t13_p11_l folds [0, 1]: skill +23.87 | Demo  +64.3 Medi   +1.7 Vita  +40.6 Ment   +0.1 Slee  +12.7

@@ -1,0 +1,1 @@
+bash /work/src/batch12.sh

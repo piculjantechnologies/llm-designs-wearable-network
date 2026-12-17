@@ -1,0 +1,13 @@
+{
+ "name": "abl2",
+ "gpu": true,
+ "start": 1796764524.3692527,
+ "start_text": "2026-12-08 22:15:24",
+ "limit_s": 10800.0,
+ "status": "finished",
+ "end": 1796770985.1041741,
+ "exit": 0,
+ "seconds": 6460.734921455383,
+ "command_sha256": "8107eb9c034b8e794cc10b3acc35630ce30101a7b5f597ea83a41769a9c470cc",
+ "last_seen": 1796770954.7180245
+}

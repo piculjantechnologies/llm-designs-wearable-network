@@ -1,0 +1,17 @@
+{
+ "exit": 0,
+ "seconds": 640,
+ "rows": 1762,
+ "time": "2026-12-09T01:52:44+0100",
+ "pred_sha256": "ad8f734475183f6dbcdc2df3216a8760c487feb81c473b8b34fe32c362f1ae1c",
+ "test_skill_pct": 27.6,
+ "ci95": [
+  25.3,
+  29.4
+ ],
+ "scorer": "src/score_predictions.py ... test --name fable_nn",
+ "results": [
+  "results/fable_nn_test_skill.csv",
+  "results/fable_nn_test_per_task.csv"
+ ]
+}

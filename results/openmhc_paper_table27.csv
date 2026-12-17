@@ -1,0 +1,33 @@
+domain,task,paper_name,metric,Linear,MultiRocket,XGBoost,GRU-D,LSM-2,WBM,Toto,Chronos-2
+Demographics,age,Age,Pearson,0.284,0.437,0.587,0.357,0.556,0.423,0.408,0.398
+Demographics,BiologicalSex,Biological Sex,AUPRC,0.876,0.918,0.94,0.911,0.931,0.911,0.854,0.883
+Medical conditions & risk,Atrial fibrillation (Afib),Atrial Fibrillation,AUPRC,0.099,0.03,0.028,0.024,0.037,0.044,0.03,0.025
+Medical conditions & risk,cardiovascular_disease,Cardiovascular Disease,AUPRC,0.367,0.231,0.306,0.212,0.27,0.288,0.209,0.197
+Medical conditions & risk,Cerebrovascular Disease,Cerebrovascular Disease,AUPRC,0.065,0.027,0.032,0.031,0.042,0.052,0.023,0.028
+Medical conditions & risk,Congenital Heart,Congenital Heart Disease,AUPRC,0.017,0.012,0.017,0.029,0.016,0.02,0.011,0.024
+Medical conditions & risk,CAD,Coronary Artery Disease,AUPRC,0.137,0.072,0.072,0.113,0.116,0.153,0.085,0.059
+Medical conditions & risk,Diabetes,Diabetes,AUPRC,0.127,0.095,0.088,0.147,0.137,0.074,0.092,0.095
+Medical conditions & risk,framingham_risk,Framingham CVD Risk,Pearson,0.181,0.249,0.327,0.213,0.327,0.236,0.122,0.049
+Medical conditions & risk,Heart Failure or CHF,Heart Failure / CHF,AUPRC,0.035,0.012,0.018,0.153,0.088,0.028,0.015,0.016
+Medical conditions & risk,Hypertension,Hypertension,AUPRC,0.578,0.433,0.504,0.41,0.451,0.523,0.366,0.391
+Medical conditions & risk,PH,Pulmonary Hypertension,AUPRC,0.019,0.151,0.105,0.041,0.035,0.017,0.021,0.02
+Medical conditions & risk,sleep_diagnosis1,Sleep Disorder Diagnosis,AUPRC,0.269,0.246,0.282,0.27,0.343,0.272,0.233,0.237
+Medical conditions & risk,Peripheral/Systemic Vascular Disease,Vascular Disease,AUPRC,0.035,0.007,0.005,0.015,0.01,0.007,0.006,0.007
+Vitals & blood biomarkers,BMI_categories,BMI Categories,Spearman,0.338,0.385,0.459,0.344,0.556,0.401,0.103,0.069
+Vitals & blood biomarkers,BMI_values,BMI Value,Pearson,0.317,0.511,0.618,0.517,0.706,0.492,0.18,0.117
+Vitals & blood biomarkers,blood_pressure_categories,Blood Pressure Categories,Spearman,0.091,0.069,0.178,0.217,0.163,0.079,0.027,0.08
+Vitals & blood biomarkers,WeightKilograms,Body Weight,Pearson,0.339,0.549,0.657,0.555,0.77,0.522,0.12,0.087
+Vitals & blood biomarkers,Hdl,HDL Cholesterol,Pearson,0.138,0.119,0.066,0.083,0.065,0.099,0.115,0.055
+Vitals & blood biomarkers,Ldl,LDL Cholesterol,Pearson,0.023,-0.027,0.027,-0.026,-0.041,-0.002,0.106,-0.032
+Vitals & blood biomarkers,SystolicBloodPressure,Systolic Blood Pressure,Pearson,0.164,0.146,0.118,0.236,0.255,0.199,-0.007,0.061
+Vitals & blood biomarkers,TotalCholesterol,Total Cholesterol,Pearson,0.014,0.107,0.068,0.012,0.162,0.072,0.104,0.048
+Mental well-being,feel_worthwhile4,Feel Depressed,Spearman,0.056,0.134,0.062,0.037,0.115,0.05,0.046,0.117
+Mental well-being,feel_worthwhile2,Feel Happy,Spearman,0.144,0.134,0.004,0.086,0.138,0.088,0.078,0.069
+Mental well-being,feel_worthwhile3,Feel Worried,Spearman,0.088,0.143,0.084,0.065,0.155,0.072,0.092,0.111
+Mental well-being,satisfiedwith_life,Life Satisfaction,Spearman,0.207,0.148,0.119,0.083,0.168,0.19,0.043,0.121
+Mental well-being,feel_worthwhile1,Things Are Worthwhile,Spearman,0.137,0.151,0.075,0.058,0.135,0.12,0.083,0.093
+Sleep & lifestyle,GoSleepTime_categories,Bedtime,Spearman,0.1,0.192,0.218,0.109,0.21,0.128,0.112,0.098
+Sleep & lifestyle,work,Currently Employed,AUPRC,0.871,0.893,0.899,0.877,0.921,0.861,0.889,0.893
+Sleep & lifestyle,sleep_time_categories,Sleep Duration,Spearman,0.059,0.025,0.029,0.036,0.072,0.073,-0.023,0.081
+Sleep & lifestyle,vigorous_act,Vigorous Activity Minutes,Pearson,0.214,0.225,0.152,0.129,0.221,0.203,0.07,0.101
+Sleep & lifestyle,WakeUpTime_categories,Wake-up Time,Spearman,0.126,0.195,0.16,0.156,0.213,0.132,0.139,0.099

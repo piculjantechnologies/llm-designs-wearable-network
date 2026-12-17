@@ -1,0 +1,13 @@
+{
+ "name": "batch11EF_abl1",
+ "gpu": true,
+ "start": 1796751724.3676903,
+ "start_text": "2026-12-08 18:42:04",
+ "limit_s": 14400.0,
+ "status": "finished",
+ "end": 1796763759.7020836,
+ "exit": 0,
+ "seconds": 12035.334393262863,
+ "command_sha256": "f6ad9ab17d8f5fe40d16a0060acf76aa2c7f45dcb9ad1b46b6c4ed30bd26323f",
+ "last_seen": 1796763708.1318767
+}

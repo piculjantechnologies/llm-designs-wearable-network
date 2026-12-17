@@ -1,0 +1,1 @@
+cd /work/src && python build_cache.py train 4 && python build_cache.py validation 4

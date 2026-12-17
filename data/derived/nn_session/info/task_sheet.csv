@@ -1,0 +1,33 @@
+task,domain,type,metric,description,label_codes,n_train_labelled,n_validation_labelled,linear_validation_metric,n_validation_in_linear_reference
+age,Demographics,regression,Pearson,Age in years.,,3429,606,0.2543,606
+BiologicalSex,Demographics,binary,AUPRC,Probability that the person's sex is male (rather than female).,,3341,588,0.8801,588
+Diabetes,Medical conditions & risk,binary,AUPRC,Probability that the person reported having diabetes.,,1048,174,0.2782,174
+Hypertension,Medical conditions & risk,binary,AUPRC,Probability that the person reported having high blood pressure (hypertension).,,1048,174,0.5345,174
+cardiovascular_disease,Medical conditions & risk,binary,AUPRC,"Probability that the person reported any heart disease from the study's list (for example coronary artery disease, heart attack, heart failure, atrial fibrillation, congenital heart defect, pulmonary hypertension).",,2197,368,0.2072,368
+Heart Failure or CHF,Medical conditions & risk,binary,AUPRC,Probability that the person reported heart failure or congestive heart failure.,,2197,368,0.0195,368
+Atrial fibrillation (Afib),Medical conditions & risk,binary,AUPRC,Probability that the person reported atrial fibrillation.,,2197,368,0.1653,368
+PH,Medical conditions & risk,binary,AUPRC,Probability that the person reported pulmonary hypertension.,,2197,368,0.164,368
+CAD,Medical conditions & risk,binary,AUPRC,Probability that the person reported coronary artery disease (coronary blockage or stenosis).,,2197,368,0.1121,368
+Congenital Heart,Medical conditions & risk,binary,AUPRC,Probability that the person reported a congenital heart defect.,,2197,368,0.0239,368
+Peripheral/Systemic Vascular Disease,Medical conditions & risk,binary,AUPRC,Probability that the person reported peripheral or systemic vascular disease.,,2197,368,0.0079,368
+Cerebrovascular Disease,Medical conditions & risk,binary,AUPRC,Probability that the person reported a stroke or transient ischaemic attack (cerebrovascular disease).,,2197,368,0.0384,368
+framingham_risk,Medical conditions & risk,regression,Pearson,"10-year risk of hard atherosclerotic cardiovascular disease from the Framingham equation, computed from the person's questionnaire answers, as a fraction between 0 and 1.",,544,100,0.0265,100
+sleep_diagnosis1,Medical conditions & risk,binary,AUPRC,Probability that the person answered yes to: 'Have you ever been told by a doctor or other health professional that you have a sleep disorder?',,2596,444,0.3562,444
+BMI_values,Vitals & blood biomarkers,regression,Pearson,Body mass index in kg/m2.,,2660,469,0.4691,469
+BMI_categories,Vitals & blood biomarkers,ordinal,Spearman,Body mass index band.,0 = underweight (below 19.9); 1 = normal (19.9 to 24.9); 2 = overweight (24.9 to 29.9); 3 = obesity (29.9 to 39.9); 4 = morbid obesity (39.9 or more),2660,469,0.3615,469
+WeightKilograms,Vitals & blood biomarkers,regression,Pearson,Body weight in kilograms.,,2669,471,0.5534,471
+SystolicBloodPressure,Vitals & blood biomarkers,regression,Pearson,Self-reported systolic blood pressure in mmHg.,,890,151,0.0511,151
+blood_pressure_categories,Vitals & blood biomarkers,ordinal,Spearman,Blood pressure category from the person's self-reported systolic and diastolic values (American Heart Association categories).,0 = normal; 1 = elevated; 2 = hypertension stage 1; 3 = hypertension stage 2; 4 = hypertensive crisis,890,151,0.0781,151
+Hdl,Vitals & blood biomarkers,regression,Pearson,Self-reported HDL cholesterol in mmol/L.,,797,138,0.2278,138
+Ldl,Vitals & blood biomarkers,regression,Pearson,Self-reported LDL cholesterol in mmol/L.,,668,107,0.0805,107
+TotalCholesterol,Vitals & blood biomarkers,regression,Pearson,Self-reported total cholesterol in mmol/L.,,841,146,0.0272,146
+satisfiedwith_life,Mental well-being,ordinal,Spearman,"Answer to 'Overall, how satisfied are you with life as a whole these days?' (0 = not at all, 10 = completely), the 0-10 answer grouped into four bands from low to very high.",0 = very high; 1 = high; 2 = medium; 3 = low,1676,285,0.1655,285
+feel_worthwhile1,Mental well-being,ordinal,Spearman,"Answer to 'Overall, to what extent do you feel the things you do in your life are worthwhile?' (0 = not at all, 10 = completely), the 0-10 answer grouped into four bands from low to very high.",0 = very high; 1 = high; 2 = medium; 3 = low,1677,284,0.1772,284
+feel_worthwhile2,Mental well-being,ordinal,Spearman,"How happy the person felt yesterday (0 = not at all, 10 = all of the time), the 0-10 answer grouped into four bands from low to very high.",0 = very high; 1 = high; 2 = medium; 3 = low,1680,287,0.155,287
+feel_worthwhile3,Mental well-being,ordinal,Spearman,"How worried the person felt yesterday (0 = not at all, 10 = all of the time), the 0-10 answer grouped into four bands from low to very high.",0 = very high; 1 = high; 2 = medium; 3 = low,1570,273,0.1553,273
+feel_worthwhile4,Mental well-being,ordinal,Spearman,"How depressed the person felt yesterday (0 = not at all, 10 = all of the time), the 0-10 answer grouped into four bands from low to very high.",0 = very high; 1 = high; 2 = medium; 3 = low,1183,211,0.1468,211
+work,Sleep & lifestyle,binary,AUPRC,Probability that the person answered yes to 'Do you do regular work?',,2325,394,0.9077,394
+vigorous_act,Sleep & lifestyle,regression,Pearson,"Answer to 'Overall, how many minutes of vigorous activity do you get in a week?' (minutes per week).",,2278,384,0.2629,384
+sleep_time_categories,Sleep & lifestyle,ordinal,Spearman,Usual hours of sleep per night as reported by the person.,0 = 8 to 9 hours; 1 = 7 hours; 2 = 10 hours or more; 3 = 6 hours or less,2324,393,0.1188,393
+WakeUpTime_categories,Sleep & lifestyle,ordinal,Spearman,Usual wake-up time as entered by the person.,0 = 05:00 to 07:00; 1 = before 05:00; 2 = 07:00 to 09:00; 3 = 09:00 or later,2702,473,0.1149,473
+GoSleepTime_categories,Sleep & lifestyle,ordinal,Spearman,Usual bedtime as entered by the person.,0 = 21:00 to 23:00; 1 = 19:00 to 21:00; 2 = 23:00 to 01:00; 3 = 01:00 to 07:00; 4 = 07:00 to 19:00 (daytime sleeper),2725,476,0.1314,476

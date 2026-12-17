@@ -1,0 +1,49 @@
+% Shared preamble of main.tex (manuscript) and supplement.tex (Supplementary Information).
+% Numbers come from generated/numbers.tex and tables from generated/table_*.tex; run from the project root:
+%   python -I paper/analysis/make_numbers.py   (statistics, from the saved predictions and the session record)
+%   python -I paper/analysis/tex.py            (macros and table bodies)
+%   python -I paper/analysis/figures.py        (charts; needs matplotlib)
+%   python -I paper/analysis/si.py             (verbatim documents and tables of the Supplementary Material)
+% Every result (count, time, cost, metric, interval) is a macro written by these scripts; settings quoted from the
+% delivered code and figures quoted from cited work are written in the text. Signed macros are in math mode already
+% (true minus sign).
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\graphicspath{{figures/}{generated/}}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,backgrounds}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\input{generated/numbers}
+\externaldocument[][nocite]{\ExternalDocument}
+\setlength{\emergencystretch}{2em}
+\newcommand{\PaperTitle}{A language model working alone designs and trains a neural network for consumer wearable
+data}
+\hypersetup{pdftitle={\PaperTitle}}
+% Where the harness, the record and the code are deposited (public repository).
+\newcommand{\RepositoryURL}{\url{https://github.com/piculjantechnologies/llm-designs-wearable-network}}
+% colours of the diagrams (the same three series hues as the charts, plus neutrals)
+\definecolor{cBlue}{HTML}{257DE0}
+\definecolor{cOrange}{HTML}{F47230}
+\definecolor{cAqua}{HTML}{00B894}
+\definecolor{cInk}{HTML}{191919}
+\definecolor{cGrey}{HTML}{666666}
+\definecolor{cLine}{HTML}{8C8C8C}
+\definecolor{cFill}{HTML}{F4F6F8}
+\definecolor{cFillB}{HTML}{E9F2FC}
+\definecolor{cFillO}{HTML}{FDEEE6}
+\definecolor{cFillA}{HTML}{E3F6F1}
+\makeatletter
+\def\fps@figure{tbp}
+\def\fps@table{tbp}
+\makeatother
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.7}

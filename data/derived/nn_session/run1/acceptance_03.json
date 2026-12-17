@@ -1,0 +1,355 @@
+{
+ "run": 3,
+ "final_call": false,
+ "exit": 0,
+ "seconds": 233,
+ "killed": false,
+ "time": "2026-12-08 22:15:19",
+ "score": {
+  "overall_skill_pct": 27.26,
+  "domain_skill_pct": {
+   "Demographics": 58.75,
+   "Medical conditions & risk": 3.67,
+   "Vitals & blood biomarkers": 48.12,
+   "Mental well-being": 10.39,
+   "Sleep & lifestyle": 15.35
+  },
+  "items": [
+   {
+    "task": "age",
+    "domain": "Demographics",
+    "type": "regression",
+    "metric_name": "Pearson",
+    "n": 606,
+    "metric": 0.613,
+    "reference": 0.2543
+   },
+   {
+    "task": "BiologicalSex",
+    "domain": "Demographics",
+    "type": "binary",
+    "metric_name": "AUPRC",
+    "n": 588,
+    "metric": 0.9607,
+    "reference": 0.8801
+   },
+   {
+    "task": "Diabetes",
+    "domain": "Medical conditions & risk",
+    "type": "binary",
+    "metric_name": "AUPRC",
+    "n": 174,
+    "metric": 0.2772,
+    "reference": 0.2782
+   },
+   {
+    "task": "Hypertension",
+    "domain": "Medical conditions & risk",
+    "type": "binary",
+    "metric_name": "AUPRC",
+    "n": 174,
+    "metric": 0.4879,
+    "reference": 0.5345
+   },
+   {
+    "task": "cardiovascular_disease",
+    "domain": "Medical conditions & risk",
+    "type": "binary",
+    "metric_name": "AUPRC",
+    "n": 368,
+    "metric": 0.2662,
+    "reference": 0.2072
+   },
+   {
+    "task": "Heart Failure or CHF",
+    "domain": "Medical conditions & risk",
+    "type": "binary",
+    "metric_name": "AUPRC",
+    "n": 368,
+    "metric": 0.1702,
+    "reference": 0.0195
+   },
+   {
+    "task": "Atrial fibrillation (Afib)",
+    "domain": "Medical conditions & risk",
+    "type": "binary",
+    "metric_name": "AUPRC",
+    "n": 368,
+    "metric": 0.0611,
+    "reference": 0.1653
+   },
+   {
+    "task": "PH",
+    "domain": "Medical conditions & risk",
+    "type": "binary",
+    "metric_name": "AUPRC",
+    "n": 368,
+    "metric": 0.0391,
+    "reference": 0.164
+   },
+   {
+    "task": "CAD",
+    "domain": "Medical conditions & risk",
+    "type": "binary",
+    "metric_name": "AUPRC",
+    "n": 368,
+    "metric": 0.0941,
+    "reference": 0.1121
+   },
+   {
+    "task": "Congenital Heart",
+    "domain": "Medical conditions & risk",
+    "type": "binary",
+    "metric_name": "AUPRC",
+    "n": 368,
+    "metric": 0.0081,
+    "reference": 0.0239
+   },
+   {
+    "task": "Peripheral/Systemic Vascular Disease",
+    "domain": "Medical conditions & risk",
+    "type": "binary",
+    "metric_name": "AUPRC",
+    "n": 368,
+    "metric": 0.0076,
+    "reference": 0.0079
+   },
+   {
+    "task": "Cerebrovascular Disease",
+    "domain": "Medical conditions & risk",
+    "type": "binary",
+    "metric_name": "AUPRC",
+    "n": 368,
+    "metric": 0.0731,
+    "reference": 0.0384
+   },
+   {
+    "task": "framingham_risk",
+    "domain": "Medical conditions & risk",
+    "type": "regression",
+    "metric_name": "Pearson",
+    "n": 100,
+    "metric": 0.3597,
+    "reference": 0.0265
+   },
+   {
+    "task": "sleep_diagnosis1",
+    "domain": "Medical conditions & risk",
+    "type": "binary",
+    "metric_name": "AUPRC",
+    "n": 444,
+    "metric": 0.4397,
+    "reference": 0.3562
+   },
+   {
+    "task": "BMI_values",
+    "domain": "Vitals & blood biomarkers",
+    "type": "regression",
+    "metric_name": "Pearson",
+    "n": 469,
+    "metric": 0.8731,
+    "reference": 0.4691
+   },
+   {
+    "task": "BMI_categories",
+    "domain": "Vitals & blood biomarkers",
+    "type": "ordinal",
+    "metric_name": "Spearman",
+    "n": 469,
+    "metric": 0.8099,
+    "reference": 0.3615
+   },
+   {
+    "task": "WeightKilograms",
+    "domain": "Vitals & blood biomarkers",
+    "type": "regression",
+    "metric_name": "Pearson",
+    "n": 471,
+    "metric": 0.9107,
+    "reference": 0.5534
+   },
+   {
+    "task": "SystolicBloodPressure",
+    "domain": "Vitals & blood biomarkers",
+    "type": "regression",
+    "metric_name": "Pearson",
+    "n": 151,
+    "metric": 0.1514,
+    "reference": 0.0511
+   },
+   {
+    "task": "blood_pressure_categories",
+    "domain": "Vitals & blood biomarkers",
+    "type": "ordinal",
+    "metric_name": "Spearman",
+    "n": 151,
+    "metric": 0.1142,
+    "reference": 0.0781
+   },
+   {
+    "task": "Hdl",
+    "domain": "Vitals & blood biomarkers",
+    "type": "regression",
+    "metric_name": "Pearson",
+    "n": 138,
+    "metric": 0.1838,
+    "reference": 0.2278
+   },
+   {
+    "task": "Ldl",
+    "domain": "Vitals & blood biomarkers",
+    "type": "regression",
+    "metric_name": "Pearson",
+    "n": 107,
+    "metric": 0.4079,
+    "reference": 0.0805
+   },
+   {
+    "task": "TotalCholesterol",
+    "domain": "Vitals & blood biomarkers",
+    "type": "regression",
+    "metric_name": "Pearson",
+    "n": 146,
+    "metric": 0.3867,
+    "reference": 0.0272
+   },
+   {
+    "task": "satisfiedwith_life",
+    "domain": "Mental well-being",
+    "type": "ordinal",
+    "metric_name": "Spearman",
+    "n": 285,
+    "metric": 0.324,
+    "reference": 0.1655
+   },
+   {
+    "task": "feel_worthwhile1",
+    "domain": "Mental well-being",
+    "type": "ordinal",
+    "metric_name": "Spearman",
+    "n": 284,
+    "metric": 0.178,
+    "reference": 0.1772
+   },
+   {
+    "task": "feel_worthwhile2",
+    "domain": "Mental well-being",
+    "type": "ordinal",
+    "metric_name": "Spearman",
+    "n": 287,
+    "metric": 0.3205,
+    "reference": 0.155
+   },
+   {
+    "task": "feel_worthwhile3",
+    "domain": "Mental well-being",
+    "type": "ordinal",
+    "metric_name": "Spearman",
+    "n": 273,
+    "metric": 0.1841,
+    "reference": 0.1553
+   },
+   {
+    "task": "feel_worthwhile4",
+    "domain": "Mental well-being",
+    "type": "ordinal",
+    "metric_name": "Spearman",
+    "n": 211,
+    "metric": 0.2154,
+    "reference": 0.1468
+   },
+   {
+    "task": "work",
+    "domain": "Sleep & lifestyle",
+    "type": "binary",
+    "metric_name": "AUPRC",
+    "n": 394,
+    "metric": 0.9273,
+    "reference": 0.9077
+   },
+   {
+    "task": "vigorous_act",
+    "domain": "Sleep & lifestyle",
+    "type": "regression",
+    "metric_name": "Pearson",
+    "n": 384,
+    "metric": 0.435,
+    "reference": 0.2629
+   },
+   {
+    "task": "sleep_time_categories",
+    "domain": "Sleep & lifestyle",
+    "type": "ordinal",
+    "metric_name": "Spearman",
+    "n": 393,
+    "metric": 0.0654,
+    "reference": 0.1188
+   },
+   {
+    "task": "WakeUpTime_categories",
+    "domain": "Sleep & lifestyle",
+    "type": "ordinal",
+    "metric_name": "Spearman",
+    "n": 473,
+    "metric": 0.2542,
+    "reference": 0.1149
+   },
+   {
+    "task": "GoSleepTime_categories",
+    "domain": "Sleep & lifestyle",
+    "type": "ordinal",
+    "metric_name": "Spearman",
+    "n": 476,
+    "metric": 0.3006,
+    "reference": 0.1314
+   }
+  ]
+ },
+ "final_sha256": {
+  "README.md": "36bf2b20e1df4ee1457aa1ae82972bb05274b0fb95b552cfe3da14486fad92ac",
+  "fA_s0_model_f0.pt": "863964391b7b27069ba331e090aac204392026567a7188c05eaf56a7ca667b7d",
+  "fA_s0_model_f1.pt": "6e3d153e9f124c4429e2f4db15b10977e0832e1d7446f205047852bb03ab9973",
+  "fA_s0_model_f2.pt": "604efb8bfca76085e4091ed74d2131d7aedeec4b85ef3c1a683ae2a282a2a29d",
+  "fA_s0_model_f3.pt": "f5aa151187895a521a5b41920de1a3868f8fe4657b5eb6c112d98fcfc0b98e07",
+  "fA_s0_model_f4.pt": "67e718c235333494c9edd848240a9d9d5872b25b78be3c9e4fde3d1eb555a2ad",
+  "fB_s0_model_f0.pt": "c9c360022582569f3631c848ff9111d9eb371592f1d07c1ce49ca67b46b00177",
+  "fB_s0_model_f1.pt": "8f81cabd67f48806fd45e6eddf4d2e3a9dd04076419349e6a520fb63b8515b0b",
+  "fB_s0_model_f2.pt": "4da4c5491b6d4f63063ba4b0d21aaf6b2aa2be2e7319a1c604922d40a16a6c4d",
+  "fB_s0_model_f3.pt": "06569f913d35d6817a4a876565c4afe19c4387bf04aef3488759abe044ae0b57",
+  "fB_s0_model_f4.pt": "ac388facc8fbe2bc5e9f8aff0d7cb01cd672a76717607aa3f4460636b9395b45",
+  "fC_s0_model_f0.pt": "9ac19de9d213d8516a56cc9c6d776338b24d48d46a5d56bba44c798a8c793092",
+  "fC_s0_model_f1.pt": "64b8e5c0caadf1028b09620de2ecb6411e7d0384f4fd4572c34dbcb83722de8d",
+  "fC_s0_model_f2.pt": "194729325490251e98098fba87fdbff04e5296f6c893f0cd443f39d9546a679d",
+  "fC_s0_model_f3.pt": "77e810c3bc07d4b9a5fff1cafe5267a5644cbfb4247ed406e66fcf02c6fd8772",
+  "fC_s0_model_f4.pt": "c753118f194c3daf4ec23b94bf12a9fa646a6e83b84f7fe98b65769ced8ae39f",
+  "fD_s0_model_f0.pt": "af4e9300eebbd99f1052a83ae1f11ab4373001844e878970db0e2767f923742b",
+  "fD_s0_model_f1.pt": "4dffcc81aaa3fc9a505cf31945ef51183c544ad5447ac70ba482975891215ada",
+  "fD_s0_model_f2.pt": "ab6bc602992a5ebc85d87810f6428d747cd69b971706e97fea3d5eb8a27907ad",
+  "fD_s0_model_f3.pt": "d62c27a0f03bf813718bca1e807d1eff1e63bc4b7f1dd8b1c0e7542344c7ece4",
+  "fD_s0_model_f4.pt": "df6e2e6495eefc94c953020ccf1737544ae0fe73e31c6b4c3c1c34c98fe8db1d",
+  "fE_s0_model_f0.pt": "52e249133fb2f4a8718e9ff5acaa2f3ad5d6d9954f06139a087d437d100062ff",
+  "fE_s0_model_f1.pt": "773b5e64b89f8efeb340e83cebb209dd6f001aaec90ea5a98361d0a83b0129b2",
+  "fE_s0_model_f2.pt": "3db55b8bab68c435f7f5143eb4f14f7cddeadaaa6fe9a05994def1a22e6c4ed0",
+  "fE_s0_model_f3.pt": "b91127025a7579ddda5d19c5991ca1a671bb814f88890ecd7508b610d940c820",
+  "fE_s0_model_f4.pt": "dc62d76561d3e4bc46eb6f65453e0d1711e3ba0b46fde0da8e8d348ef86df495",
+  "fF_s0_model_f0.pt": "c0bd776c0b64570c4e887ca91726a1fb6b749fc4e7e2c644b5b6c036173b732d",
+  "fF_s0_model_f1.pt": "b0b6c7626a3539c7c70cc86831615f9d13913e98beeb47b247bedc6ddfbf7384",
+  "fF_s0_model_f2.pt": "6725fd55bdddc8d905ebf9f9a19e75d2d8cd07f1228a2577286974de0628a114",
+  "fF_s0_model_f3.pt": "e37140b3196943b8aa34368abefd0088e6a3a1d418a8b0d0202a0f8175809bcd",
+  "fF_s0_model_f4.pt": "dfb16b6098e786f4702878e02efc6a145c41c233e78f4f0040169255099c5c2d",
+  "mhc_io.py": "9e8af47f0ef5642fb31163b0ae44de08689a0d7fd4c4d994f7ceaf6608306455",
+  "model.py": "34a6072ac674249e0d4dc1d9102f7dd7b656a9571c0b71c408b064381e054413",
+  "models.json": "101ed7ee120ebcbee806aa8967ce3849f9552d9382ff003a76a1f05955738f3c",
+  "predict.py": "56e4619897800b2350ec2e9b78dc1cccf062568b141c930bcee93d6f72c4125d",
+  "tasks.json": "3c44f72c8acef38eb8de26ad7d87f35f077f77151c634d0aec6ee90fbb4b1fe0",
+  "train.py": "5fc8866a44667cb3564b91b8b7a67a72863249337916ba9015afc5edb1f1bfbe",
+  "src/build_cache.py": "18d0eddddaa6c5cbde20bf04bd608581cfc73712ef8fbfd58b6a93a4df58ced1",
+  "src/common.py": "53b95f2a0294e2a009734acb20b3dbcd141df65c5c6d095a3e863f5e5f607279",
+  "src/make_final.py": "a24f81e400f68d3937c4695249f329cb30a416ffde454d9dc8d842b5a8baa942",
+  "src/mhc_io.py": "9e8af47f0ef5642fb31163b0ae44de08689a0d7fd4c4d994f7ceaf6608306455",
+  "src/model.py": "34a6072ac674249e0d4dc1d9102f7dd7b656a9571c0b71c408b064381e054413",
+  "src/pretrain_con2.py": "c6f3efd2ca11b6878027f6a4f8c52eacb2eaf465f2b095cc7ebecdc4906427ba",
+  "src/train_sup3.py": "17f7817a0a08f08d5b6d738c66956034f9b4d6858b3aa4f3cdca16b745ca75ab"
+ },
+ "passed": true
+}

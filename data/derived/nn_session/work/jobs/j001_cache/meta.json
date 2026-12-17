@@ -1,0 +1,13 @@
+{
+ "name": "cache",
+ "gpu": false,
+ "start": 1796685517.2073996,
+ "start_text": "2026-12-08 00:18:37",
+ "limit_s": 7200.0,
+ "status": "finished",
+ "end": 1796685849.943684,
+ "exit": 0,
+ "seconds": 332.7362844944,
+ "command_sha256": "b011f39f971285b6fe19121a90e52dfd7b78ae0d9dee2b74dcc755a779a30142",
+ "last_seen": 1796685802.253861
+}

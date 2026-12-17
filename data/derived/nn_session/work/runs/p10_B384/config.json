@@ -1,0 +1,15 @@
+{
+ "run": "p10_B384",
+ "folds": "2,3,4",
+ "seed": 0,
+ "steps": 8000,
+ "B": 384,
+ "m": 2,
+ "lr": 0.002,
+ "wd": 0.05,
+ "temp": 0.1,
+ "gdrop": 0.0,
+ "no_dayidx": false,
+ "enc": "{}",
+ "max_minutes": 225
+}

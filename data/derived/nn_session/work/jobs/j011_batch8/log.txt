@@ -1,0 +1,31 @@
+z (3522, 514)
+probe alpha=   30 skill +14.34 | Demo  +52.1 Medi   -4.2 Vita  +28.8 Ment   -6.6 Slee   +1.6
+probe alpha=  100 skill +17.39 | Demo  +56.2 Medi   -2.5 Vita  +32.3 Ment   -3.1 Slee   +4.0
+probe alpha=  300 skill +19.67 | Demo  +58.2 Medi   -1.6 Vita  +35.3 Ment   +0.4 Slee   +6.1
+probe alpha= 1000 skill +20.99 | Demo  +58.1 Medi   -1.2 Vita  +37.4 Ment   +3.6 Slee   +7.1
+probe alpha= 3000 skill +20.63 | Demo  +56.0 Medi   -2.1 Vita  +37.5 Ment   +5.3 Slee   +6.5
+probe best alpha per item (optimistic): skill +21.96 | Demo  +58.7 Medi   -0.7 Vita  +38.3 Ment   +5.3 Slee   +8.3
+age=0.619@1000 Biologic=0.960@300 Diabetes=0.124@100 Hyperten=0.425@1000 cardiova=0.255@1000 Heart Fa=0.011@30 Atrial f=0.039@30 PH=0.143@100 CAD=0.073@1000 Congenit=0.011@30 Peripher=0.007@3000 Cerebrov=0.035@1000 framingh=0.406@1000 sleep_di=0.353@1000 BMI_valu=0.823@1000 BMI_cate=0.769@1000 WeightKi=0.878@1000 Systolic=0.193@3000 blood_pr=0.213@3000 Hdl=0.218@3000 Ldl=0.036@3000 TotalCho=0.194@3000 satisfie=0.232@3000 feel_wor=0.188@3000 feel_wor=0.170@3000 feel_wor=0.204@3000 feel_wor=0.226@3000 work=0.913@300 vigorous=0.227@3000 sleep_ti=0.097@3000 WakeUpTi=0.301@1000 GoSleepT=0.293@3000
+fine-tuned fA_s0 skill +23.40 | Demo  +60.6 Medi   +1.6 Vita  +41.3 Ment   +4.3 Slee   +9.2
+age=0.652 Biologic=0.960 Diabetes=0.132 Hyperten=0.468 cardiova=0.257 Heart Fa=0.010 Atrial f=0.042 PH=0.069 CAD=0.105 Congenit=0.013 Peripher=0.011 Cerebrov=0.058 framingh=0.506 sleep_di=0.368 BMI_valu=0.836 BMI_cate=0.772 WeightKi=0.883 Systolic=0.252 blood_pr=0.220 Hdl=0.236 Ldl=0.123 TotalCho=0.250 satisfie=0.223 feel_wor=0.189 feel_wor=0.168 feel_wor=0.186 feel_wor=0.214 work=0.915 vigorous=0.281 sleep_ti=0.062 WakeUpTi=0.280 GoSleepT=0.309
+mix fine-tuned + 0.3 probe(alpha 300): skill +24.48 | Demo  +62.6 Medi   +1.8 Vita  +41.9 Ment   +5.3 Slee  +10.8
+mix fine-tuned + 0.5 probe(alpha 300): skill +24.07 | Demo  +62.8 Medi   +0.9 Vita  +41.1 Ment   +4.9 Slee  +10.7
+final: 15 networks from ['fA_s0', 'fA_s1', 'fA_s2']
+predicted 619 participants, 121505 days, 15 networks, 131s on cuda
+predict.py vs development path: max abs diff 0.0069, mean abs diff 0.00047 (scores have sd ~13.61); min per-item correlation 1.000000
+s40_con1_ep8_a
+CV over folds 0,1 (n=1411): skill +22.52 | Demo  +61.8 Medi   +0.7 Vita  +39.2 Ment   -0.0 Slee  +10.8
+s40_con1_ep8_b
+CV over folds 0,1 (n=1411): skill +21.87 | Demo  +61.1 Medi   +0.7 Vita  +38.2 Ment   -0.8 Slee  +10.1
+s40_con1_ep8_a,s40_con1_ep8_b                                folds [0, 1]: skill +22.80 | Demo  +62.4 Medi   +1.0 Vita  +39.6 Ment   -0.0 Slee  +11.1
+s41_con1_ep15_a
+CV over folds 0,1 (n=1411): skill +21.85 | Demo  +61.4 Medi   +0.9 Vita  +39.5 Ment   -2.9 Slee  +10.3
+s41_con1_ep15_b
+CV over folds 0,1 (n=1411): skill +22.07 | Demo  +62.2 Medi   +0.3 Vita  +39.0 Ment   -2.4 Slee  +11.3
+s41_con1_ep15_a,s41_con1_ep15_b                              folds [0, 1]: skill +22.68 | Demo  +63.2 Medi   +1.0 Vita  +40.1 Ment   -2.5 Slee  +11.6
+s42_con1_ep15_B96
+CV over folds 0,1 (n=1411): skill +22.37 | Demo  +63.1 Medi   +0.5 Vita  +39.6 Ment   -2.6 Slee  +11.2
+s43_con03_ep8
+CV over folds 0,1 (n=1411): skill +23.12 | Demo  +63.4 Medi   +1.1 Vita  +39.3 Ment   -0.0 Slee  +12.0
+s44_scratch_con1_ep30
+CV over folds 0,1 (n=1411): skill +14.73 | Demo  +47.5 Medi   -2.8 Vita  +29.8 Ment   -5.3 Slee   +4.5

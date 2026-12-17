@@ -1,0 +1,31 @@
+cache loaded 20s, days 661521
+init encoder: <All keys matched successfully>
+params 897792
+f0 ep01 loss 2.7670 7s 1586 days/s
+f0 ep02 loss 2.2559 6s 1870 days/s
+f0 ep03 loss 2.1883 6s 1778 days/s | holdout(cap48) skill +21.03 | Demo  +59.1 Medi   +1.4 Vita  +35.1 Ment   -0.5 Slee  +10.1 (4s)
+f0 ep04 loss 2.2448 5s 2085 days/s
+f0 ep05 loss 2.1341 6s 1764 days/s
+f0 ep06 loss 2.0248 5s 2329 days/s | holdout(cap48) skill +22.21 | Demo  +62.1 Medi   +3.9 Vita  +35.0 Ment   -3.3 Slee  +13.3 (1s)
+f0 ep07 loss 1.9614 7s 1493 days/s
+f0 ep08 loss 1.8463 8s 1396 days/s
+f0 ep09 loss 1.7809 8s 1379 days/s | holdout(cap48) skill +23.01 | Demo  +63.9 Medi   +4.4 Vita  +37.2 Ment   -5.1 Slee  +14.6 (1s)
+f0 ep10 loss 1.7303 7s 1495 days/s
+f0 ep11 loss 1.7050 8s 1419 days/s | holdout(cap48) skill +23.10 | Demo  +63.5 Medi   +4.3 Vita  +37.6 Ment   -5.3 Slee  +15.3 (1s)
+f0 FINAL holdout(all days) skill +23.09 | Demo  +63.6 Medi   +4.2 Vita  +37.6 Ment   -5.4 Slee  +15.4 (9s)
+init encoder: <All keys matched successfully>
+f1 ep01 loss 2.7737 2s 4705 days/s
+f1 ep02 loss 2.2604 4s 2844 days/s
+f1 ep03 loss 2.1986 5s 2355 days/s | holdout(cap48) skill +19.40 | Demo  +56.0 Medi   -1.8 Vita  +38.0 Ment   +1.2 Slee   +3.7 (1s)
+f1 ep04 loss 2.2684 4s 3081 days/s
+f1 ep05 loss 2.1586 6s 1802 days/s
+f1 ep06 loss 2.0749 8s 1391 days/s | holdout(cap48) skill +22.68 | Demo  +62.0 Medi   -0.5 Vita  +40.7 Ment   +0.7 Slee  +10.5 (1s)
+f1 ep07 loss 1.9725 5s 2406 days/s
+f1 ep08 loss 1.8875 6s 1864 days/s
+f1 ep09 loss 1.8185 7s 1485 days/s | holdout(cap48) skill +22.67 | Demo  +62.3 Medi   -1.0 Vita  +41.0 Ment   -0.4 Slee  +11.4 (1s)
+f1 ep10 loss 1.7417 5s 2276 days/s
+f1 ep11 loss 1.7160 4s 2611 days/s | holdout(cap48) skill +22.60 | Demo  +62.4 Medi   -1.2 Vita  +40.7 Ment   -0.6 Slee  +11.7 (1s)
+f1 FINAL holdout(all days) skill +22.75 | Demo  +62.6 Medi   -1.1 Vita  +40.9 Ment   -0.4 Slee  +11.8 (9s)
+CV over folds 0,1 (n=1411): skill +22.39 | Demo  +63.0 Medi   -0.5 Vita  +39.0 Ment   -3.0 Slee  +13.3
+items: age=0.620 Biological=0.968 Diabetes=0.133 Hypertensi=0.484 cardiovasc=0.263 Heart Fail=0.016 Atrial fib=0.034 PH=0.053 CAD=0.112 Congenital=0.012 Peripheral=0.008 Cerebrovas=0.057 framingham=0.338 sleep_diag=0.381 BMI_values=0.836 BMI_catego=0.763 WeightKilo=0.873 SystolicBl=0.232 blood_pres=0.256 Hdl=0.159 Ldl=0.093 TotalChole=0.191 satisfiedw=0.187 feel_worth=0.161 feel_worth=0.122 feel_worth=0.082 feel_worth=0.118 work=0.918 vigorous_a=0.391 sleep_time=0.087 WakeUpTime=0.285 GoSleepTim=0.310
+gpu hours 0.045

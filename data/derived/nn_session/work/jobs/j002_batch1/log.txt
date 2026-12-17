@@ -1,0 +1,8 @@
+CV over folds 0,1,2,3,4 (n=3522): skill +15.68 | Demo  +44.2 Medi   -0.1 Vita  +28.4 Ment   +2.7 Slee   +3.2
+gpu hours 0.318
+CV over folds 0,1,2,3,4 (n=3522): skill +14.11 | Demo  +42.4 Medi   -1.1 Vita  +28.9 Ment   -1.1 Slee   +1.5
+gpu hours 0.646
+CV over folds 0,1,2,3,4 (n=3522): skill +14.67 | Demo  +43.8 Medi   -0.8 Vita  +26.8 Ment   +1.7 Slee   +1.8
+gpu hours 0.450
+CV over folds 0,1,2,3,4 (n=3522): skill +14.77 | Demo  +43.8 Medi   -0.5 Vita  +28.4 Ment   +1.1 Slee   +0.9
+gpu hours 0.312

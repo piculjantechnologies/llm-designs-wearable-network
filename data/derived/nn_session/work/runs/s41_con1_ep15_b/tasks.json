@@ -1,0 +1,294 @@
+[
+ {
+  "name": "age",
+  "domain": "Demographics",
+  "type": "regression",
+  "weight": 0.5,
+  "n_out": 1,
+  "clip_lo": null,
+  "clip_hi": null,
+  "mean": 43.25284339457568,
+  "std": 15.151839490524024,
+  "off": 0
+ },
+ {
+  "name": "BiologicalSex",
+  "domain": "Demographics",
+  "type": "binary",
+  "weight": 0.5,
+  "n_out": 1,
+  "off": 1
+ },
+ {
+  "name": "Diabetes",
+  "domain": "Medical conditions & risk",
+  "type": "binary",
+  "weight": 0.08333333333333333,
+  "n_out": 1,
+  "off": 2
+ },
+ {
+  "name": "Hypertension",
+  "domain": "Medical conditions & risk",
+  "type": "binary",
+  "weight": 0.08333333333333333,
+  "n_out": 1,
+  "off": 3
+ },
+ {
+  "name": "cardiovascular_disease",
+  "domain": "Medical conditions & risk",
+  "type": "binary",
+  "weight": 0.08333333333333333,
+  "n_out": 1,
+  "off": 4
+ },
+ {
+  "name": "Heart Failure or CHF",
+  "domain": "Medical conditions & risk",
+  "type": "binary",
+  "weight": 0.08333333333333333,
+  "n_out": 1,
+  "off": 5
+ },
+ {
+  "name": "Atrial fibrillation (Afib)",
+  "domain": "Medical conditions & risk",
+  "type": "binary",
+  "weight": 0.08333333333333333,
+  "n_out": 1,
+  "off": 6
+ },
+ {
+  "name": "PH",
+  "domain": "Medical conditions & risk",
+  "type": "binary",
+  "weight": 0.08333333333333333,
+  "n_out": 1,
+  "off": 7
+ },
+ {
+  "name": "CAD",
+  "domain": "Medical conditions & risk",
+  "type": "binary",
+  "weight": 0.08333333333333333,
+  "n_out": 1,
+  "off": 8
+ },
+ {
+  "name": "Congenital Heart",
+  "domain": "Medical conditions & risk",
+  "type": "binary",
+  "weight": 0.08333333333333333,
+  "n_out": 1,
+  "off": 9
+ },
+ {
+  "name": "Peripheral/Systemic Vascular Disease",
+  "domain": "Medical conditions & risk",
+  "type": "binary",
+  "weight": 0.08333333333333333,
+  "n_out": 1,
+  "off": 10
+ },
+ {
+  "name": "Cerebrovascular Disease",
+  "domain": "Medical conditions & risk",
+  "type": "binary",
+  "weight": 0.08333333333333333,
+  "n_out": 1,
+  "off": 11
+ },
+ {
+  "name": "framingham_risk",
+  "domain": "Medical conditions & risk",
+  "type": "regression",
+  "weight": 0.08333333333333333,
+  "n_out": 1,
+  "clip_lo": null,
+  "clip_hi": null,
+  "mean": 0.07200878428308823,
+  "std": 0.06039138330037101,
+  "off": 12
+ },
+ {
+  "name": "sleep_diagnosis1",
+  "domain": "Medical conditions & risk",
+  "type": "binary",
+  "weight": 0.08333333333333333,
+  "n_out": 1,
+  "off": 13
+ },
+ {
+  "name": "BMI_values",
+  "domain": "Vitals & blood biomarkers",
+  "type": "regression",
+  "weight": 0.125,
+  "n_out": 1,
+  "clip_lo": null,
+  "clip_hi": null,
+  "mean": 27.396312350021365,
+  "std": 5.652777166574835,
+  "off": 14
+ },
+ {
+  "name": "BMI_categories",
+  "domain": "Vitals & blood biomarkers",
+  "type": "ordinal",
+  "weight": 0.125,
+  "n_out": 5,
+  "off": 15
+ },
+ {
+  "name": "WeightKilograms",
+  "domain": "Vitals & blood biomarkers",
+  "type": "regression",
+  "weight": 0.125,
+  "n_out": 1,
+  "clip_lo": null,
+  "clip_hi": null,
+  "mean": 85.12068383892094,
+  "std": 20.14450261794951,
+  "off": 20
+ },
+ {
+  "name": "SystolicBloodPressure",
+  "domain": "Vitals & blood biomarkers",
+  "type": "regression",
+  "weight": 0.125,
+  "n_out": 1,
+  "clip_lo": null,
+  "clip_hi": null,
+  "mean": 121.10148876404496,
+  "std": 13.344322706148436,
+  "off": 21
+ },
+ {
+  "name": "blood_pressure_categories",
+  "domain": "Vitals & blood biomarkers",
+  "type": "ordinal",
+  "weight": 0.125,
+  "n_out": 4,
+  "off": 22
+ },
+ {
+  "name": "Hdl",
+  "domain": "Vitals & blood biomarkers",
+  "type": "regression",
+  "weight": 0.125,
+  "n_out": 1,
+  "clip_lo": null,
+  "clip_hi": null,
+  "mean": 1.4041082067839736,
+  "std": 0.5740750826193217,
+  "off": 26
+ },
+ {
+  "name": "Ldl",
+  "domain": "Vitals & blood biomarkers",
+  "type": "regression",
+  "weight": 0.125,
+  "n_out": 1,
+  "clip_lo": null,
+  "clip_hi": null,
+  "mean": 2.7267475192361585,
+  "std": 1.034968015207184,
+  "off": 27
+ },
+ {
+  "name": "TotalCholesterol",
+  "domain": "Vitals & blood biomarkers",
+  "type": "regression",
+  "weight": 0.125,
+  "n_out": 1,
+  "clip_lo": null,
+  "clip_hi": null,
+  "mean": 4.734362299736143,
+  "std": 1.6616405418877367,
+  "off": 28
+ },
+ {
+  "name": "satisfiedwith_life",
+  "domain": "Mental well-being",
+  "type": "ordinal",
+  "weight": 0.2,
+  "n_out": 4,
+  "off": 29
+ },
+ {
+  "name": "feel_worthwhile1",
+  "domain": "Mental well-being",
+  "type": "ordinal",
+  "weight": 0.2,
+  "n_out": 4,
+  "off": 33
+ },
+ {
+  "name": "feel_worthwhile2",
+  "domain": "Mental well-being",
+  "type": "ordinal",
+  "weight": 0.2,
+  "n_out": 4,
+  "off": 37
+ },
+ {
+  "name": "feel_worthwhile3",
+  "domain": "Mental well-being",
+  "type": "ordinal",
+  "weight": 0.2,
+  "n_out": 4,
+  "off": 41
+ },
+ {
+  "name": "feel_worthwhile4",
+  "domain": "Mental well-being",
+  "type": "ordinal",
+  "weight": 0.2,
+  "n_out": 4,
+  "off": 45
+ },
+ {
+  "name": "work",
+  "domain": "Sleep & lifestyle",
+  "type": "binary",
+  "weight": 0.2,
+  "n_out": 1,
+  "off": 49
+ },
+ {
+  "name": "vigorous_act",
+  "domain": "Sleep & lifestyle",
+  "type": "regression",
+  "weight": 0.2,
+  "n_out": 1,
+  "clip_lo": null,
+  "clip_hi": null,
+  "mean": 69.77848990342403,
+  "std": 109.42056474660833,
+  "off": 50
+ },
+ {
+  "name": "sleep_time_categories",
+  "domain": "Sleep & lifestyle",
+  "type": "ordinal",
+  "weight": 0.2,
+  "n_out": 4,
+  "off": 51
+ },
+ {
+  "name": "WakeUpTime_categories",
+  "domain": "Sleep & lifestyle",
+  "type": "ordinal",
+  "weight": 0.2,
+  "n_out": 4,
+  "off": 55
+ },
+ {
+  "name": "GoSleepTime_categories",
+  "domain": "Sleep & lifestyle",
+  "type": "ordinal",
+  "weight": 0.2,
+  "n_out": 5,
+  "off": 59
+ }
+]

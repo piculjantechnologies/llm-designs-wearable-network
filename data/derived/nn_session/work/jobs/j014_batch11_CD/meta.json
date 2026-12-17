@@ -1,0 +1,13 @@
+{
+ "name": "batch11_CD",
+ "gpu": true,
+ "start": 1796735958.869973,
+ "start_text": "2026-12-08 14:19:18",
+ "limit_s": 10800.0,
+ "status": "finished",
+ "end": 1796742917.9189606,
+ "exit": 0,
+ "seconds": 6959.048987627029,
+ "command_sha256": "e095d300aaa4cd6f16e0d48a88e90f09ee0cd5ac37212398697ed8a544807839",
+ "last_seen": 1796742892.075236
+}

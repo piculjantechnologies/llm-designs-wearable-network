@@ -1,0 +1,25 @@
+cache loaded 15s, days 661521
+init encoder: <All keys matched successfully>
+params 897792
+f0 ep01 loss 2.7084 5s 2283 days/s
+f0 ep02 loss 2.3029 4s 2905 days/s
+f0 ep03 loss 2.2064 8s 1356 days/s | holdout(cap48) skill +19.81 | Demo  +57.2 Medi   +1.9 Vita  +33.8 Ment   -2.6 Slee   +8.7 (4s)
+f0 ep04 loss 2.1264 8s 1393 days/s
+f0 ep05 loss 2.0330 4s 2651 days/s
+f0 ep06 loss 1.9267 8s 1310 days/s | holdout(cap48) skill +21.64 | Demo  +59.6 Medi   +4.8 Vita  +35.1 Ment   -2.3 Slee  +10.9 (1s)
+f0 ep07 loss 1.8718 8s 1419 days/s
+f0 ep08 loss 1.8217 8s 1329 days/s | holdout(cap48) skill +22.02 | Demo  +60.2 Medi   +5.4 Vita  +36.2 Ment   -3.2 Slee  +11.5 (1s)
+f0 FINAL holdout(all days) skill +22.15 | Demo  +60.3 Medi   +5.4 Vita  +36.3 Ment   -3.1 Slee  +11.8 (9s)
+init encoder: <All keys matched successfully>
+f1 ep01 loss 2.7130 4s 2812 days/s
+f1 ep02 loss 2.3165 8s 1380 days/s
+f1 ep03 loss 2.2152 7s 1633 days/s | holdout(cap48) skill +21.18 | Demo  +59.8 Medi   -0.0 Vita  +39.5 Ment   +1.7 Slee   +4.9 (1s)
+f1 ep04 loss 2.1413 8s 1397 days/s
+f1 ep05 loss 2.0382 8s 1329 days/s
+f1 ep06 loss 1.9631 8s 1335 days/s | holdout(cap48) skill +22.55 | Demo  +61.6 Medi   +0.1 Vita  +42.0 Ment   +1.5 Slee   +7.5 (1s)
+f1 ep07 loss 1.8866 8s 1417 days/s
+f1 ep08 loss 1.8510 8s 1328 days/s | holdout(cap48) skill +23.28 | Demo  +62.7 Medi   +0.4 Vita  +43.0 Ment   +2.5 Slee   +7.8 (1s)
+f1 FINAL holdout(all days) skill +23.41 | Demo  +62.6 Medi   +0.7 Vita  +43.0 Ment   +3.0 Slee   +7.7 (9s)
+CV over folds 0,1 (n=1411): skill +22.13 | Demo  +61.2 Medi   +1.1 Vita  +39.1 Ment   -0.3 Slee   +9.5
+items: age=0.605 Biological=0.966 Diabetes=0.162 Hypertensi=0.473 cardiovasc=0.268 Heart Fail=0.009 Atrial fib=0.038 PH=0.051 CAD=0.144 Congenital=0.010 Peripheral=0.008 Cerebrovas=0.061 framingham=0.427 sleep_diag=0.379 BMI_values=0.825 BMI_catego=0.754 WeightKilo=0.871 SystolicBl=0.264 blood_pres=0.233 Hdl=0.194 Ldl=0.104 TotalChole=0.236 satisfiedw=0.215 feel_worth=0.174 feel_worth=0.149 feel_worth=0.091 feel_worth=0.153 work=0.911 vigorous_a=0.367 sleep_time=0.068 WakeUpTime=0.247 GoSleepTim=0.293
+gpu hours 0.039

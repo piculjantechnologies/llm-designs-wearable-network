@@ -1,0 +1,41 @@
+% Figure 3: the model the LLM designed. (a) one network, (b) label-free pre-training, (c) fine-tuning and ensemble.
+% Text inside the nodes is single-spaced whatever the line spacing of the manuscript (\linespread{1}).
+\begin{tikzpicture}[font=\linespread{1}\sffamily\scriptsize\selectfont, >={Stealth[length=1.6mm]},
+  blk/.style={draw=cLine, fill=white, rounded corners=1.5pt, line width=0.4pt, align=center, inner sep=2.6pt,
+              text width=#1, minimum height=12.5mm, anchor=west},
+  enc/.style={blk=#1, fill=cFillB},
+  flow/.style={->, draw=cInk, line width=0.6pt},
+  lab/.style={font=\linespread{1}\sffamily\footnotesize\bfseries\selectfont, text=cInk, anchor=west, inner sep=0pt},
+  note/.style={font=\linespread{1}\sffamily\fontsize{7}{8}\selectfont, text=cGrey, align=left, inner sep=0pt}]
+% ---------------- (a) one network
+\node[lab] at (0,0) {a\quad One network (\ParamCount{} parameters)};
+\node[blk=18mm] (x) at (0,-11mm) {One day:\\19 channels\\$\times$ 1,440 min};
+\node[blk=16mm] (f) at ([xshift=3mm]x.east) {30 features\\per minute};
+\node[enc=14mm] (p) at ([xshift=3mm]f.east) {Pointwise\\layers};
+\node[enc=25mm] (c) at ([xshift=3mm]p.east) {Residual 1-D\\convolutions at\\1, 5, 20 and 60 min};
+\node[enc=18mm] (g) at ([xshift=3mm]c.east) {Pooling to a\\256-d day\\embedding};
+\node[blk=23mm] (d) at ([xshift=3mm]g.east) {All days:\\mean and SD,\\log(no.\ of days)};
+\node[blk=12mm] (h) at ([xshift=3mm]d.east) {Head:\\32 task\\scores};
+\foreach \a/\b in {x/f, f/p, p/c, c/g, g/d, d/h} \draw[flow] (\a.east) -- (\b.west);
+\draw[cLine, line width=0.4pt] ([yshift=-1mm]p.south west) -- ++(0,-1.2mm) -| ([yshift=-1mm]g.south east);
+\node[note, anchor=north] at ([yshift=-3mm]$(p.south west)!0.5!(g.south east)$) {day encoder, applied to every day};
+% ---------------- (b) pre-training
+\node[lab] at (0,-27mm) {b\quad Pre-training without labels};
+\node[blk=21mm] (s1) at (0,-38mm) {Participant $i$:\\up to 2\\random days};
+\node[blk=21mm] (s2) at (0,-53mm) {Participant $i$:\\up to 2\\other days};
+\node[enc=13mm] (e1) at ([xshift=3mm]s1.east) {Day\\encoder,\\mean};
+\node[enc=13mm] (e2) at ([xshift=3mm]s2.east) {Day\\encoder,\\mean};
+\node[blk=27mm, minimum height=27.5mm] (nce) at ([xshift=3mm]$(e1.east)!0.5!(e2.east)$)
+  {Contrastive loss:\\the two sets of a participant attract; those of up to \PreNegMax{} other participants in the batch repel};
+\draw[flow] (s1.east) -- (e1.west); \draw[flow] (s2.east) -- (e2.west);
+\draw[flow] (e1.east) -- (e1.east -| nce.west); \draw[flow] (e2.east) -- (e2.east -| nce.west);
+\node[note, anchor=north west] at ([yshift=-1.6mm]s2.south west) {\PreSteps{} steps per encoder, without any label};
+% ---------------- (c) fine-tuning and ensemble
+\node[lab] at (80mm,-27mm) {c\quad Fine-tuning and ensemble};
+\node[blk=19mm] (m1) at (80mm,-38mm) {6 pre-trained\\encoders};
+\node[blk=21mm] (m2) at ([xshift=3mm]m1.east) {$\times$ 5 participant\\folds, 8 epochs\\on the labels};
+\node[blk=21mm, fill=cFillA] (m3) at ([xshift=3mm]m2.east) {\NNets{} networks:\\standardised\\scores averaged};
+\draw[flow] (m1.east) -- (m2.west); \draw[flow] (m2.east) -- (m3.west);
+\node[note, anchor=north west] at ([yshift=-1.6mm]m1.south west)
+  {all 32 tasks trained jointly, weighted by domain and by the share of labelled participants};
+\end{tikzpicture}

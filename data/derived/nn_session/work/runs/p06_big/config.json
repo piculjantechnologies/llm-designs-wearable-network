@@ -1,0 +1,15 @@
+{
+ "run": "p06_big",
+ "folds": "2,3,4",
+ "seed": 0,
+ "steps": 8000,
+ "B": 192,
+ "m": 2,
+ "lr": 0.002,
+ "wd": 0.05,
+ "temp": 0.1,
+ "gdrop": 0.0,
+ "no_dayidx": false,
+ "enc": "{\"d0\":96,\"dims\":[128,192,256],\"demb\":384}",
+ "max_minutes": 225
+}

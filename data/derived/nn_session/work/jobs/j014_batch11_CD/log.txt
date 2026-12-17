@@ -1,0 +1,8 @@
+step 20000 loss 0.0747 top1 0.995 3119s
+gpu hours 0.867
+fC_s0
+CV over folds 0,1,2,3,4 (n=3522): skill +24.37 | Demo  +63.0 Medi   +1.8 Vita  +41.7 Ment   +5.3 Slee  +10.1
+step 20000 loss 0.0764 top1 0.995 3117s
+gpu hours 0.866
+fD_s0
+CV over folds 0,1,2,3,4 (n=3522): skill +23.79 | Demo  +61.9 Medi   +1.8 Vita  +41.4 Ment   +4.2 Slee   +9.7

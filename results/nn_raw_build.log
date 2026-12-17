@@ -1,0 +1,34 @@
+participants 5,903 (train 3,522, validation 619, test 1,762); included days in the lookup 1,128,065; days identical across tasks for every participant
+pass 1: store records 2,822,500; included days found 1,128,065; in the lookup but not in the store 0; repeated records 0 (first one kept); 756s
+rows: train 661,521 (72.4 GB), validation 121,505 (13.3 GB), test 345,039 (37.8 GB); total 123.5 GB
+  pass 2: shards 25/626, rows written 49,153; 837s
+  pass 2: shards 50/626, rows written 94,069; 925s
+  pass 2: shards 75/626, rows written 144,544; 1002s
+  pass 2: shards 100/626, rows written 189,486; 1096s
+  pass 2: shards 125/626, rows written 239,882; 1202s
+  pass 2: shards 150/626, rows written 280,556; 1285s
+  pass 2: shards 175/626, rows written 327,392; 1379s
+  pass 2: shards 200/626, rows written 374,129; 1469s
+  pass 2: shards 225/626, rows written 422,813; 1572s
+  pass 2: shards 250/626, rows written 473,639; 1676s
+  pass 2: shards 275/626, rows written 512,486; 1760s
+  pass 2: shards 300/626, rows written 552,294; 1841s
+  pass 2: shards 325/626, rows written 589,163; 1916s
+  pass 2: shards 350/626, rows written 630,440; 1999s
+  pass 2: shards 375/626, rows written 671,837; 2084s
+  pass 2: shards 400/626, rows written 721,012; 2177s
+  pass 2: shards 425/626, rows written 772,586; 2273s
+  pass 2: shards 450/626, rows written 826,040; 2364s
+  pass 2: shards 475/626, rows written 875,276; 2459s
+  pass 2: shards 500/626, rows written 920,094; 2549s
+  pass 2: shards 525/626, rows written 965,179; 2635s
+  pass 2: shards 550/626, rows written 1,009,079; 2714s
+  pass 2: shards 575/626, rows written 1,051,257; 2790s
+  pass 2: shards 600/626, rows written 1,087,612; 2865s
+  pass 2: shards 625/626, rows written 1,126,654; 2944s
+pass 2 done: all rows written; 3019s
+verify train: 661,521 rows re-read, 0 differ from the source; 517s
+verify validation: 121,505 rows re-read, 0 differ from the source; 91s
+verify test: 345,039 rows re-read, 0 differ from the source; 263s
+done: manifest written; total 123.5 GB; 3892s
+exit 0

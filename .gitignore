@@ -1,0 +1,42 @@
+# Never commit participant-level data, per-participant output, weights or keys. If the scripts are run inside this
+# folder, everything they need or write is caught by the patterns below.
+/data/openmhc*/
+/data/derived/nn_raw/
+/data/derived/nn_raw_private/
+/data/derived/labeltrained/
+/data/derived/requests_*/
+/data/derived/nn_session/work/cache/
+/data/derived/nn_session/work/tmp/
+/data/derived/nn_session/work/.calls/
+/data/derived/nn_session/work/.nv/
+/data/derived/nn_session/run1/messages_ch*.json
+*.pt
+*.npz
+*.npy
+*.f32
+*.u8
+*.parquet
+*.arrow
+pred_*.csv
+folds.csv
+*_index.csv
+/results/nn_session.log
+/results/linear_baseline_*.csv
+.env
+*.key
+*key*.txt
+
+# environments and caches
+.venv*/
+__pycache__/
+*.pyc
+
+# LaTeX build files
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.bbl
+/paper/*.blg
+/paper/*.toc
+/paper/*.spl
+/paper/*.xdv

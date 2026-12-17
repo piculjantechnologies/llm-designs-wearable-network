@@ -1,0 +1,145 @@
+[
+ {
+  "name": "shell",
+  "description": "Run a bash command in the sandbox and wait for it to finish. The working directory is /work. Use it to look at the data, run quick tests and analyse results. For anything that runs longer than a few minutes use start_job. Returns the exit code, the run time and the combined standard output and error. Output longer than 8,000 characters is shortened to its first 2,500 and last 5,500 characters; the full text is then in the file named in the result. Participant ids in the output are masked. With gpu=true the command can use the GPU; its run time counts toward the GPU budget, and it is refused while a GPU job is running.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "command": {
+     "type": "string",
+     "description": "The bash command or script text to run."
+    },
+    "timeout_s": {
+     "type": "integer",
+     "description": "Time limit in seconds; default 300, at most 1800."
+    },
+    "gpu": {
+     "type": "boolean",
+     "description": "Give the command the GPU. Default false."
+    }
+   },
+   "required": [
+    "command"
+   ]
+  }
+ },
+ {
+  "name": "write_file",
+  "description": "Write text to a file under /work, creating folders as needed. Use it for scripts, configurations and the notebook; it avoids quoting problems of shell here-documents. With append=true the text is added to the end of the file instead of replacing it.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "Absolute path starting with /work/."
+    },
+    "content": {
+     "type": "string",
+     "description": "The text to write."
+    },
+    "append": {
+     "type": "boolean",
+     "description": "Append instead of overwrite. Default false."
+    }
+   },
+   "required": [
+    "path",
+    "content"
+   ]
+  }
+ },
+ {
+  "name": "start_job",
+  "description": "Start a long-running bash command in the background (training, building a cache) and return its job id at once. The working directory is /work; standard output and error go to /work/jobs/<job id>/log.txt. The job is killed without warning when it reaches its time limit, so long training should save checkpoints and be able to resume. With gpu=true (the default) the job has the GPU and its whole run time counts toward the GPU budget. At most one GPU job and one CPU-only job run at a time.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Short name for the job (letters, digits, dash, underscore)."
+    },
+    "command": {
+     "type": "string",
+     "description": "The bash command to run."
+    },
+    "max_hours": {
+     "type": "number",
+     "description": "Time limit in hours; at most the per-job limit."
+    },
+    "gpu": {
+     "type": "boolean",
+     "description": "Give the job the GPU. Default true."
+    }
+   },
+   "required": [
+    "name",
+    "command",
+    "max_hours"
+   ]
+  }
+ },
+ {
+  "name": "wait_job",
+  "description": "Wait until a job ends or until max_wait_s seconds have passed, whichever comes first, then return the job's status, its elapsed time and the end of its log. Waiting costs nothing, so prefer one long wait to repeated short checks. The wait can return a little earlier than asked; call it again to keep waiting.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "job_id": {
+     "type": "string",
+     "description": "The job id returned by start_job."
+    },
+    "max_wait_s": {
+     "type": "integer",
+     "description": "Longest wait in seconds; default 1800, at most 2700. 0 returns the status at once."
+    },
+    "tail_chars": {
+     "type": "integer",
+     "description": "Characters from the end of the log to return; default 2000, at most 6000."
+    }
+   },
+   "required": [
+    "job_id"
+   ]
+  }
+ },
+ {
+  "name": "stop_job",
+  "description": "Stop a running job now. Its GPU time up to this moment is counted.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "job_id": {
+     "type": "string",
+     "description": "The job id returned by start_job."
+    }
+   },
+   "required": [
+    "job_id"
+   ]
+  }
+ },
+ {
+  "name": "check_deliverable",
+  "description": "Run the acceptance check on /work/final without ending the session: predict.py is run on the validation split in a fresh, stricter sandbox (it sees only the split's minutes.f32, days.parquet and people.parquet under /data/validation, /work/final read-only, and a writable output folder; no labels, no /data/info, no other part of /work), with the GPU and a 30-minute limit, and the predictions are scored. Returns the validation skill overall and by domain, or the error. Its run time counts toward the GPU budget.",
+  "input_schema": {
+   "type": "object",
+   "properties": {}
+  }
+ },
+ {
+  "name": "finish",
+  "description": "Call this when /work/final holds the complete deliverable and the notebook is up to date. It runs the same acceptance check as check_deliverable. If the check passes, the session ends after your final message; if it fails, you get the error and the session continues.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences on what the final model is."
+    }
+   },
+   "required": [
+    "summary"
+   ]
+  }
+ }
+]

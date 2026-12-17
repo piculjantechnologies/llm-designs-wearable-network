@@ -1,0 +1,9 @@
+Wearable health models are usually built by specialist teams. We tested whether a general-purpose large language model
+(LLM) can build one alone. Under a prespecified protocol, Claude Fable~5.2 worked for \WallHours{}~hours in an offline
+laptop sandbox with minute-level iPhone and Apple Watch data (OpenMHC benchmark, 32 tasks) and delivered an ensemble of
+\NNets{} convolutional networks. Run once on \TestN{} held-out participants, it reached a skill score of $\TestSkill\%$
+(95\% CI $\TestSkillLo$ to $\TestSkillHi$) against a linear reference, $\DiffLsm$ points ($\DiffLsmLo$ to
+$\DiffLsmHi$) above the best published method, LSM-2, but without clear gain in the medical domain. The LLM's ablations
+traced much of the body-size accuracy to the watch's energy channel, computed with the user's entered weight; without
+body-size tasks, skill was $\SensNoWeightOurs\%$ versus $\SensNoWeightLsm\%$ for LSM-2. Model usage cost US\$\Usd{}. An
+LLM can build a competitive wearable model, and its record shows what the score rests on.

@@ -1,0 +1,84 @@
+{
+ "dataset_version": {
+  "version": "full",
+  "n_users": 11894,
+  "dataset_revision": "2026-11-01T16:55:53.793587Z"
+ },
+ "built": "2026-12-08T00:12:04+0100",
+ "channels": [
+  "iphone_steps",
+  "iphone_distance",
+  "iphone_flights",
+  "watch_steps",
+  "watch_distance",
+  "watch_hr",
+  "watch_energy",
+  "sleep_asleep",
+  "sleep_inbed",
+  "workout_walking",
+  "workout_cycling",
+  "workout_running",
+  "workout_other",
+  "workout_mixed_cardio",
+  "workout_strength",
+  "workout_elliptical",
+  "workout_hiit",
+  "workout_functional",
+  "workout_yoga"
+ ],
+ "rows": {
+  "train": 661521,
+  "validation": 121505
+ },
+ "files": {
+  "train/minutes.f32": {
+   "sha256": "f69b4128f79bb7badc95d7f035a0c8bf06c330301760a046f31f08ded4287300",
+   "bytes": 72396858240,
+   "shape": [
+    661521,
+    19,
+    1440
+   ],
+   "dtype": "<f4"
+  },
+  "train/days.parquet": {
+   "sha256": "5ff2bf8949ede60cb12308e1718ea4e8f5d3ee296288afb167fd5919c33f548e",
+   "bytes": 3839210
+  },
+  "train/people.parquet": {
+   "sha256": "9f65b3b6710293c1e5be1d4e6698acb70e1022351493a5e4967053530ff8c23e",
+   "bytes": 51477
+  },
+  "train/labels.parquet": {
+   "sha256": "6ebc0f54606c7db3d6f29828d150a2311bd2f9b0b1c1fb106ca7590a39f4fe3d",
+   "bytes": 103242
+  },
+  "validation/minutes.f32": {
+   "sha256": "43e520c361f2a9c70955491ff9b4a1515588f8294a85b9e1dd39f26688d1d6c5",
+   "bytes": 13297507200,
+   "shape": [
+    121505,
+    19,
+    1440
+   ],
+   "dtype": "<f4"
+  },
+  "validation/days.parquet": {
+   "sha256": "4bb4ee72ace31ad80fd6d8874685e1b64ba842de45dff13e71bc1b02ffe4198c",
+   "bytes": 923658
+  },
+  "validation/people.parquet": {
+   "sha256": "68c310fc9dc7d1545c1b16a4b6175fcc80464dfae96149d92f5f87a4c45d6c11",
+   "bytes": 10366
+  },
+  "validation/labels.parquet": {
+   "sha256": "2fc052fd01568a20982cb8ecef06928fb3f0f11de61200357585b11bc53e2cea",
+   "bytes": 39048
+  },
+  "tasks.json": {
+   "sha256": "3a51b55b770e0e67a744119880592376b1f91c3effa0abb6d4519a80f9b84bd8",
+   "bytes": 4113
+  }
+ },
+ "verification": "every row re-read from disk; CRC-32 equal to the CRC-32 of the source bytes"
+}

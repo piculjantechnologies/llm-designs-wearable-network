@@ -1,0 +1,1 @@
+bash /work/src/batch11.sh E 4 F 5 && bash /work/src/batch15.sh pool5 '{"pool":5}' pool60 '{"pool":60}' noenergy '{"drop":["energy"]}'

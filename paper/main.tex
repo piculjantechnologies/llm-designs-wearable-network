@@ -1,0 +1,45 @@
+% Manuscript: Introduction, Results, Discussion and Methods (unnumbered headings), data and code availability,
+% references, then acknowledgements (with the funding), author contributions and competing interests; the text is in
+% sections/. Citations are superscript numbers in the order of the text. Line numbers and 1.5 line spacing are for
+% review.
+% Build:  make        (see Makefile; uses Tectonic or pdflatex + bibtex)
+% Length: paper/analysis/wordcount.py prints the word counts that journals limit (abstract, main text).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[super,comma,sort&compress]{natbib}
+\renewcommand{\bibnumfmt}[1]{#1.}
+\newcommand{\ExternalDocument}{supplement}
+\input{preamble}
+\setcounter{secnumdepth}{0}
+\usepackage[labelfont=bf,labelsep=colon]{caption}
+\captionsetup[figure]{name=Fig.}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{lineno}
+\linenumbers
+
+\title{\PaperTitle}
+\author{Neven Pi\v{c}uljan\\[0.5ex]
+{\normalsize Pi\v{c}uljan Technologies d.o.o., 10000 Zagreb, Croatia}\\
+{\normalsize Correspondence: \texttt{neven@piculjantechnologies.ai}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\input{sections/00_abstract}
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_results}
+\input{sections/03_discussion}
+\input{sections/04_methods}
+\input{sections/05_availability}
+
+\bibliographystyle{naturemag}
+\bibliography{refs}
+
+\input{sections/06_declarations}
+
+\end{document}

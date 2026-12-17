@@ -1,0 +1,16 @@
+fA_s0,fB_s0,fC_s0,fD_s0                                      folds [0, 1, 2, 3, 4]: skill +25.65 | Demo  +65.0 Medi   +2.4 Vita  +43.8 Ment   +5.5 Slee  +11.6
+fA_s0,fA_s1,fA_s2,fB_s0,fB_s1,fB_s2,fC_s0,fD_s0              folds [0, 1, 2, 3, 4]: skill +25.90 | Demo  +65.3 Medi   +2.4 Vita  +44.1 Ment   +5.8 Slee  +11.9
+step 8000 loss 0.0449 top1 0.987 1257s
+gpu hours 0.349
+t8_p09_a
+CV over folds 0,1 (n=1411): skill +22.03 | Demo  +60.0 Medi   +1.5 Vita  +38.6 Ment   -0.4 Slee  +10.5
+t8_p09_b
+CV over folds 0,1 (n=1411): skill +22.17 | Demo  +60.8 Medi   +1.8 Vita  +38.4 Ment   -1.8 Slee  +11.5
+t8_p09_a,t8_p09_b                                            folds [0, 1]: skill +22.78 | Demo  +61.6 Medi   +1.9 Vita  +39.5 Ment   -0.6 Slee  +11.6
+step 8000 loss 0.0785 top1 0.997 2544s
+gpu hours 0.707
+t9_p10_a
+CV over folds 0,1 (n=1411): skill +21.84 | Demo  +60.0 Medi   +1.5 Vita  +38.4 Ment   -1.9 Slee  +11.1
+t9_p10_b
+CV over folds 0,1 (n=1411): skill +22.48 | Demo  +61.8 Medi   +1.5 Vita  +38.0 Ment   -1.7 Slee  +12.9
+t9_p10_a,t9_p10_b                                            folds [0, 1]: skill +22.93 | Demo  +62.4 Medi   +1.7 Vita  +39.3 Ment   -1.5 Slee  +12.8

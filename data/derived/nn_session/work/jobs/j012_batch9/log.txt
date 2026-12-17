@@ -1,0 +1,32 @@
+t1_lp3ft8_a
+CV over folds 0,1 (n=1411): skill +22.30 | Demo  +63.1 Medi   +1.6 Vita  +37.6 Ment   -2.3 Slee  +11.5
+t1_lp3ft8_b
+CV over folds 0,1 (n=1411): skill +22.39 | Demo  +63.0 Medi   -0.5 Vita  +39.0 Ment   -3.0 Slee  +13.3
+t1_lp3ft8_a,t1_lp3ft8_b                                      folds [0, 1]: skill +23.00 | Demo  +64.2 Medi   +0.9 Vita  +39.3 Ment   -2.5 Slee  +13.1
+t2_lp3ft8_low_a
+CV over folds 0,1 (n=1411): skill +21.98 | Demo  +62.8 Medi   +1.1 Vita  +39.2 Ment   -3.1 Slee   +9.9
+t2_lp3ft8_low_b
+CV over folds 0,1 (n=1411): skill +21.70 | Demo  +62.3 Medi   -0.1 Vita  +39.1 Ment   -3.3 Slee  +10.5
+t2_lp3ft8_low_a,t2_lp3ft8_low_b                              folds [0, 1]: skill +22.16 | Demo  +63.0 Medi   +0.7 Vita  +39.6 Ment   -3.1 Slee  +10.6
+t3_uniform_a
+CV over folds 0,1 (n=1411): skill +20.59 | Demo  +58.5 Medi   +0.3 Vita  +38.9 Ment   -3.4 Slee   +8.8
+t3_uniform_b
+CV over folds 0,1 (n=1411): skill +20.99 | Demo  +57.9 Medi   -0.7 Vita  +38.9 Ment   -1.4 Slee  +10.3
+t3_uniform_a,t3_uniform_b                                    folds [0, 1]: skill +21.48 | Demo  +59.3 Medi   +0.1 Vita  +39.9 Ment   -2.1 Slee  +10.3
+t4_noshare_a
+CV over folds 0,1 (n=1411): skill +21.87 | Demo  +60.6 Medi   +1.0 Vita  +37.0 Ment   -1.1 Slee  +11.9
+t4_noshare_b
+CV over folds 0,1 (n=1411): skill +20.79 | Demo  +59.3 Medi   -0.1 Vita  +34.7 Ment   -1.5 Slee  +11.6
+t4_noshare_a,t4_noshare_b                                    folds [0, 1]: skill +22.06 | Demo  +61.0 Medi   +0.7 Vita  +36.9 Ment   -1.0 Slee  +12.6
+t5_nostd_a
+CV over folds 0,1 (n=1411): skill +22.03 | Demo  +60.4 Medi   +1.2 Vita  +38.3 Ment   -1.2 Slee  +11.4
+t5_nostd_b
+CV over folds 0,1 (n=1411): skill +21.71 | Demo  +61.2 Medi   +1.3 Vita  +36.4 Ment   -0.7 Slee  +10.2
+t5_nostd_a,t5_nostd_b                                        folds [0, 1]: skill +22.66 | Demo  +62.2 Medi   +1.4 Vita  +38.4 Ment   -0.5 Slee  +11.8
+t6_sqrt_a
+CV over folds 0,1 (n=1411): skill +21.52 | Demo  +59.1 Medi   +1.1 Vita  +39.5 Ment   -2.7 Slee  +10.7
+t6_sqrt_b
+CV over folds 0,1 (n=1411): skill +21.71 | Demo  +60.4 Medi   +0.2 Vita  +37.5 Ment   -1.5 Slee  +11.9
+t6_sqrt_a,t6_sqrt_b                                          folds [0, 1]: skill +22.36 | Demo  +60.9 Medi   +1.1 Vita  +39.4 Ment   -1.8 Slee  +12.2
+step 20000 loss 0.0730 top1 0.996 3122s
+gpu hours 0.867

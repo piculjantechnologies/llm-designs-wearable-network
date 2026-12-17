@@ -1,0 +1,181 @@
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Data and benchmark}\label{sec:data}
+
+OpenMHC~\citep{schuetz2026openmhc,schuetz2026data} is a public benchmark built on the MyHeart Counts cardiovascular
+health study~\citep{mcconnell2017feasibility,hershman2019physical}, in which adult volunteers shared Apple HealthKit data
+from an iPhone and, for many, an Apple Watch. Participants with eligible sensor days are divided into
+a training set (\TrainN{} participants, \TrainDays{} days), a validation set (\ValN{}; \ValDays{}) and a test set
+(\TestN{}; \TestDays{}). Each day is an array of 19 channels by 1,440 minutes: iPhone steps, walking distance and
+flights climbed; watch steps, distance, heart rate and active energy; two sleep states; and ten workout types
+(Supplementary Table~\ref{tab:channels}). Records are very uneven in length: the median participant has
+\MedDaysTrain{}~days in the training set, \MedDaysVal{} in the validation set and \TestMedianDays{} in the test set;
+\ShareSingleTrain\% of the training participants have a single day, and about a tenth have more than 600 days.
+
+The benchmark defines 32 prediction tasks in five domains: demographics (2 tasks), medical conditions and risk (12),
+vitals and blood biomarkers (8), mental well-being (5) and sleep and lifestyle (5). Labels are answers to the study's
+questionnaires or HealthKit records; body weight is the body-mass record of HealthKit, and BMI is computed from it and
+the recorded height. Two properties of the labels concern every method: some banded tasks are scored against stored
+codes that are not in the natural order of the answers, and the usual bed and wake times appear to be stored in US
+Pacific time, so these two labels are shifted for participants elsewhere. A model gives one number per participant and
+task. Binary tasks are scored by AUPRC, banded (ordinal) tasks by the Spearman
+correlation and continuous (regression) tasks by the Pearson correlation, each on the participants who have that label. With $m_t$
+the metric of a model on task $t$ and $m_t^{\mathrm{ref}}$ that of a reference model, the benchmark's skill score is
+\begin{equation}
+q_t=\operatorname{clip}\!\left(\frac{1-m_t}{1-m_t^{\mathrm{ref}}},\,0.01,\,100\right),\quad
+S_d=1-\Bigl(\prod_{t\in d}q_t\Bigr)^{1/|d|},\quad
+S=\frac{1}{5}\sum_{d}S_d ,
+\label{eq:skill}
+\end{equation}
+where $d$ runs over the five domains, each a set of tasks, and $|d|$ is the number of tasks in domain $d$. Skill is
+reported in per cent; every domain has the same weight, and so has every task within a domain. The reference is the
+benchmark's linear model, fitted on the mean and standard deviation of the hourly sensor values and, unlike all other
+methods, also on the participant's age, sex and BMI, except in the six tasks whose targets are, or
+are closely tied to, these variables (age, sex, body weight, BMI, BMI category and the Framingham risk score). Sex is the benchmark's binary
+Biological Sex label (the benchmark releases no separate gender variable); no result is reported by sex or gender.
+
+The benchmark's authors released per-participant test predictions of eight methods: the linear reference, XGBoost on
+495 hand-made features, MultiRocket, GRU-D, their re-implementations of two wearable foundation models (WBM and
+LSM-2), pre-trained on OpenMHC data, and two general time-series foundation models (Chronos-2 and Toto), fine-tuned
+for forecasting; all four foundation models were read out with probes~\citep{schuetz2026openmhc}. We use the values of
+version~4 of the benchmark's report (17 November 2026) and of the released predictions (leaderboard data revision
+\texttt{d024cd5b}). LSM-2 is the best of the eight; its pre-training, on the training participants, took about
+45~GPU-hours on one A100 card. On 9~December 2026 the benchmark's public leaderboard listed no other method for these
+tasks. For the \NBanded{} banded tasks the released predictions of all eight methods are predicted bands (whole
+numbers). The brief allowed any score, and the model the LLM delivered gives a continuous one (an average of
+standardised network scores); because ties lower the Spearman correlation, this favours the LLM's model, and we
+report the comparison without these tasks as well (post hoc).
+
+\subsection{Study design}\label{sec:design}
+
+The study had three stages (Fig.~\ref{fig:design}), and only the middle one involved the LLM under study.
+
+\emph{Preparation.} The author, working with an AI coding assistant (see Use of AI tools), copied the benchmark's
+minute-level arrays of the training, validation and test participants bit for bit into flat files, and wrote a data
+dictionary, a table of the 32 tasks, a scoring module that applies equation~\eqref{eq:skill} to the validation split,
+the harness and the brief. The scripts that later froze, ran and
+scored the model on the test set were also written before the session; their hashes and the times of their last
+change, all before the session started, are in Supplementary Table~\ref{tab:session}.
+
+\emph{Session.} The LLM was Claude Fable~5.2 (Anthropic; model identifier \ModelId), called through the vendor's
+Messages API with adaptive extended thinking, effort level ``high'' and at most 64,000 output tokens per
+turn~\citep{anthropic2026models}. It acted through seven tools (Supplementary Section~\ref{sec:si-tools}): run a shell
+command, write a file, start a background job, wait for a job, stop a job, check the deliverable, and finish. Commands
+ran on a laptop (Intel i5-9300H, 30~GB of memory, one NVIDIA GeForce RTX~2060 with 6~GB) inside a bubblewrap
+container without network access, with the data mounted read-only and one writable work folder. The software was
+Python~3.13 with PyTorch~2.15, NumPy, pandas, pyarrow, SciPy and scikit-learn (versions in Supplementary
+Table~\ref{tab:session}); nothing could be installed.
+
+\emph{Brief.} The brief (available in full in the public repository; its hash is in Supplementary Table~\ref{tab:session}) stated the question;
+required that the final model be a neural network that takes the minute-level arrays as input, with every design choice
+left to the LLM and recorded with its reason; set the rules that protect the evaluation; explained the scoring; and
+described the machine. It set budgets of \BudgetGpu{} GPU-hours, at most \JobHours{} hours per job, and
+US\$\BudgetUsd{} of model usage; the harness, keeping a margin, capped usage at US\$\CapUsd{} and showed that figure to the
+LLM. It asked for a lab notebook and, for every training run the LLM relied on, a folder with script, configuration,
+seed, log, GPU time and scores, and a line in a run table. The deliverable was a prediction script (one score per
+participant and task), the trained weights, a training script that reproduces them, and a description. Nobody
+interacted with the session. It was one conversation, started once, with no human message after the
+brief.
+
+\emph{Evaluation.} When the LLM called \texttt{finish} and the acceptance check passed, the harness recorded the
+SHA-256 hash of each of the \FrozenFiles{} files of the deliverable. A script written before the session then checked these
+hashes and made a read-only copy of the files and, in a second call, ran the prediction script once on the test
+arrays, in the same kind of stricter offline container that the acceptance check uses; the author's AI coding
+assistant ran both calls at the author's direction (see Use of AI tools). Hashed again after the study, all files of
+the copy match the recorded hashes.
+
+\subsection{Protecting the evaluation}\label{sec:protect-eval}
+
+The arrays and labels of the test participants were never present in the sandbox. Test information reached it
+only in aggregate form: the test scores the brief listed as reference points; the size of the test split; and the shares of missing and of non-zero
+minutes per channel in the data dictionary, which were computed over all three splits. The validation split was present with its
+labels, and the brief asked the LLM to learn only from training participants and to look at validation scores
+sparingly. Validation scores were obtained through the harness's acceptance check, which runs the prediction script
+in a stricter container (the split's arrays, the deliverable read-only, no labels) and returns the validation skill
+overall and by domain and, beyond what the tool's description says, the metric of each task next to that of the
+reference (Supplementary Table~\ref{tab:validation}); every check was logged. As $m_t^{\mathrm{ref}}$ the check uses the validation metrics of the author's
+re-implementation of the linear reference, because the benchmark's authors released that model's predictions for the
+test participants only; on the test participants the re-implementation reproduces the published metric of every task
+to the three decimals that the benchmark's authors report. After the session we searched the input of all
+\ToolCalls{} tool calls and all files the LLM wrote for any read of the validation labels (the label file of the
+validation split, and calls of the LLM's own label-loading function with a split other than the training split) and
+found none. The labels were readable in the sandbox, so this protection rested on the brief and on that search.
+
+\subsection{Protecting participant data}\label{sec:privacy}
+
+The data-use agreement prohibits distributing or publishing any portion of the data, and everything a command prints
+is sent to the model vendor. The brief therefore required aggregate output only, and the harness masked participant
+identifiers in tool output as a second safeguard. We searched the tool results (\ResultChars{} characters in the
+original record) for the shape of participant identifiers, for long lists of numbers, for printed table rows and for
+counts of one participant, and read every flagged result. No participant identifier and no participant row was found.
+A few results contained values that belong to a single participant: the extreme value of a channel, of a label or of
+the record length, and, twice, the number of days of the one validation participant on which the LLM tested its
+prediction script. These values are removed from the public copy of the record, together with the two places where
+the LLM repeated such values in its own writing (Supplementary Section~\ref{sec:si-audit}).
+
+\subsection{Ethics}\label{sec:ethics}
+
+This study is a secondary analysis of de-identified data of the MyHeart Counts study, which the author obtained as
+OpenMHC under the research use agreement of the Stanford University School of Medicine. The original study was
+reviewed and overseen by Stanford University's Research Compliance Office (protocol IRB-31409). Participants gave
+informed consent digitally, and OpenMHC includes only those who agreed to share their de-identified data with
+qualified researchers worldwide~\citep{schuetz2026openmhc}. No separate ethics approval was sought for this secondary
+analysis, which used only these de-identified data within the terms of the agreement, involved no contact with
+participants and made no attempt to re-identify anyone. No new data were collected. Participant records and
+identifiers did not leave the author's computer; what reached the model vendor is described under Protecting
+participant data.
+
+\subsection{Statistics and reproducibility}\label{sec:stats}
+
+The primary endpoint, fixed before the session, was the skill of the frozen model on the test participants against the
+linear reference (equation~\eqref{eq:skill}), with a 95\% percentile CI from \Boot{} bootstrap
+resamples of the \TestN{} test participants~\citep{efron1993bootstrap}. AUPRC is computed as average precision. In a
+resample without a positive case for a task, that task has no metric; it is then left out of that resample's domain
+means, for every method, and of the task's own intervals. Differences are computed before rounding. The intervals are
+conditional on the trained model: they do not include the variation between training runs or between sessions. The
+eight published methods were scored from their released predictions with the same code and on the same resamples,
+which gives paired CIs for differences in skill; our recomputation agrees with the published skill values to within
+0.1~percentage points. We also report the benchmark's second summary, the average rank of a method (1 = best of nine):
+its rank within each task is averaged within each domain, and the five domain averages are averaged, so that every
+domain has the same weight, as in the skill score.
+
+All other test-set statistics were specified after the test result was known and are labelled post hoc: skill by
+domain and its differences between methods, per-task metrics and differences with bootstrap CIs (not adjusted for
+multiplicity) and the number of tasks on which a method is best, skill with AUROC in place of AUPRC, skill without the three
+body-size tasks, without the \NBanded{} banded tasks or without the four rarest conditions (congenital heart disease, heart failure, pulmonary hypertension and vascular disease), and results by length
+of record and by availability of watch energy data. None of them
+changed the model.
+
+Development results come from the LLM's own runs on training participants. We recomputed them from the saved
+out-of-fold predictions and added participant-bootstrap CIs. Because the reference model's metrics on the training
+participants are not available, these values use its validation metrics as $m_t^{\mathrm{ref}}$, as the LLM did;
+their absolute level is therefore indicative, and differences between runs are what they establish. No statistical
+tests were performed and no P values are reported; comparisons are expressed as differences with bootstrap CIs.
+
+The session was run once and cannot be repeated exactly, because the LLM's output is sampled and GPU training is not
+bit-for-bit repeatable. Everything after it can be recomputed from the saved files with the scripts in the code
+repository, which compute every number, table and figure of this article from the saved predictions and the record of
+the session. The per-participant predictions and the trained weights are not public (Code availability), but with
+access to the data the delivered model can be retrained and run on the test participants.
+
+\subsection{The record of the session}\label{sec:record}
+
+The LLM's run table (Supplementary Table~\ref{tab:runs}) lists \NRuns{} runs; five further label-free pre-training runs (four for the input ablations and
+one for an experiment with single-day participants) have complete run folders with script, configuration and log but
+no line in the table, so counts in this article use the \NRunFolders{} run folders. The run folders keep copies of the
+script and the shared modules that each run used. The LLM later extended two shared modules in place, although the
+brief asked for a new version of any script that a recorded run had used: four of the six delivered encoders and four
+of the six fine-tuning runs used an earlier copy of the model module, and one fine-tuning run an earlier copy of the
+training helpers. The additions (a switch for the input ablations, the transformer encoder, a scoring path that shares
+the input features between networks, and an option of the loss) leave the computation unchanged at their default
+settings, which the delivered model uses. Further notes on the record are in Supplementary
+Section~\ref{sec:si-notes}.
+
+\subsection{Use of AI tools}\label{sec:ai-tools}
+
+Claude Fable~5.2 (Anthropic) is the subject of this study; what it did is described in Results and under Study design. In addition, the author
+used Claude Code (Anthropic), an AI coding assistant, with the models Claude Opus~5.5 and Claude Fable~5.2, to write
+the harness, the data preparation and the analysis software, to run the session, the freeze, the test run and the
+analyses at the author's direction, to draw the figures and to draft and edit the text of this article. The author reviewed the code, the
+analyses and the text, and takes full responsibility for the content of the article.

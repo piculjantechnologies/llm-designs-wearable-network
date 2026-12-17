@@ -1,0 +1,13 @@
+{
+ "name": "batch6",
+ "gpu": true,
+ "start": 1796713228.4917731,
+ "start_text": "2026-12-08 08:00:28",
+ "limit_s": 14400.0,
+ "status": "stopped",
+ "end": 1796713481.6861029,
+ "exit": -15,
+ "seconds": 253.19432973861694,
+ "command_sha256": "35e056530126b4eb9509aabba7e7e6792433f69d39e85362307010288afc4ffc",
+ "last_seen": 1796713481.6412065
+}
